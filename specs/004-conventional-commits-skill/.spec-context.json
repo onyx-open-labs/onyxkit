@@ -1,0 +1,256 @@
+{
+  "workflow": "companion",
+  "specName": "Conventional Commits Skill",
+  "branch": "feat/OK-2-conventional-commits-skill",
+  "currentStep": "converge",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T12:50:47.884Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-26T12:52:51.424Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T12:52:52.812Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-26T12:52:52.813Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T12:52:52.814Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-26T12:52:52.815Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T12:52:59.181Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T12:53:30.933Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T12:53:57.475Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T12:53:57.477Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T12:53:57.478Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T12:53:57.479Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T12:53:57.691Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T12:54:35.252Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-26T12:55:05.825Z"
+    }
+  ],
+  "telemetryInstanceId": "b71259ca-95c5-40dd-b088-1b2545854dcd",
+  "request": "c:\\Users\\chris\\AppData\\Roaming\\Code\\User\\globalStorage\\alfredoperez.speckit-companion\\spec-editor\\1798289447827-fpewi2i\\spec.md",
+  "unattended": true,
+  "expectations": [
+    "Automated commit message enforcement."
+  ],
+  "context": [
+    "area: .agents/skills",
+    "constraint: OK-2 pins the skill discovery metadata"
+  ],
+  "coverage": {
+    "FR-001": {
+      "title": "Onyxkit MUST provide a discoverable skill with the exact name and description listed under Verbatim Constraints.",
+      "tests": [
+        "Public SKILL.md path and exact frontmatter assertions"
+      ]
+    },
+    "FR-002": {
+      "title": "The skill MUST default to Conventional Commits for drafting, reviewing, or writing regular and squash commit messages while honoring explicit user or repository requirements.",
+      "tests": [
+        "Public SKILL.md trigger and precedence assertions"
+      ]
+    },
+    "FR-003": {
+      "title": "The skill MUST explain subject structure, optional scope, type selection, and blank-line separation of subjects, bodies, and footers.",
+      "tests": [
+        "Public SKILL.md subject",
+        "scope",
+        "type",
+        "and spacing assertions"
+      ]
+    },
+    "FR-004": {
+      "title": "The skill MUST explain both breaking-change markers and call for the impact and any action users need to take.",
+      "tests": [
+        "Public SKILL.md breaking markers and migration guidance assertions"
+      ]
+    }
+  },
+  "classification": {
+    "scopeSignal": "none",
+    "projectedTasks": 5,
+    "projectedFiles": 1,
+    "verdict": "simple"
+  },
+  "approach": "Add the repository-local skill using the proposed Jira text and verify the public skill file.",
+  "source": "https://onyxdigital.atlassian.net/browse/OK-2",
+  "selectedAt": "2026-12-26T12:50:47.884Z",
+  "intent": "Apply Conventional Commits when drafting, reviewing, or writing regular and squash commit messages.",
+  "size": "simple",
+  "currentTask": null,
+  "task_summaries": {
+    "T001": {
+      "status": "DONE",
+      "did": "Added the discoverable Conventional Commits skill using the Jira wording.",
+      "files": [
+        ".agents/skills/onyx-conventional-commits/SKILL.md"
+      ]
+    },
+    "T002": {
+      "status": "DONE",
+      "did": "Verified exact discovery metadata and all four requirements against the public skill file.",
+      "files": [
+        ".agents/skills/onyx-conventional-commits/SKILL.md"
+      ],
+      "wave": "T002-T005"
+    },
+    "T003": {
+      "status": "DONE",
+      "did": "Verified exact discovery metadata and all four requirements against the public skill file.",
+      "files": [
+        ".agents/skills/onyx-conventional-commits/SKILL.md"
+      ],
+      "wave": "T002-T005"
+    },
+    "T004": {
+      "status": "DONE",
+      "did": "Verified exact discovery metadata and all four requirements against the public skill file.",
+      "files": [
+        ".agents/skills/onyx-conventional-commits/SKILL.md"
+      ],
+      "wave": "T002-T005"
+    },
+    "T005": {
+      "status": "DONE",
+      "did": "Verified exact discovery metadata and all four requirements against the public skill file.",
+      "files": [
+        ".agents/skills/onyx-conventional-commits/SKILL.md"
+      ],
+      "wave": "T002-T005"
+    }
+  },
+  "verified": [
+    {
+      "what": "Public skill file acceptance checks",
+      "result": "FR-001 through FR-004 passed via PowerShell assertions."
+    },
+    {
+      "what": "OnyxKit constitution fixture suite",
+      "command": "pwsh -NoProfile -File tests/onyxkit-constitution/Test-OnyxKitConstitution.ps1",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 4.3,
+      "result": "OnyxKit deterministic constitution fixture checks passed.",
+      "commit": "f244bed",
+      "tree": "34596f15fd3b593e2cd79afc4e1376ee87cae166"
+    }
+  ],
+  "concerns": [
+    {
+      "step": "implement",
+      "note": "The Onyx standards skill and index are absent in this checkout, a pre-existing repository prerequisite tracked by OK-5."
+    }
+  ],
+  "step_summaries": {
+    "implement": {
+      "summary": "Added and verified the repository-local Conventional Commits skill."
+    }
+  },
+  "last_action": "Verified all four requirements against the public skill file.",
+  "risk": {
+    "tier": "high",
+    "computed": "high",
+    "reasons": [
+      "44 files changed"
+    ]
+  },
+  "convergeStartedAt": "2026-12-26T12:54:44.421Z",
+  "convergePasses": [
+    {
+      "startedAt": "2026-12-26T12:54:36.910Z",
+      "by": "extension",
+      "finishedAt": "2026-12-26T12:55:06.580Z",
+      "added": [],
+      "completed": true
+    }
+  ]
+}
