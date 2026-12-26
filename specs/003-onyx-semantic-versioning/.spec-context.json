@@ -1,0 +1,288 @@
+{
+  "workflow": "companion",
+  "specName": "Onyx Semantic Versioning",
+  "branch": "feat/OK-4-onyx-semantic-versioning-skill",
+  "currentStep": "converge",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T12:33:49.253Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-26T12:36:14.006Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T12:36:15.167Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-26T12:36:15.168Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T12:36:15.169Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-26T12:36:15.170Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T12:36:22.471Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T12:36:37.853Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T12:37:07.082Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T12:37:07.084Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T12:37:07.085Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T12:37:07.086Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T006",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T12:37:07.088Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T12:37:07.348Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T12:37:46.804Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-26T12:38:19.916Z"
+    }
+  ],
+  "telemetryInstanceId": "538e16ee-e9a4-4b8d-a2f3-74423d497bc0",
+  "request": "c:\\Users\\chris\\AppData\\Roaming\\Code\\User\\globalStorage\\alfredoperez.speckit-companion\\spec-editor\\1798288429209-6zyd87e\\spec.md",
+  "unattended": true,
+  "expectations": [
+    "Release automation, publishing a release, or changing an existing version."
+  ],
+  "context": [
+    "area: repository-scoped Codex skills",
+    "constraint: exact Jira skill identity and SemVer reference"
+  ],
+  "coverage": {
+    "FR-001": {
+      "title": "OnyxKit MUST expose a discoverable skill with the supplied identity and Semantic Versioning 2.0.0 reference.",
+      "tests": [
+        "PowerShell check of repository skill path and exact Jira proposal"
+      ]
+    },
+    "FR-002": {
+      "title": "The skill MUST select stable major, minor, and patch bumps based on compatibility impact, including public deprecations and component resets.",
+      "tests": [
+        "Manual walkthrough of stable breaking change",
+        "addition",
+        "deprecation",
+        "and fix"
+      ]
+    },
+    "FR-003": {
+      "title": "The skill MUST apply the documented project scheme for initial development, report compatibility impact, and identify how to establish a stable public contract.",
+      "tests": [
+        "Manual walkthrough of the documented initial-development scheme and 1.0.0"
+      ]
+    },
+    "FR-004": {
+      "title": "The skill MUST explain prerelease precedence, build metadata precedence, and publishing a new version for changed release contents.",
+      "tests": [
+        "Manual walkthrough of prerelease ordering",
+        "metadata ties",
+        "and changed release contents"
+      ]
+    },
+    "FR-005": {
+      "title": "The skill MUST verify the bump against the documented public contract using Conventional Commits as evidence of intent, including supported CLI invocation, options, exit behavior, and documented output and file formats where applicable.",
+      "tests": [
+        "Manual walkthrough of a fix commit that removes a supported option"
+      ]
+    }
+  },
+  "classification": {
+    "scopeSignal": "none",
+    "projectedFiles": 1,
+    "projectedTasks": 6,
+    "verdict": "simple"
+  },
+  "selectedAt": "2026-12-26T12:33:49.253Z",
+  "source": "https://onyxdigital.atlassian.net/browse/OK-4",
+  "size": "simple",
+  "approach": "Add the supplied Markdown skill following the repository discovery layout and verify its public guidance.",
+  "intent": "Guide Onyx release version decisions from documented public compatibility.",
+  "currentTask": null,
+  "task_summaries": {
+    "T001": {
+      "status": "DONE",
+      "did": "Added the Jira-proposed skill at the repository discovery path",
+      "files": [
+        ".agents/skills/onyx-semantic-versioning/SKILL.md"
+      ]
+    },
+    "T002": {
+      "status": "DONE",
+      "did": "Verified exact Jira content, discoverability layout, and all SemVer and CLI contract scenarios against the skill",
+      "files": [
+        ".agents/skills/onyx-semantic-versioning/SKILL.md"
+      ],
+      "wave": "T002-T006"
+    },
+    "T003": {
+      "status": "DONE",
+      "did": "Verified exact Jira content, discoverability layout, and all SemVer and CLI contract scenarios against the skill",
+      "files": [
+        ".agents/skills/onyx-semantic-versioning/SKILL.md"
+      ],
+      "wave": "T002-T006"
+    },
+    "T004": {
+      "status": "DONE",
+      "did": "Verified exact Jira content, discoverability layout, and all SemVer and CLI contract scenarios against the skill",
+      "files": [
+        ".agents/skills/onyx-semantic-versioning/SKILL.md"
+      ],
+      "wave": "T002-T006"
+    },
+    "T005": {
+      "status": "DONE",
+      "did": "Verified exact Jira content, discoverability layout, and all SemVer and CLI contract scenarios against the skill",
+      "files": [
+        ".agents/skills/onyx-semantic-versioning/SKILL.md"
+      ],
+      "wave": "T002-T006"
+    },
+    "T006": {
+      "status": "DONE",
+      "did": "Verified exact Jira content, discoverability layout, and all SemVer and CLI contract scenarios against the skill",
+      "files": [
+        ".agents/skills/onyx-semantic-versioning/SKILL.md"
+      ],
+      "wave": "T002-T006"
+    }
+  },
+  "verified": [
+    {
+      "what": "OnyxKit PowerShell fixture suite",
+      "command": "pwsh -NoProfile -File tests/onyxkit-constitution/Test-OnyxKitConstitution.ps1",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 5.7,
+      "result": "OnyxKit deterministic constitution fixture checks passed.",
+      "commit": "365b302",
+      "tree": "b4987ef336279471b224b79c834d40caa9c8275f"
+    },
+    {
+      "result": "Exact ticket body and discovery metadata matched. Four acceptance scenarios passed a manual walkthrough.",
+      "what": "Public skill file against OK-4 and Semantic Versioning 2.0.0"
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Publish the Jira-supplied Markdown under the repository-scoped Codex skills directory",
+      "why": "Matches the repository skill layout and the supplied content",
+      "by": "agent",
+      "at": "2026-12-26T12:37:38.590Z"
+    }
+  ],
+  "concerns": [
+    {
+      "step": "implement",
+      "note": "Verified the discovery path and metadata without launching a fresh Codex session. The standards index and onyx-standards skill are absent from this checkout, as recorded in the constitution."
+    }
+  ],
+  "step_summaries": {
+    "implement": {
+      "summary": "Added and verified the onyx-semantic-versioning skill."
+    }
+  },
+  "last_action": "PowerShell fixture suite passed and the diff was reviewed.",
+  "risk": {
+    "tier": "high",
+    "computed": "high",
+    "reasons": [
+      "43 files changed"
+    ]
+  },
+  "convergeStartedAt": "2026-12-26T12:37:59.085Z",
+  "convergePasses": [
+    {
+      "startedAt": "2026-12-26T12:37:47.957Z",
+      "by": "extension",
+      "finishedAt": "2026-12-26T12:38:20.775Z",
+      "added": [],
+      "completed": true
+    }
+  ]
+}
