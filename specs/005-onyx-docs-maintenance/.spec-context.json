@@ -1,0 +1,283 @@
+{
+  "workflow": "companion",
+  "specName": "Onyx Documentation Maintenance",
+  "branch": "feat/OK-3-onyx-docs-maintenance-skill",
+  "currentStep": "converge",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T13:03:04.404Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-26T13:05:49.575Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T13:05:50.942Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-26T13:05:50.943Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T13:05:50.944Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-26T13:05:50.945Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T13:06:06.997Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:06:30.965Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:07:05.014Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:07:05.015Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:07:05.015Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:07:05.017Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T006",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:07:05.018Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:07:05.359Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T13:09:06.115Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-26T13:09:29.633Z"
+    }
+  ],
+  "telemetryInstanceId": "6869e319-d6df-4ffc-9290-f67f0159cc23",
+  "request": "c:\\Users\\chris\\AppData\\Roaming\\Code\\User\\globalStorage\\alfredoperez.speckit-companion\\spec-editor\\1798290184359-irjwxi5\\spec.md",
+  "unattended": true,
+  "expectations": [
+    "Changing CLI behaviour, authoring new standards, or adding scaffold assets to OnyxKit."
+  ],
+  "context": [
+    "area: .agents/skills",
+    "constraint: Onyx Base Constitution documentation and delivery requirements"
+  ],
+  "coverage": {
+    "FR-001": {
+      "title": "Discoverable skill, scope, and standards",
+      "tests": [
+        "Skill metadata and local-link checks"
+      ]
+    },
+    "FR-002": {
+      "title": "Planning documentation impact",
+      "tests": [
+        "New-switch planning walkthrough"
+      ]
+    },
+    "FR-003": {
+      "title": "Implementation updates and verification",
+      "tests": [
+        "Scaffold guide implementation walkthrough"
+      ]
+    },
+    "FR-004": {
+      "title": "Review and delivery reporting",
+      "tests": [
+        "Stale guidance review walkthrough"
+      ]
+    },
+    "FR-005": {
+      "title": "CLI switch and scaffold examples",
+      "tests": [
+        "Both Jira examples in the skill"
+      ]
+    }
+  },
+  "classification": {
+    "projectedFiles": 1,
+    "projectedTasks": 6,
+    "scopeSignal": "none",
+    "verdict": "simple"
+  },
+  "intent": "Help Solution Bootstrapper CLI maintainers keep guidance current throughout delivery.",
+  "size": "simple",
+  "source": "https://onyxdigital.atlassian.net/browse/OK-3",
+  "approach": "Add one repository-scoped Markdown skill and verify its discovery, guidance, and references.",
+  "selectedAt": "2026-12-26T13:03:04.404Z",
+  "currentTask": null,
+  "task_summaries": {
+    "T001": {
+      "status": "DONE",
+      "did": "Added the documentation maintenance skill with standards guidance and both CLI examples",
+      "files": [
+        ".agents/skills/onyx-docs-maintenance/SKILL.md"
+      ]
+    },
+    "T002": {
+      "status": "DONE",
+      "did": "Verified discovery, governance links, documentation workflow, and both examples",
+      "files": [
+        ".agents/skills/onyx-docs-maintenance/SKILL.md"
+      ],
+      "wave": "T002-T006"
+    },
+    "T003": {
+      "status": "DONE",
+      "did": "Verified discovery, governance links, documentation workflow, and both examples",
+      "files": [
+        ".agents/skills/onyx-docs-maintenance/SKILL.md"
+      ],
+      "wave": "T002-T006"
+    },
+    "T004": {
+      "status": "DONE",
+      "did": "Verified discovery, governance links, documentation workflow, and both examples",
+      "files": [
+        ".agents/skills/onyx-docs-maintenance/SKILL.md"
+      ],
+      "wave": "T002-T006"
+    },
+    "T005": {
+      "status": "DONE",
+      "did": "Verified discovery, governance links, documentation workflow, and both examples",
+      "files": [
+        ".agents/skills/onyx-docs-maintenance/SKILL.md"
+      ],
+      "wave": "T002-T006"
+    },
+    "T006": {
+      "status": "DONE",
+      "did": "Verified discovery, governance links, documentation workflow, and both examples",
+      "files": [
+        ".agents/skills/onyx-docs-maintenance/SKILL.md"
+      ],
+      "wave": "T002-T006"
+    }
+  },
+  "verified": [
+    {
+      "what": "Skill discovery and local governance links",
+      "result": "The repository skill name and frontmatter matched, all five requirement checks passed, and both constitution anchors resolved."
+    },
+    {
+      "what": "Walkthroughs for CLI switch, scaffold layout, and review",
+      "result": "Checked the required documentation updates, example verification, file-level findings, and delivery reporting."
+    },
+    {
+      "what": "OnyxKit PowerShell fixture suite",
+      "command": "pwsh -NoProfile -File tests/onyxkit-constitution/Test-OnyxKitConstitution.ps1",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 4.2,
+      "result": "OnyxKit deterministic constitution fixture checks passed.",
+      "commit": "31562f9",
+      "tree": "178a28b57be225c22bd7f9be8b9ef95db47fe47a"
+    },
+    {
+      "what": "Independent documentation reviews",
+      "result": "Two reviewers found all five requirements satisfied and both local links valid. Clarified how to find the scaffold references when the consuming project moves the example files."
+    }
+  ],
+  "concerns": [
+    {
+      "note": "The ticket's consuming-project standards, bootstrapper script, and scaffold contract are absent from OnyxKit. The examples were walked through against the published skill instructions without running the consuming CLI.",
+      "step": "implement"
+    }
+  ],
+  "step_summaries": {
+    "implement": {
+      "summary": "Added and checked the onyx-docs-maintenance skill for planning, implementation, review, and standalone maintenance."
+    }
+  },
+  "last_action": "Verified skill discovery metadata, references and example walkthroughs.",
+  "risk": {
+    "tier": "high",
+    "computed": "high",
+    "reasons": [
+      "45 files changed"
+    ]
+  },
+  "convergeStartedAt": "2026-12-26T13:09:16.693Z",
+  "convergePasses": [
+    {
+      "startedAt": "2026-12-26T13:09:06.915Z",
+      "by": "extension",
+      "finishedAt": "2026-12-26T13:09:30.613Z",
+      "added": [],
+      "completed": true
+    }
+  ]
+}
