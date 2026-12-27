@@ -50,6 +50,28 @@ the workflow.
 14. Do not allow multiple sub-agents to modify the repository
     concurrently.
 
+## Companion Metadata Preflight
+
+During command preflight, check that the current execution environment can
+run the installed Companion metadata writer. From the repository root,
+try `python3`, `python`, or on Windows `py -3`. Verify the candidate with
+`--version` and then run
+`<python command> .specify/extensions/companion/scripts/write-context.py --help`.
+Use the first command that reports Python 3 and starts the writer successfully.
+
+If the sandbox cannot discover or launch Python, repeat the version and help
+probes through the approved repository-shell execution path, when available.
+Record whether that path was required. Pass the verified command and execution
+mode to each phase that runs a Companion hook. Substitute the verified Python
+command in the installed hook instructions and preserve the script and its
+arguments. When the command requires approved execution, request it for the
+specific hook invocation and run it from the repository root.
+
+If the prescribed hook cannot run after those checks, follow its documented
+fallback. Report the specific metadata operation skipped and the observed
+cause. Record a metadata-only skip as a limitation when the hook permits the
+phase to continue. A successful fallback invocation needs no limitation entry.
+
 ## Workflow Configuration
 
 | Phase     | Model       | Reasoning | JIRA target status       |
@@ -290,6 +312,7 @@ execute its nominated phase:
 - Relevant specification and artefact paths.
 - Previous phase outcomes.
 - Relevant engineering decisions.
+- Verified Companion Python command and execution mode, when the phase uses hooks.
 - Outstanding issues and constraints.
 
 Avoid passing full conversation histories or unnecessary artefact

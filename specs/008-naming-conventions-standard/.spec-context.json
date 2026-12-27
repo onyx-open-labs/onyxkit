@@ -4,7 +4,15 @@
   "branch": "008-naming-conventions-standard",
   "selectedAt": "2026-12-27T03:03:34.410Z",
   "currentStep": "specify",
-  "status": "draft",
-  "history": [],
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T05:07:56.753Z"
+    }
+  ],
   "telemetryInstanceId": "173b0fc3-f9f5-454a-80ad-6008ea36683b"
 }
