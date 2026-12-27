@@ -1,6 +1,6 @@
 ---
 name: onyxkit-build
-description: Execute the complete Spec Kit software development lifecycle for a JIRA issue using sequential, specialised sub-agents with nominated models, structured handovers, quality gates and token usage reporting.
+description: Execute the complete Spec Kit software development lifecycle for a Jira issue or an ordered backlog of Jira issues using sequential, specialised sub-agents, a branch per issue, quality gates and token usage reporting.
 ---
 
 # OnyxKit Build
@@ -12,9 +12,9 @@ Spec Kit, OnyxKit engineering standards and JIRA issue tracking.
 
 ## Inputs
 
-- JIRA issue key or URL (required).
+- Jira issue key or URL, or an ordered list of keys or URLs (required).
 - Target repository (default: current repository).
-- Target branch (optional; Phase 0 selects the default).
+- Existing workflow branch (optional for explicitly resuming an issue).
 
 Request clarification if a required input is missing.
 
@@ -49,6 +49,24 @@ the workflow.
 13. Do not execute phase-specific work in the parent agent.
 14. Do not allow multiple sub-agents to modify the repository
     concurrently.
+
+## Ordered Backlog
+
+For a list of issues, run the complete workflow for one issue at a time in
+the supplied order. Apply preflight and Phase 0 separately to each new
+issue. Keep phase reports and usage totals scoped to the individual issue.
+
+Advance only after the current issue has a verified pull request into
+`develop`, Jira confirms `In Review`, and the final Jira usage report has
+been published. Independent issues can proceed while earlier pull requests
+are in review. If the next issue depends on an earlier change, wait until
+that change is merged into `develop` before starting the next issue.
+
+If an issue is blocked or needs approval, preserve its branch and artefacts
+and pause the backlog at that issue. Report completed issues and their pull
+requests, the issue awaiting action, and the remaining issues in order. On
+resume, continue from the first unfinished step and leave completed runs
+intact.
 
 ## Companion Metadata Preflight
 
@@ -103,8 +121,17 @@ Instructions:
 
 1. Review the Jira issue and confirm its current status, key, summary,
    target repository, and workflow configuration.
-2. Check the current Git branch. If its name is `develop` regardless of
-   case, create and check out a new branch from its current HEAD. Use
+2. For each new issue, verify the working tree is clean, including untracked
+   files, before switching branches. Identify the remote for the target
+   repository and fetch its `develop` branch. Record the fetched commit SHA.
+   Switch to local `develop`, creating it from the fetched commit if needed.
+   Verify local `develop` is at that commit or is an ancestor of it, then
+   fast-forward only and confirm `develop` HEAD equals the fetched commit.
+   If the tree is dirty, the target remote or its `develop` branch cannot be
+   verified, local `develop` is ahead or has diverged, or a Git command
+   fails, report the blocker and preserve existing work.
+
+   Create and check out a new branch from the verified `develop` HEAD. Use
    `feat/<JIRA-KEY>-<summary-slug>`, for example
    `feat/OK-7-naming-conventions-standard`. Keep the issue key as Jira
    returns it. Use a short phrase from the issue summary for the slug,
@@ -113,9 +140,14 @@ Instructions:
    slug. Validate the name with `git check-ref-format --branch`, then use
    `git switch -c` with the validated name. If the branch already exists or
    Git refuses the switch, report the blocker and preserve the existing
-   branches and worktree. On other branches, keep the current branch as the
-   default. Resolve any conflict with an explicitly requested target branch
-   before proceeding.
+   branches and worktree. Confirm the new branch HEAD equals the recorded
+   `develop` commit before running Specify.
+
+   For an explicit resume, verify the existing branch belongs to the same
+   Jira issue using the prior kickoff record or confirmed workflow handover.
+   Reuse that branch and continue from the first unfinished step. If its
+   ownership or the working tree state is unclear, report the blocker and
+   preserve existing work.
 3. Verify the active workflow branch and post a Jira issue comment titled
    `OnyxKit Build | Phase 0 | Manager Kickoff`.
    State that the build workflow has begun, identify the repository and
@@ -138,8 +170,9 @@ Instructions:
 
 Completion criteria:
 
-- The workflow branch is checked out. When starting on `develop`, the new
-  branch begins at the original `develop` HEAD.
+- The workflow branch is checked out. For a new issue, its starting commit
+  matches the fetched `develop` commit for the target repository. For a
+  resumed issue, the existing branch is verified against that Jira issue.
 - Jira confirms the kickoff comment and its ID.
 - The comment identifies the repository and branch and lists the planned
   phases and their outcomes in order.
