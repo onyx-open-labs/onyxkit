@@ -5,7 +5,7 @@ Follow [the Onyx Base Constitution](../constitution/constitution.md#iii-behaviou
 ## Requirements
 
 - Behaviour changes require appropriate automated tests. When automation is impractical, record the reason and provide alternative evidence.
-- Test observable behaviour and keep tests deterministic, independent and repeatable. Cover successful and failing paths through critical workflows.
+- Test observable behaviour and keep tests deterministic, independent and repeatable. Cover success and material failure paths through the normal entry points of critical workflows. Follow the [error-handling standard](./error-handling.md) for applicable checks, including exclusion of sensitive details and preservation of correlation in errors and logs.
 - Assess test quality and relevant coverage. A coverage percentage alone is insufficient evidence.
 
 ## Recommended practice

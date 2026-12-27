@@ -18,7 +18,7 @@ Select the relevant local standards, apply them within the requested scope and r
 | Structure, references, CI or Spec Kit assets | [Repository and architecture](../../../docs/standards/repository-architecture.md) |
 | Code, naming, async behaviour or refactoring | [Coding](../../../docs/standards/coding.md) |
 | Behaviour, defects or verification plans | [Testing](../../../docs/standards/testing.md) |
-| API failures, retries, timeouts or jobs | [Error handling](../../../docs/standards/error-handling.md) |
+| API or CLI errors, external failures, timeouts, retries or job recovery | [Error handling](../../../docs/standards/error-handling.md) |
 | Diagnostics, correlation or audit | [Logging](../../../docs/standards/logging.md) |
 | Trust boundaries, authentication, authorisation, configuration or inputs | [Security and configuration](../../../docs/standards/configuration-security.md) |
 | README, comments or agent instructions | [Documentation and AI guidance](../../../docs/standards/documentation-ai.md) |
@@ -35,6 +35,7 @@ Identify affected boundaries, expected behaviour, applicable requirements and ch
 ## Implement and review
 
 - For implementation, use supported local patterns and make focused changes. For behavioural defects, prefer a failing reproduction test, the fix and relevant regression checks. Explain when upfront testing or automation is impractical and record alternative evidence.
+- Apply the [error-handling standard](../../../docs/standards/error-handling.md) when implementing or reviewing external failures, timeouts, retries and jobs. Check cancellation, duplicate effects and recovery where applicable.
 - For review, inspect the actual diff and affected context. Give each finding a file reference, applicable rule, consequence and proportionate remedy. Label recommendations and proposed changes so the reader can identify any adopted rule behind a finding. Check compatibility, migration, dependency risk, access control and recovery where affected. Keep review-only requests read-only.
 
 ## Verify and report
