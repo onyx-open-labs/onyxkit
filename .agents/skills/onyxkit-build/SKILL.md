@@ -33,13 +33,14 @@ the workflow.
    preflight and before any workflow status transition.
 6. Spawn a new sub-agent for each phase.
 7. Start each sub-agent with a fresh context.
-8. Record the workflow start and each agent's spawn time in UTC. Keep the
-   parent thread ID, returned agent path, and child thread ID when exposed.
-   Provide a compact, structured handover to each sub-agent.
+8. Record the workflow start and each agent's spawn and finish times in UTC.
+   Keep the parent thread ID, returned agent path, and child thread ID when
+   exposed. Provide a compact, structured handover to each sub-agent.
 9. Require each sub-agent to read relevant repository instructions,
    engineering standards and preceding phase artefacts.
-10. Wait for the current agent to finish. Collect its usage, publish one
-    phase report, and retain the Jira comment ID before advancing.
+10. Wait for the current agent to finish. Collect its usage privately,
+    publish one phase report, and retain the Jira comment ID before
+    advancing. Publish token usage only in the closing Jira summary.
 11. Stop the workflow if an issue blocks progression or a workflow action
     requires human approval before it can proceed. UAT and final approval
     are part of the engineering handover after pull request creation.
@@ -272,10 +273,11 @@ After Manager Closeout verifies the change and confirms the pull request,
 the orchestrator transitions the issue to the exact Jira destination
 `In Review`. Confirm the destination returned by Jira, or accept the
 current status if Jira already shows `In Review`. Collect Manager Closeout
-usage and publish the final Jira report with the commit and pull request
+usage and publish the Jira closeout report with the commit and pull request
 links, the confirmed status, and the handover for engineer UAT and final
 approval. If the transition fails, report the actual status and blocker in
-the final comment. The workflow ends at the engineering handover.
+the closeout comment. Publish the token usage summary after the closeout
+report as the final Jira action.
 
 ## Sub-Agent Handover
 
@@ -300,13 +302,13 @@ the repository.
 
 Give every sub-agent the template below. The sub-agent provides the work,
 artefacts, decisions, validation, blockers and handover. The orchestrator
-adds the configured model and reasoning, confirms the Jira status, measures
-usage and publishes the comment. For Manager Kickoff, append the phase
+adds the configured model and reasoning, confirms the Jira status and
+publishes the comment. For Manager Kickoff, append the phase
 report to the kickoff comment using its returned ID and preserve the
 announcement. For Manager Closeout, include the phase report in the final
-Jira comment. If a phase is retried, update its existing comment and retain
-each attempt's outcome and measurement. Report `Not run` in the workflow
-summary for phases that never started.
+Jira closeout comment. If a phase is retried, update its existing comment
+with each attempt's outcome and retain the measurements privately for the
+closing summary.
 
 ```markdown
 ## OnyxKit Build | Phase <number> | <name>
@@ -321,42 +323,37 @@ summary for phases that never started.
 - **Validation** <checks and outcomes, plus reasons for skipped or inapplicable checks>
 - **Blockers and limitations** <items and their impact, or None>
 - **Handover** <next phase and inputs, review readiness, or action needed>
-
-| Input | Cached input | Output | Reasoning | Total | Coverage | Source |
-| ---: | ---: | ---: | ---: | ---: | --- | --- |
-| <count> | <count> | <count> | <count> | <count> | <Measured, Partial, or Unavailable> | <runtime source or reason unavailable> |
 ```
 
-### Collect token usage
+## Usage Reporting
 
-1. In preflight, check for per-agent usage in the runtime tooling. When
-   running in Codex, also check for readable local session logs under
-   `$CODEX_HOME/sessions` or `~/.codex/sessions`. This check is independent
-   of Spec Kit Companion timing and Python. Continue if neither source is
-   exposed, and report the specific limitation.
-2. After the agent finishes, prefer usage tied to its completed run from
-   the runtime. In Codex, use the local fallback when the agent tools omit
-   usage. Run this from the skill directory, passing the parent thread ID
-   explicitly if `CODEX_THREAD_ID` is unavailable:
+Use [onyxkit-usage-reporting](../onyxkit-usage-reporting/SKILL.md) to collect,
+validate, price, aggregate and format usage for the build. The orchestrator
+keeps the measurements privately and handles publication.
 
-   ```powershell
-   ./scripts/Get-PhaseTokenUsage.ps1 -AgentPath $phaseAgentPath -SpawnedAt $phaseSpawnedAt
-   ```
-
-   The reader matches the parent ID, agent path and UTC spawn window to the
-   child rollout. Use `-ThreadId` if known and `-ObservedAt` to bound a
-   historical run. The reader returns counters from the final cumulative
-   `total_token_usage` event before the first completed child turn. If the
-   rollout or completion event has not appeared yet, retry the read once
-   before publishing. Use only numeric counters in reports. Keep session
-   IDs, local paths and transcript contents out of Jira.
-3. Record the runtime's total and the input, cached input, output and
-   reasoning fields separately. Cached input is included in input and
-   reasoning is included in output for Codex. Never add those subsets again
-   or sum cumulative snapshots. Preserve reported zeroes. Use `Unavailable`
-   for an absent counter and explain the cause. Mark coverage `Partial`
-   if only some counters or attempts were measured. Use a separate row per
-   attempt and count each measured attempt once. Never estimate usage.
+1. During preflight, identify available telemetry sources using the reporting
+   skill. Build execution can proceed when usage or pricing is unavailable.
+2. After each phase attempt ends, including failures and retries, use the
+   skill's collection and validation steps with `Agent` scope. Record the
+   phase, attempt number, result, requested model, reasoning level, UTC spawn
+   and finish times, and available thread and agent identifiers. Retain one
+   usage record per attempt, including records with missing measurements.
+   For the Codex session-log fallback, use the existing
+   [Get-PhaseTokenUsage.ps1](scripts/Get-PhaseTokenUsage.ps1) utility. If the
+   child rollout or completion event has not appeared, retry the read once.
+3. After the Jira closeout report or the last failure report for a run that
+   ends early, record the workflow finish time and use the reporting skill
+   with `Workflow` scope. Provide the workflow name (`OnyxKit Build`), run
+   identifier, result, UTC start and finish, all configured phases in
+   workflow order, recorded attempts, workflow-scoped orchestrator telemetry
+   when available, and any verified local pricing configuration. Select
+   `Parent orchestrator` as the destination.
+4. Use the returned report for the consolidated workflow report and the
+   final Jira comment. Include the phase subtotals, measured phase-agent
+   subtotal, orchestrator usage, and workflow total. Show `Not run` for
+   phases that never started. If the complete total is unavailable, mark
+   it `Unavailable` and explain the missing coverage. Keep session IDs,
+   local paths and transcript contents out of Jira.
 
 ## Failure Handling
 
@@ -385,13 +382,8 @@ Return a consolidated report containing:
 - Repository and branch.
 - Phase results.
 - Models and reasoning levels used.
-- Token usage by phase and measured phase-agent subtotal, including Manager
-  Kickoff and Manager Closeout.
-- Number of measured phase attempts out of the number that ran. Mark the
-  subtotal as partial if any attempt lacks a measured total.
-- Orchestrator usage, if a runtime measurement is scoped to this workflow.
-  State its coverage separately. Report a workflow total only when both
-  phase-agent and orchestrator usage are measured for the complete run.
+- The usage report from `onyxkit-usage-reporting`, including measurement
+  coverage, duration and estimated API-equivalent cost.
 - Build and test results.
 - Generated artefacts.
 - Commit SHA and subject, push result, and pull request URL with head and base.
@@ -399,7 +391,10 @@ Return a consolidated report containing:
 - Engineering handover for UAT and final approval.
 - Final JIRA issue status.
 
-Use the same token columns as the phase report in the workflow summary.
-Calculate each subtotal only from measured values for that column and mark
-incomplete columns as partial. Keep the measured phase-agent subtotal
-visible when complete workflow usage is unavailable.
+### Publish the Jira token usage summary
+
+As the final Jira action, post the returned usage report as one comment
+titled `OnyxKit Build | Token Usage Summary` on the same issue. Defer
+publication while the workflow is paused for approval or a recoverable
+blocker. Confirm the comment and retain its ID. If the write is unclear,
+check for the comment before retrying.
