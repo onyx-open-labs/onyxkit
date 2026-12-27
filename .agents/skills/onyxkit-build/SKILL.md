@@ -341,19 +341,41 @@ keeps the measurements privately and handles publication.
    For the Codex session-log fallback, use the existing
    [Get-PhaseTokenUsage.ps1](scripts/Get-PhaseTokenUsage.ps1) utility. If the
    child rollout or completion event has not appeared, retry the read once.
-3. After the Jira closeout report or the last failure report for a run that
-   ends early, record the workflow finish time and use the reporting skill
-   with `Workflow` scope. Provide the workflow name (`OnyxKit Build`), run
-   identifier, result, UTC start and finish, all configured phases in
-   workflow order, recorded attempts, workflow-scoped orchestrator telemetry
-   when available, and any verified local pricing configuration. Select
-   `Parent orchestrator` as the destination.
-4. Use the returned report for the consolidated workflow report and the
-   final Jira comment. Include the phase subtotals, measured phase-agent
-   subtotal, orchestrator usage, and workflow total. Show `Not run` for
-   phases that never started. If the complete total is unavailable, mark
-   it `Unavailable` and explain the missing coverage. Keep session IDs,
-   local paths and transcript contents out of Jira.
+3. After confirming the Jira closeout report or the last failure report for
+   a run that ends early, record the workflow finish time and prepare the
+   usage report. Use `Workflow` scope and `Parent orchestrator` as the
+   destination. Provide the workflow name (`OnyxKit Build`), run identifier,
+   result, UTC start and finish, configured phases in workflow order, phase
+   attempts, scoped orchestrator telemetry, and any verified local pricing.
+4. Refresh orchestrator telemetry immediately before publishing the Jira usage
+   comment, after all other workflow and Jira actions. Use the latest
+   validated counters attributable to the workflow through that cutoff.
+   For cumulative session telemetry, use the latest snapshot and subtract a
+   verified pre-run baseline when the session includes earlier work. If the
+   baseline cannot be verified, use a narrower attributable interval and
+   describe its coverage. Recalculate the report if a confirmed retry gives
+   a later snapshot.
+5. Use the reporting skill's validated measurements and priced subtotals for
+   the build's published reports. This build-specific presentation applies to
+   both the Jira comment and the final workflow report.
+
+   - Keep the per-phase rows, measured phase-agent subtotal, and orchestrator
+     row. Show `Not run` for phases that never started.
+   - Report a complete workflow total when coverage is complete. Otherwise,
+     report an **Indicative workflow total** using the sum of the latest
+     attributable phase-agent and orchestrator measurements, including
+     retries, through the publication cutoff. Sum verified API-equivalent
+     costs separately for the portion that can be priced. Count each execution
+     once and preserve measured zeros.
+   - Include the UTC snapshot cutoff and measured attempt count. Briefly name
+     any usage or pricing excluded, such as final publication and response
+     activity after the snapshot. State the scope of the cost subtotal when
+     it covers a smaller portion than the token subtotal.
+   - Omit metrics with no verified basis. Use an em dash for such cells in a
+     shared table and explain the gap once in the coverage note. If no usage
+     was captured, omit the numeric total and state that no attributable
+     measurements were captured. Keep session IDs, local paths and transcript
+     contents out of Jira.
 
 ## Failure Handling
 
@@ -393,8 +415,9 @@ Return a consolidated report containing:
 
 ### Publish the Jira token usage summary
 
-As the final Jira action, post the returned usage report as one comment
-titled `OnyxKit Build | Token Usage Summary` on the same issue. Defer
-publication while the workflow is paused for approval or a recoverable
+As the final Jira action, post the build's usage report as one comment
+titled `OnyxKit Build | Token Usage Summary` on the same issue. Apply the
+publication cutoff and indicative total rules in [Usage Reporting](#usage-reporting).
+Defer publication while the workflow is paused for approval or a recoverable
 blocker. Confirm the comment and retain its ID. If the write is unclear,
-check for the comment before retrying.
+check for the comment before refreshing the snapshot and retrying.
