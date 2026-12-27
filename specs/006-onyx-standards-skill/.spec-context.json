@@ -1,0 +1,598 @@
+{
+  "workflow": "companion",
+  "specName": "Onyx Standards Skill",
+  "branch": "feat/OK-5-onyx-standards-skill",
+  "currentStep": "converge",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T13:43:29.689Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-26T13:45:34.102Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T13:45:40.358Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:46:30.869Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T13:46:38.260Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:47:22.003Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T13:47:29.236Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:47:43.013Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:48:45.553Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T006",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:48:45.988Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T010",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:48:46.587Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:48:46.946Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T009",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:48:47.463Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T013",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:48:48.376Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:48:54.985Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T007",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:48:56.116Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T011",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:48:56.794Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:49:01.505Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T008",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:49:02.184Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T012",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:49:02.970Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T014",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:49:39.530Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T015",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:49:47.026Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T016",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:49:53.466Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T017",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:50:20.722Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T018",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:50:30.010Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T019",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:50:38.062Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T020",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:50:46.813Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T021",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:51:18.736Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-26T13:51:19.068Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-26T13:54:09.826Z"
+    }
+  ],
+  "telemetryInstanceId": "540d6f0a-b542-432b-b638-09c704fead0a",
+  "request": "c:\\Users\\chris\\AppData\\Roaming\\Code\\User\\globalStorage\\alfredoperez.speckit-companion\\spec-editor\\1798292609643-ffkmta8\\spec.md",
+  "unattended": true,
+  "expectations": [
+    "Runtime behaviour, delivery automation and changes to the governing constitution."
+  ],
+  "context": [
+    "OK-5 acceptance criteria and proposed skill",
+    "Constitution 0.5.0 defines adoption and locates the skill and standards index",
+    "Current checkout has no standards index or topic content"
+  ],
+  "coverage": {
+    "FR-001": {
+      "title": "The toolkit MUST provide a discoverable standards skill with resolvable links to an authority index and all 12 issue topics.",
+      "tasks": [
+        "T002",
+        "T003",
+        "T004",
+        "T005",
+        "T006",
+        "T007",
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014",
+        "T015",
+        "T017",
+        "T021"
+      ],
+      "tests": [
+        "Public skill frontmatter and relative link checks across 12 indexed topics"
+      ]
+    },
+    "FR-002": {
+      "title": "The skill MUST guide contributors to discover local instructions, the constitution where present, the stack, supported tools and relevant standards, report unavailable resources, and distinguish adopted rules, recommendations and proposals.",
+      "tasks": [
+        "T014",
+        "T016",
+        "T017",
+        "T021"
+      ],
+      "tests": [
+        "Missing-resource",
+        "non-.NET and adoption scenarios"
+      ]
+    },
+    "FR-003": {
+      "title": "The skill MUST guide planning to identify affected boundaries, expected behaviour, applicable requirements, proportionate verification, relevant exclusions and policy conflicts or exceptions.",
+      "tasks": [
+        "T017",
+        "T018"
+      ],
+      "tests": [
+        "CLI contract planning and policy conflict walkthrough"
+      ]
+    },
+    "FR-004": {
+      "title": "The skill MUST guide scoped implementation and review using existing patterns and findings that cite the file, rule, consequence and remedy.",
+      "tasks": [
+        "T017",
+        "T019"
+      ],
+      "tests": [
+        "Behavioural regression and read-only documentation review walkthrough"
+      ]
+    },
+    "FR-005": {
+      "title": "The skill MUST guide discovery of approved checks and reporting of actual results, blocked or omitted checks, compatibility implications and unresolved assumptions or exceptions.",
+      "tasks": [
+        "T017",
+        "T020"
+      ],
+      "tests": [
+        "Approved check and blocked prerequisite walkthrough"
+      ]
+    }
+  },
+  "classification": {
+    "projectedFiles": 14,
+    "projectedTasks": 7,
+    "scopeSignal": "none",
+    "verdict": "normal"
+  },
+  "intent": "Help contributors find and apply adopted Onyx standards and report verification evidence.",
+  "size": "normal",
+  "source": "https://onyxdigital.atlassian.net/jira/browse/OK-5",
+  "selectedAt": "2026-12-26T13:43:29.689Z",
+  "planBlocks": [],
+  "planBlocksPicked": [],
+  "decisions": [
+    {
+      "decision": "Create the index and 12 topic pages",
+      "why": "The checkout lacks them and the Jira issue requires resolving references",
+      "rejected": "Defer the missing destinations",
+      "by": "agent",
+      "at": "2026-12-26T13:46:29.576Z"
+    },
+    {
+      "decision": "Derive authority from the constitution",
+      "why": "It defines adoption and source rules",
+      "rejected": "Introduce additional mandatory policy",
+      "by": "agent",
+      "at": "2026-12-26T13:46:29.576Z"
+    },
+    {
+      "decision": "Use file checks and walkthroughs",
+      "why": "The public interface is skill metadata and Markdown",
+      "rejected": "Add runtime tests",
+      "by": "agent",
+      "at": "2026-12-26T13:46:29.576Z"
+    }
+  ],
+  "step_summaries": {
+    "plan": {
+      "summary": "Planned the skill, baseline topics and scenario verification.",
+      "key_finding": "The constitution defines authority, adoption and the two entry point paths."
+    },
+    "tasks": {
+      "summary": "21 tasks in 10 waves across setup, foundational, story and verification phases."
+    },
+    "implement": {
+      "summary": "Implemented the standards skill and its 12-topic baseline and verified all five requirements."
+    }
+  },
+  "approach": "Use the existing skill layout and implement the linked topic baseline. Verify metadata, paths, governance and scenario coverage.",
+  "currentTask": "T021",
+  "task_summaries": {
+    "T001": {
+      "status": "DONE",
+      "did": "Confirmed constitution, existing skill layout, missing standards and repository verification entry points.",
+      "files": [
+        "docs/constitution/constitution.md"
+      ]
+    },
+    "T002": {
+      "status": "DONE",
+      "did": "Added constitution-aligned topic guidance and verified headings, source links and whitespace.",
+      "files": [
+        "docs/standards/repository-architecture.md"
+      ]
+    },
+    "T006": {
+      "status": "DONE",
+      "did": "Added constitution-aligned topic guidance and verified headings, source links and whitespace.",
+      "files": [
+        "docs/standards/logging.md"
+      ]
+    },
+    "T010": {
+      "status": "DONE",
+      "did": "Added constitution-aligned topic guidance and verified headings, source links and whitespace.",
+      "files": [
+        "docs/standards/dependency-supply-chain.md"
+      ]
+    },
+    "T005": {
+      "status": "DONE",
+      "did": "Wrote and checked constitution-based topic guidance.",
+      "files": [
+        "docs/standards/error-handling.md"
+      ]
+    },
+    "T009": {
+      "status": "DONE",
+      "did": "Wrote and checked constitution-based topic guidance.",
+      "files": [
+        "docs/standards/delivery-review.md"
+      ]
+    },
+    "T013": {
+      "status": "DONE",
+      "did": "Wrote and checked constitution-based topic guidance.",
+      "files": [
+        "docs/standards/release-operations.md"
+      ]
+    },
+    "T003": {
+      "status": "DONE",
+      "did": "Added constitution-aligned topic guidance and checked structure, authority link and topic coverage.",
+      "files": [
+        "docs/standards/coding.md"
+      ]
+    },
+    "T007": {
+      "status": "DONE",
+      "did": "Added constitution-aligned topic guidance and checked structure, authority link and topic coverage.",
+      "files": [
+        "docs/standards/configuration-security.md"
+      ]
+    },
+    "T011": {
+      "status": "DONE",
+      "did": "Added constitution-aligned topic guidance and checked structure, authority link and topic coverage.",
+      "files": [
+        "docs/standards/contracts-compatibility.md"
+      ]
+    },
+    "T004": {
+      "status": "DONE",
+      "did": "Documented behaviour-focused testing requirements and proportionate evidence.",
+      "files": [
+        "docs/standards/testing.md"
+      ]
+    },
+    "T008": {
+      "status": "DONE",
+      "did": "Documented accurate guidance and authorised AI-assisted workflows.",
+      "files": [
+        "docs/standards/documentation-ai.md"
+      ]
+    },
+    "T012": {
+      "status": "DONE",
+      "did": "Documented persistent data compatibility, state consistency and recovery.",
+      "files": [
+        "docs/standards/data-migrations.md"
+      ]
+    },
+    "T014": {
+      "status": "DONE",
+      "did": "Created and checked the authority and adoption index and all 12 topic targets.",
+      "files": [
+        "docs/standards/README.md"
+      ]
+    },
+    "T015": {
+      "status": "DONE",
+      "did": "Confirmed the public skill metadata and topic traversal were blocked by the expected missing skill.",
+      "files": [
+        ".agents/skills/onyx-standards/SKILL.md"
+      ]
+    },
+    "T016": {
+      "status": "DONE",
+      "did": "Confirmed the absent skill could not direct missing-resource, non-.NET or proposal-only scenarios.",
+      "files": [
+        ".agents/skills/onyx-standards/SKILL.md"
+      ]
+    },
+    "T017": {
+      "status": "DONE",
+      "did": "Added the discoverable standards skill and verified its entry point and all 13 standards destinations.",
+      "files": [
+        ".agents/skills/onyx-standards/SKILL.md"
+      ]
+    },
+    "T018": {
+      "status": "DONE",
+      "did": "Walked through a CLI contract change and policy conflict with project-specific checks and exclusions.",
+      "files": [
+        ".agents/skills/onyx-standards/SKILL.md"
+      ]
+    },
+    "T019": {
+      "status": "DONE",
+      "did": "Walked through regression evidence for a behavioural fix and actionable findings for a read-only documentation review.",
+      "files": [
+        ".agents/skills/onyx-standards/SKILL.md"
+      ]
+    },
+    "T020": {
+      "status": "DONE",
+      "did": "Walked through command discovery, a successful check, a blocked prerequisite and a compatibility implication.",
+      "files": [
+        ".agents/skills/onyx-standards/SKILL.md"
+      ]
+    },
+    "T021": {
+      "status": "DONE",
+      "did": "Validated skill discovery, all public references and anchors, adoption guidance, and the existing repository fixture suite.",
+      "files": [
+        "docs/standards",
+        ".agents/skills/onyx-standards"
+      ]
+    }
+  },
+  "verified": [
+    {
+      "what": "OnyxKit constitution fixture suite",
+      "command": "pwsh -NoProfile -File tests/onyxkit-constitution/Test-OnyxKitConstitution.ps1",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 4.1,
+      "result": "OnyxKit deterministic constitution fixture checks passed.",
+      "commit": "dbda596",
+      "tree": "e2ec633bbd2a19f6bc2e124c77010351e4c2d8a2"
+    },
+    {
+      "what": "Tracked diff whitespace",
+      "command": "git diff --check",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.1,
+      "result": "no output",
+      "commit": "dbda596",
+      "tree": "e2ec633bbd2a19f6bc2e124c77010351e4c2d8a2"
+    },
+    {
+      "what": "Public Markdown entry points",
+      "result": "Discovery frontmatter, 12 topics, 43 links and heading anchors, and whitespace passed."
+    },
+    {
+      "what": "Scenario walkthroughs",
+      "result": "Missing resources, non-.NET stack discovery, proposal status, planning, scoped review, and verification evidence reviewed against the public skill."
+    },
+    {
+      "what": "Independent requirements and governance reviews",
+      "result": "All five requirements met. Four governance wording corrections applied and independently rechecked."
+    }
+  ],
+  "risk": {
+    "tier": "high",
+    "computed": "high",
+    "reasons": [
+      "59 files changed"
+    ]
+  },
+  "concerns": [
+    {
+      "note": "Skill discovery was checked through the repository path and frontmatter. A fresh Codex session was not launched to exercise runtime discovery.",
+      "step": "implement"
+    }
+  ],
+  "last_action": "Reran the repository fixture suite and resolved all independent review findings.",
+  "convergeStartedAt": "2026-12-26T13:54:12.346Z",
+  "convergePasses": [
+    {
+      "startedAt": "2026-12-26T13:54:10.698Z",
+      "by": "extension",
+      "before": [
+        "T001",
+        "T002",
+        "T003",
+        "T004",
+        "T005",
+        "T006",
+        "T007",
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014",
+        "T015",
+        "T016",
+        "T017",
+        "T018",
+        "T019",
+        "T020",
+        "T021"
+      ]
+    }
+  ],
+  "assistant": "codex"
+}
