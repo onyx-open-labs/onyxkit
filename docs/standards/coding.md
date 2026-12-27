@@ -68,6 +68,7 @@ Update the artifact that owns a changed requirement or design decision. Review t
 
 ## Related standards
 
+- [Naming conventions](./naming-conventions.md)
 - [Repository and architecture](./repository-architecture.md)
 - [Testing](./testing.md)
 - [Error handling](./error-handling.md)
