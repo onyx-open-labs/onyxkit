@@ -40,8 +40,9 @@ the workflow.
    engineering standards and preceding phase artefacts.
 10. Wait for the current agent to finish. Collect its usage, publish one
     phase report, and retain the Jira comment ID before advancing.
-11. Stop the workflow if a blocking issue occurs or human approval
-    is required.
+11. Stop the workflow if an issue blocks progression or a workflow action
+    requires human approval before it can proceed. UAT and final approval
+    are part of the engineering handover after pull request creation.
 12. Do not substitute unavailable models or reasoning levels
     without user approval.
 13. Do not execute phase-specific work in the parent agent.
@@ -58,7 +59,7 @@ the workflow.
 | Tasks     | gpt-6-luna  | low       | Tasks                    |
 | Implement | gpt-6.2-sol | low       | Implement                |
 | Converge  | gpt-6.2-sol | low       | Converge                 |
-| Manager Closeout | gpt-6.2-sol | low | Done after verification and pull request creation |
+| Manager Closeout | gpt-6.2-sol | low | In Review after pull request creation |
 
 Preflight verifies that all five exact destination names are configured for
 the Jira issue's work type. Before each phase, verify that its destination
@@ -104,8 +105,8 @@ Instructions:
    5. **Converge** verifies alignment with the requirements and re-runs
       affected checks.
    6. **Manager Closeout** reviews the evidence, commits and pushes the
-      verified changes, opens a pull request into `develop`, and closes the
-      issue once completion criteria and any required approvals are satisfied.
+      verified changes, opens a pull request into `develop`, and hands the
+      issue over in `In Review` for UAT and final approval.
 
 4. Leave the issue in its current status. Return the verified branch, Jira
    comment ID, and phase report to the orchestrator. If the comment write is
@@ -263,16 +264,18 @@ Instructions:
    as base. Include the Jira issue link, a summary of changes, and validation
    results. Reuse an open pull request for the same head and base if one
    exists. Confirm the pull request URL, head and base.
-7. Return the phase report and an explicit closure decision to the
-   orchestrator, including the commit SHA and subject, pull request URL,
-   head and base, and any remaining approval, testing, or blocking issue.
+7. Return the phase report and confirm whether the change is ready for
+   engineering review. Include the commit SHA and subject, pull request URL,
+   head and base, UAT and final approval needed, and any remaining blockers.
 
-The orchestrator collects Manager Closeout usage, publishes the final Jira
-report with the commit and pull request links, and transitions the issue to
-"Done" only after Manager Closeout verifies completion, confirms the pull
-request, and confirms that no mandatory human approval, user acceptance
-testing, or blocking issue remains. Update the same comment with the
-confirmed Jira status and any transition failure.
+After Manager Closeout verifies the change and confirms the pull request,
+the orchestrator transitions the issue to the exact Jira destination
+`In Review`. Confirm the destination returned by Jira, or accept the
+current status if Jira already shows `In Review`. Collect Manager Closeout
+usage and publish the final Jira report with the commit and pull request
+links, the confirmed status, and the handover for engineer UAT and final
+approval. If the transition fails, report the actual status and blocker in
+the final comment. The workflow ends at the engineering handover.
 
 ## Sub-Agent Handover
 
@@ -317,7 +320,7 @@ summary for phases that never started.
 - **Decisions** <decisions that affect later work, or None>
 - **Validation** <checks and outcomes, plus reasons for skipped or inapplicable checks>
 - **Blockers and limitations** <items and their impact, or None>
-- **Handover** <next phase and inputs, closure decision, or action needed>
+- **Handover** <next phase and inputs, review readiness, or action needed>
 
 | Input | Cached input | Output | Reasoning | Total | Coverage | Source |
 | ---: | ---: | ---: | ---: | ---: | --- | --- |
@@ -370,7 +373,8 @@ failed step and any commit SHA or pull request already created. Resume at
 the first unfinished step after resolving the blocker.
 
 Do not mark incomplete work as successful.
-Do not transition the JIRA issue to "Done".
+Only hand over the issue for UAT and final approval after the pull request
+and the `In Review` status are confirmed.
 
 ## Final Workflow Report
 
@@ -392,6 +396,7 @@ Return a consolidated report containing:
 - Generated artefacts.
 - Commit SHA and subject, push result, and pull request URL with head and base.
 - Outstanding issues.
+- Engineering handover for UAT and final approval.
 - Final JIRA issue status.
 
 Use the same token columns as the phase report in the workflow summary.
