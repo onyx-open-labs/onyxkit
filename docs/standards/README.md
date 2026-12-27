@@ -21,6 +21,7 @@ Use the [Onyx Standards skill](../../.agents/skills/onyx-standards/SKILL.md) to 
 - [Logging](./logging.md)
 - [Security and configuration](./configuration-security.md)
 - [Documentation and AI guidance](./documentation-ai.md)
+- [README Guidelines Standard](./readme-guidelines.md)
 - [Comments guidelines](./comments-guidelines.md)
 - [Delivery and review](./delivery-review.md)
 - [Dependency and supply chain security](./dependency-supply-chain.md)
