@@ -15,6 +15,7 @@ Use the [Onyx Standards skill](../../.agents/skills/onyx-standards/SKILL.md) to 
 
 - [Repository and architecture](./repository-architecture.md)
 - [Coding](./coding.md)
+- [Naming conventions](./naming-conventions.md)
 - [Testing](./testing.md)
 - [Error handling](./error-handling.md)
 - [Logging](./logging.md)
