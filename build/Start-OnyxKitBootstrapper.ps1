@@ -2,7 +2,9 @@
 .SYNOPSIS
 Initialises or updates OnyxKit in the current Git repository.
 .DESCRIPTION
-Install shared skills, Spec Kit resources, and standards from one OnyxKit revision.
+Install shared Onyx and OnyxKit skills, Companion, standards, and the Onyx
+constitution from one OnyxKit revision. Standard Spec Kit assets are managed
+by Spec Kit initialization.
 Run without action switches to choose Initialise, Update or Cancel.
 Set GH_TOKEN in the environment when the source repository requires authentication.
 .PARAMETER Init
@@ -31,8 +33,19 @@ $ErrorActionPreference = 'Stop'
 # Logging and welcome adapted from Onyx Open Labs solution-bootstrapper-cli (MIT).
 $sourceRepository = 'onyx-open-labs/onyxkit'
 $manifestRelativePath = '.onyxkit/installation.json'
-$payloadDirectories = @('.agents/skills', '.specify', 'specs/001-onyx-constitution', 'docs/standards')
-$payloadFiles = @('docs/constitution/constitution.md', '.codex/config.toml')
+$payloadDirectories = [ordered]@{
+    '.agents/skills/onyx-conventional-commits' = 'SKILL.md'
+    '.agents/skills/onyx-docs-maintenance' = 'SKILL.md'
+    '.agents/skills/onyx-semantic-versioning' = 'SKILL.md'
+    '.agents/skills/onyx-standards' = 'SKILL.md'
+    '.agents/skills/onyxkit-build' = 'SKILL.md'
+    '.agents/skills/onyxkit-constitution' = 'SKILL.md'
+    '.agents/skills/onyxkit-usage-reporting' = 'SKILL.md'
+    '.specify/extensions/companion' = 'extension.yml'
+    'docs/standards' = 'README.md'
+}
+$companionSkillRoot = '.agents/skills/speckit-companion-'
+$payloadFiles = @('docs/constitution/constitution.md')
 
 function New-ConsoleLogState {
     param([bool]$Enabled, [string]$Directory, [switch]$Text)
@@ -366,10 +379,11 @@ function Resolve-SourceRevision {
 function Test-ManagedPath {
     param([string]$Path)
     if ($Path -cin $payloadFiles) { return $true }
-    foreach ($directory in $payloadDirectories) {
+    foreach ($directory in $payloadDirectories.Keys) {
         if ($Path.StartsWith("$directory/", [StringComparison]::Ordinal)) { return $true }
     }
-    return $false
+    return $Path.StartsWith($companionSkillRoot, [StringComparison]::Ordinal) -and
+        $Path.IndexOf('/', $companionSkillRoot.Length) -gt $companionSkillRoot.Length
 }
 
 function Get-FileSha {
@@ -430,8 +444,17 @@ function Get-StagedPayload {
         foreach ($file in $payloadFiles) {
             if (-not $files.ContainsKey($file)) { $file }
         }
-        foreach ($directory in $payloadDirectories) {
-            if (-not ($files.Keys -like "$directory/*")) { "$directory/" }
+        foreach ($directory in $payloadDirectories.Keys) {
+            $entryPoint = "$directory/$($payloadDirectories[$directory])"
+            if ($entryPoint -cnotin $files.Keys) { $entryPoint }
+        }
+        $companionSkills = @($files.Keys -clike "$companionSkillRoot*" | ForEach-Object {
+            $_.Substring(0, $_.IndexOf('/', $companionSkillRoot.Length))
+        } | Sort-Object -Unique)
+        if ($companionSkills.Count -eq 0) { "$companionSkillRoot*/SKILL.md" }
+        foreach ($directory in $companionSkills) {
+            $entryPoint = "$directory/SKILL.md"
+            if ($entryPoint -cnotin $files.Keys) { $entryPoint }
         }
     )
     if ($missing.Count -gt 0) {
@@ -458,8 +481,10 @@ function Read-InstallationState {
             }
             $baselines = @{}
             foreach ($entry in $content.files.PSObject.Properties) {
-                if (-not (Test-SafeRelativePath $entry.Name) -or -not (Test-ManagedPath $entry.Name) -or
+                if (-not (Test-SafeRelativePath $entry.Name) -or
                     $entry.Value -isnot [string] -or $entry.Value -notmatch '^[0-9a-f]{64}$') { throw 'Invalid file baseline.' }
+                # Older records included project and Spec Kit files. Retire their baselines without touching the files.
+                if (-not (Test-ManagedPath $entry.Name)) { continue }
                 $baselines.Add($entry.Name, $entry.Value)
             }
             $sha = [Security.Cryptography.SHA256]::Create()
