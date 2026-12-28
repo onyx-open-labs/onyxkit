@@ -1,0 +1,353 @@
+{
+  "workflow": "companion",
+  "specName": "OnyxKit PowerShell Bootstrapper",
+  "branch": "feat/OK-13-create-powershell-script",
+  "currentStep": "converge",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-28T07:08:28.863Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:11:53.219Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-28T07:14:56.472Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:18:13.568Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-28T07:20:43.293Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:23:09.432Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-28T07:24:55.539Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.020Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.020Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T006",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T007",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T008",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T009",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T010",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T011",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T012",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T013",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T014",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T015",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T016",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T017",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T018",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T019",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T020",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T021",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T022",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:36:43.021Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-28T07:38:44.834Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T07:41:54.860Z"
+    }
+  ],
+  "telemetryInstanceId": "5a76b839-7f24-4470-bed6-12cc4424b298",
+  "request": "Execute only Phase 1 Specify of OnyxKit Build for OK-13 https://onyxdigital.atlassian.net/browse/OK-13 in C:/Users/chris/Source/Repos/onyx-open-labs/onyxkit. First read relevant repository instructions, .agents/skills/onyxkit-build/SKILL.md, .agents/skills/speckit-specify/SKILL.md and its configured hooks, constitution, Onyx standards index. Retrieve OK-13 through Jira connector to review its full requirements. Parent confirmed Jira already in Specify, so verify without repeating a transition. Kickoff confirmed active branch feat/OK-13-create-powershell-script at 329aaa0a0184a44e66bb5e86f94d5fcb97f5fc20, clean tree, kickoff Jira comment 10309. Reuse that branch for feature setup, do not create/switch to a different branch. Companion writer verified with python3 3.11.9 via approved repo-shell execution only; substitute python3 into installed hooks preserving arguments, use require_escalated for each specific invocation from repo root, follow documented fallback if needed. Git sandbox ownership unsafe; approved repo shell works. Run installed Specify workflow, resolve nonblocking ambiguity from issue/context, validate spec and acceptance criteria, and stop at Specify. Do not execute Plan, Tasks, commits, or post a Jira comment. Return structured phase report with Result, Issue and Jira status, Repository and branch, Work performed, Artefacts added/updated, Decisions, Validation, Blockers and limitations, Handover including precise spec paths and key assumptions. Surface significant scope ambiguities only if truly blocking. Follow latest applicable system/developer restrictions.",
+  "expectations": [
+    "Creating or modifying a Git repository, changing its branch, or changing its Git metadata.",
+    "Installing project-specific application code or generating a repository folder structure.",
+    "Updating OnyxKit source files outside the documented managed payload."
+  ],
+  "context": [
+    "area: build/Initialize-OnyxKit.ps1 and the existing repository asset layout",
+    "area: .agents/skills, .specify, .codex, specs/001-onyx-constitution, docs/standards, and docs/constitution",
+    "constraint: preserve repository content, local customisations, and Git metadata",
+    "constraint: use one source revision per operation and report it",
+    "constraint: preserve PowerShell 5.1 compatibility and opt-in logging"
+  ],
+  "coverage": {
+    "FR-001": {
+      "title": "Retain the reference script's header, welcome/banner, opt-in JSON and text logging switches, and session lifecycle and failure handling, with help, prompt, and completion messages describing OnyxKit initialisation and updates."
+    },
+    "FR-002": {
+      "title": "Provide dedicated initialisation and update actions without generic repository-folder scaffolding or the generated repository-structure guide."
+    },
+    "FR-003": {
+      "title": "Offer Initialise, Update, and Cancel interactively and use the same behavior as the corresponding unattended switch."
+    },
+    "FR-004": {
+      "title": "Accept -Init and -Update without selection or confirmation prompts, including with redirected input."
+    },
+    "FR-005": {
+      "title": "Reject simultaneous -Init and -Update before changing the target."
+    },
+    "FR-006": {
+      "title": "Initialise an existing writable local Git repository with the documented payload, creating only required directories."
+    },
+    "FR-007": {
+      "title": "Name source and destination paths for skills, Spec Kit assets, commands, and required supporting assets."
+    },
+    "FR-008": {
+      "title": "Use one resolved source revision per operation and report it, preferring main and considering develop only as fallback."
+    },
+    "FR-009": {
+      "title": "Refresh managed assets while preserving local customisations and unrelated files; report when initialisation is required."
+    },
+    "FR-010": {
+      "title": "Identify and report conflicts before writing without overwriting them or changing unrelated files and Git metadata."
+    },
+    "FR-011": {
+      "title": "Avoid duplicate copies or unnecessary changes on an identical repeat run."
+    },
+    "FR-012": {
+      "title": "Report actionable failures without claiming success and preserve or recover the target after retrieval, validation, or write failures."
+    },
+    "FR-013": {
+      "title": "Retain the reference script's PowerShell 5.1 compatibility baseline."
+    },
+    "FR-014": {
+      "title": "Verify all interactive, unattended, conflict, repeat-run, source-failure, and write-failure scenarios."
+    }
+  },
+  "classification": {
+    "projectedFiles": 3,
+    "projectedTasks": 14,
+    "scopeSignal": "none",
+    "verdict": "normal"
+  },
+  "intent": "Specify a safe OnyxKit initialiser and updater for an existing local Git repository.",
+  "size": "normal",
+  "source": "https://onyxdigital.atlassian.net/browse/OK-13",
+  "currentTask": null,
+  "convergeStartedAt": "2026-12-28T07:42:40.468Z",
+  "convergePasses": [
+    {
+      "startedAt": "2026-12-28T07:38:46.117Z",
+      "by": "extension",
+      "finishedAt": "2026-12-28T07:41:55.238Z",
+      "added": [
+        "T023"
+      ]
+    },
+    {
+      "startedAt": "2026-12-28T07:42:40.927Z",
+      "by": "extension",
+      "finishedAt": "2026-12-28T07:43:15.851Z",
+      "added": [],
+      "completed": true
+    }
+  ],
+  "concerns": "[{\"step\":\"converge\",\"note\":\"Live successful installation and update require publishing the six payload mappings to main. The authenticated smoke test failed cleanly with an unchanged target.\"}]",
+  "verified": [
+    {
+      "what": "Windows PowerShell 5.1.26100.10248 bootstrapper fixture suite passed all 18 scenarios, including the code page 437 regression."
+    },
+    {
+      "what": "PowerShell 7 deterministic constitution fixture suite passed."
+    },
+    {
+      "what": "Git whitespace checks passed for tracked changes and all nine new files."
+    }
+  ]
+}
