@@ -1,0 +1,168 @@
+{
+  "workflow": "speckit",
+  "specName": "Logging Guidelines Standard",
+  "branch": "feat/OK-10-logging-guidelines-standard",
+  "currentStep": "converge",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T07:03:57.819Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:05:16.251Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T07:07:29.704Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:09:03.093Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T07:11:50.599Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:13:39.404Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T07:15:29.540Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:17:06.998Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:17:06.998Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:17:06.998Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:17:06.998Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:17:06.998Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T006",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:17:06.998Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T007",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:17:06.998Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:17:06.998Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T07:18:21.597Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:19:07.307Z"
+    }
+  ],
+  "telemetryInstanceId": "2b094254-3284-4a50-a2f3-185a2a1428d4",
+  "currentTask": null,
+  "convergeStartedAt": "2026-12-27T07:18:22.021Z",
+  "convergePasses": [
+    {
+      "startedAt": "2026-12-27T07:18:22.502Z",
+      "by": "extension",
+      "finishedAt": "2026-12-27T07:19:07.827Z",
+      "added": [],
+      "completed": true
+    }
+  ],
+  "concerns": [
+    {
+      "note": "finished, unverified",
+      "step": "implement"
+    }
+  ],
+  "verified": [
+    {
+      "what": "Converge editorial review passed: 15 functional requirements, 5 success criteria, 8 acceptance scenarios, 5 edge cases, 4 Jira criteria, and 7 constitution principles checked. PowerShell confirmed 9 local links, 7 tasks and 16 checklist items."
+    },
+    {
+      "what": "Git whitespace check",
+      "command": "git diff --check",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.2,
+      "result": "no output",
+      "commit": "7286bd7",
+      "tree": "ac536658785a0260c4cb7ac228dff26ff5f58867"
+    }
+  ]
+}

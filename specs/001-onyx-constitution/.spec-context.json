@@ -1,0 +1,18 @@
+{
+  "workflow": "companion",
+  "specName": "001-onyx-constitution",
+  "branch": "001-onyx-constitution",
+  "selectedAt": "2026-12-26T13:01:30.491Z",
+  "currentStep": "specify",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-26T13:01:34.826Z"
+    }
+  ],
+  "telemetryInstanceId": "25cf1a78-a3f2-4279-b03b-c96ad5327cd4"
+}

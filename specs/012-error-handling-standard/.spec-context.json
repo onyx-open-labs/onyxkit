@@ -1,0 +1,230 @@
+{
+  "workflow": "companion",
+  "specName": "Error-Handling Standard",
+  "branch": "feat/OK-11-error-handling-standard",
+  "currentStep": "converge",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T07:26:15.874Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:27:40.523Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T07:29:44.747Z"
+    },
+    {
+      "step": "plan",
+      "substep": "research",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-27T07:31:24.199Z"
+    },
+    {
+      "step": "plan",
+      "substep": "design",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-27T07:32:31.520Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:32:32.433Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T07:35:10.467Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:36:18.770Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T07:37:47.618Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:40:21.248Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:40:21.248Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:40:21.248Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:40:21.248Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:40:21.248Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T006",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:40:21.248Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T007",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:40:21.248Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T008",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:40:21.248Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T009",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:40:21.248Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T010",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:40:21.248Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T011",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:40:21.248Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:40:21.248Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T07:41:52.936Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:43:33.876Z"
+    }
+  ],
+  "telemetryInstanceId": "e6160da3-66fa-424a-a50a-d6aeb43e27d0",
+  "planBlocks": [],
+  "planBlocksPicked": [],
+  "decisions": [
+    {
+      "decision": "Keep OK-11 documentation-only and technology-agnostic",
+      "why": "The specification targets cross-project guidance and existing standards/skill integration points; no runtime behavior or dependency is needed.",
+      "rejected": "Adding code samples or runtime abstractions would constrain the shared standard to one stack and expand scope.",
+      "by": "agent",
+      "at": "2026-12-27T07:32:29.871Z"
+    },
+    {
+      "decision": "Use current development-branch guidance as planning context but record that adoption is unverified",
+      "why": "The main baseline lacks the standards index and skill, so current adoption cannot be claimed from main.",
+      "rejected": "Treating branch-only standards as confirmed adopted policy is unsupported.",
+      "by": "agent",
+      "at": "2026-12-27T07:32:29.871Z"
+    },
+    {
+      "decision": "Use a documentation consumption contract and omit data-model",
+      "why": "The feature introduces a human-readable standard but no managed entity or runtime interface.",
+      "rejected": "A runtime API contract or entity model would invent an out-of-scope interface or data.",
+      "by": "agent",
+      "at": "2026-12-27T07:32:29.871Z"
+    }
+  ],
+  "step_summaries": {
+    "plan": {
+      "summary": "Planned the cross-project error-handling standard as a documentation-only change with a consumer contract and proportionate validation.",
+      "key_finding": "Current standards guidance is present on the development baseline, but its adoption on main is not verifiable because the index and skill are absent there."
+    }
+  },
+  "approach": "Add the normative standard under docs/standards and integrate its references with the index, logging and testing guidance, and Onyx standards skill. Validate requirement coverage, representative scenarios, links, and documentation diffs; do not introduce code, dependencies, managed data, or stack-specific error mechanisms.",
+  "currentTask": null,
+  "convergeStartedAt": "2026-12-27T07:41:53.316Z",
+  "convergePasses": [
+    {
+      "startedAt": "2026-12-27T07:41:53.785Z",
+      "by": "extension",
+      "finishedAt": "2026-12-27T07:43:34.436Z",
+      "added": [],
+      "completed": true
+    }
+  ],
+  "verified": [
+    {
+      "what": "Converge reviewed all four Jira acceptance criteria, 11 functional requirements, four success criteria, eight scenarios, six edge cases, 11 completed tasks, 16 checklist items, and seven constitution principles. All 50 local links and anchors across 12 Markdown files resolved, and Git and direct whitespace checks passed. Three-way logging merge simulations passed in both orders and preserved the complete OK-10 text plus the OK-11 cross-reference."
+    }
+  ]
+}

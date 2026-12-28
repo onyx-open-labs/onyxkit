@@ -1,0 +1,229 @@
+{
+  "workflow": "speckit",
+  "specName": "Testing Guidelines Standard",
+  "branch": "feat/OK-12-testing-guidelines-standard",
+  "currentStep": "converge",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T07:49:52.287Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:52:11.399Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T07:54:02.970Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:56:00.644Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T07:57:55.654Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T07:58:50.992Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T08:00:19.363Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T006",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T007",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T008",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T009",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T010",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T011",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T012",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T013",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T014",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:02:20.284Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-27T08:03:52.287Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-27T08:05:30.192Z"
+    }
+  ],
+  "telemetryInstanceId": "bbc3c6f4-a51d-440b-a1e3-7bd094cb1750",
+  "currentTask": null,
+  "convergeStartedAt": "2026-12-27T08:03:52.702Z",
+  "convergePasses": [
+    {
+      "startedAt": "2026-12-27T08:03:53.269Z",
+      "by": "extension",
+      "finishedAt": "2026-12-27T08:05:30.755Z",
+      "added": [],
+      "completed": true
+    }
+  ],
+  "verified": [
+    {
+      "what": "Independent convergence review passed all 4 Jira acceptance criteria, 10 functional requirements, 4 success criteria, 5 acceptance scenarios, 14 completed tasks and 16 checklist items. Applicable local constitution and engineering standards are satisfied."
+    },
+    {
+      "what": "Both read-only git merge-file preview orders passed against OK-11 b3dca3ef30dcf346fd0c532dc8035f2fbffe346d using the OK-12 worktree topic and shared base. Both results matched the complete OK-12 topic with the OK-11 critical-workflow cross-reference."
+    },
+    {
+      "what": "Both canonical navigation links, the constitution Principle III anchor, and untracked-file whitespace checks passed."
+    },
+    {
+      "what": "Converge tracked Git whitespace",
+      "command": "git diff --check",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.2,
+      "result": "no output",
+      "commit": "7286bd7",
+      "tree": "ee0fe6f7c3af3f415b7afce70982700397af22d3"
+    }
+  ],
+  "step_summaries": {
+    "converge": {
+      "summary": "No actionable discrepancies. Runtime checks are inapplicable to the documentation-only change. Standards index is absent from origin/main, so main adoption is unverified."
+    }
+  }
+}
