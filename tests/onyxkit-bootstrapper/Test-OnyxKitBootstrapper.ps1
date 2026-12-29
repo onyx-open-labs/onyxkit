@@ -367,14 +367,17 @@ finally { [Console]::OutputEncoding = $previousEncoding }
 
     Invoke-Scenario 'Initialise reports all project collisions before applying nonconflicting files' {
         $target = New-Target collisions
-        foreach ($relative in $paths[0..1]) { Set-FixtureFile $target $relative 'project collision' }
+        $conflicts = $paths[0..1] + '.specify/templates/overrides/constitution-template.md'
+        foreach ($relative in $conflicts) { Set-FixtureFile $target $relative 'project collision' }
+        Set-FixtureFile $target $liveConstitution 'authored constitution'
         $gitBefore = Get-Snapshot (Join-Path $target '.git')
         $result = Invoke-Bootstrapper $target '-Init'
-        Assert-Result $result $true '2 conflict'
-        foreach ($relative in $paths[0..1]) {
+        Assert-Result $result $true '3 conflict'
+        foreach ($relative in $conflicts) {
             Assert-That ($result.Output.IndexOf("Conflict: $relative") -ge 0 -and $result.Output.IndexOf("Conflict: $relative") -lt $result.Output.IndexOf('Applying')) "Conflict reported too late for $relative."
             Assert-That ((Get-Content -LiteralPath (Join-Path $target $relative)) -eq 'project collision') "Overwrote $relative."
         }
+        Assert-That ((Get-Content -LiteralPath (Join-Path $target $liveConstitution)) -eq 'authored constitution') 'Setup changed the live constitution while preserving a conflicting override.'
         Assert-That ((Get-Snapshot (Join-Path $target '.git')) -eq $gitBefore) 'Git metadata changed.'
     }
 

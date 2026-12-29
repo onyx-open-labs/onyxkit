@@ -2,10 +2,10 @@
 
 ## Initialise an existing Spec Kit project
 
-Run the initialiser from the OnyxKit source checkout and pass an existing target project root.
+Follow the [README setup instructions](../../../README.md#onyx-constitution) to initialize Spec Kit with the Codex integration and PowerShell scripts. Run the bootstrapper from the target Git project root.
 
 ```powershell
-& ./build/Initialize-OnyxKit.ps1 -ProjectRoot <project-directory>
+& C:/Projects/onyxkit/build/Start-OnyxKitBootstrapper.ps1 -Init
 ```
 
 The target needs the supported Spec Kit Codex skills integration and PowerShell resolver. Setup installs these project-relative paths.
@@ -15,7 +15,7 @@ The target needs the supported Spec Kit Codex skills integration and PowerShell 
 - `.agents/skills/onyxkit-constitution/SKILL.md`
 - `.agents/skills/onyxkit-constitution/scripts/Publish-Constitution.ps1`
 
-Both base copies are derived from the same versioned source. Setup reports any existing constitution template contribution that the Onyx override would take precedence over. Setup completes successfully with zero exit status when the assets are installed or already identical. A missing prerequisite, conflicting managed file or unsafe destination fails with nonzero exit status and identifies the affected project-relative path. A failed setup preserves pre-existing files and cleans up the assets it created. Setup makes no changes to the live constitution.
+Both base copies come from the same versioned source. The bootstrapper reports and preserves conflicting project files while installing nonconflicting assets. Review any reported constitution asset conflict before invoking the workflow. Repeating setup with identical assets leaves them intact. If the installation transaction fails, the bootstrapper rolls back its changes. Setup preserves the live constitution.
 
 ## Author a constitution in Codex
 
