@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "status": {
+    "active": "In Progress",
+    "review": "In Review",
+    "closed": "Done"
+  },
+  "jira": {
+    "site": null,
+    "recipientAccountId": null,
+    "useApprovedAssignee": false,
+    "mentionKickoff": false,
+    "mentionCloseout": false
+  },
+  "git": {
+    "remote": "origin",
+    "integrationBranch": "develop",
+    "closureBranch": "develop",
+    "prefixes": {
+      "Story": "feat/",
+      "Feature": "feat/",
+      "Task": "task/",
+      "Bug": "fix/"
+    }
+  },
+  "models": {
+    "Economy": "gpt-6.2-sol",
+    "Capability": "gpt-6-luna"
+  },
+  "phases": {
+    "StartBuild": {
+      "profile": "Economy",
+      "effort": "low"
+    },
+    "Specify": {
+      "profile": "Capability",
+      "effort": "medium"
+    },
+    "Clarify": {
+      "profile": "Capability",
+      "effort": "medium"
+    },
+    "Plan": {
+      "profile": "Capability",
+      "effort": "high"
+    },
+    "Tasks": {
+      "profile": "Economy",
+      "effort": "low"
+    },
+    "Analyse": {
+      "profile": "Capability",
+      "effort": "high"
+    },
+    "Implement": {
+      "profile": "Capability",
+      "effort": "medium"
+    },
+    "Converge": {
+      "profile": "Capability",
+      "effort": "medium"
+    },
+    "Gitflow": {
+      "profile": "Economy",
+      "effort": "low"
+    },
+    "EndBuild": {
+      "profile": "Economy",
+      "effort": "low"
+    }
+  },
+  "review": {
+    "semiAfter": [
+      "Clarify",
+      "Plan"
+    ],
+    "additionalAfter": []
+  },
+  "delivery": {
+    "routine": true
+  },
+  "convergence": {
+    "maxCorrections": 2
+  },
+  "external": {
+    "timeoutSeconds": 45,
+    "maxReadAttempts": 3
+  },
+  "usage": {
+    "pricingPath": null,
+    "fxPath": null,
+    "telemetry": "runtime-or-codex"
+  },
+  "retention": {
+    "completedDays": null
+  }
+}
