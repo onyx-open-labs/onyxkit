@@ -14,8 +14,10 @@ $paths = @(
     '.agents/skills/onyxkit-build/SKILL.md'
     '.agents/skills/onyxkit-build/scripts/workflow.ps1'
     '.agents/skills/onyxkit-constitution/SKILL.md'
+    '.agents/skills/onyxkit-constitution/scripts/Publish-Constitution.ps1'
     '.agents/skills/onyxkit-usage-reporting/SKILL.md'
     'docs/constitution/constitution.md'
+    '.specify/templates/overrides/constitution-template.md'
     'docs/standards/onyxkit/README.md'
     'docs/standards/onyxkit/testing.md'
 )
@@ -34,7 +36,9 @@ $legacyPayloadPaths = @(
     'docs/standards/README.md'
     'docs/standards/project-standard.md'
 )
+$liveConstitution = '.specify/memory/constitution.md'
 $unrelatedSourcePaths = @(
+    $liveConstitution
     '.agents/skills/fixture/SKILL.md'
     '.agents/skills/onyxkit-build-extra/SKILL.md'
     '.agents/skills/speckit-companion/SKILL.md'
@@ -222,9 +226,17 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $null = [IO.Directory]::CreateDirectory($scratch)
 $passed = 0
 try {
+    $sourceRoot = Split-Path -Parent (Split-Path -Parent ([IO.Path]::GetFullPath($source)))
+    $baseHash = (Get-FileHash -LiteralPath (Join-Path $sourceRoot 'docs/constitution/constitution.md')).Hash
+    $overrideHash = (Get-FileHash -LiteralPath (Join-Path $sourceRoot '.specify/templates/overrides/constitution-template.md')).Hash
+    Assert-That ($overrideHash -eq $baseHash) 'The source constitution override differs from the shared base.'
+
     $revisionOne = New-Archive one
     $revisionTwo = New-Archive two
     $incomplete = New-Archive incomplete -Omit 'docs/constitution/constitution.md'
+    $missingConstitutionSkill = New-Archive missing-constitution-skill -Omit '.agents/skills/onyxkit-constitution/SKILL.md'
+    $missingConstitutionPublisher = New-Archive missing-constitution-publisher -Omit '.agents/skills/onyxkit-constitution/scripts/Publish-Constitution.ps1'
+    $missingConstitutionOverride = New-Archive missing-constitution-override -Omit '.specify/templates/overrides/constitution-template.md'
     $missingRoot = New-Archive missing-root -Omit '.agents/skills/onyxkit-usage-reporting/SKILL.md'
     $missingSkill = New-Archive missing-skill -Omit '.agents/skills/onyxkit-build/SKILL.md'
     $missingStandardsIndex = New-Archive missing-standards-index -Omit 'docs/standards/onyxkit/README.md'
@@ -241,6 +253,7 @@ try {
         Assert-That ($result.Calls.Count -eq 2 -and $result.Calls[0].EndsWith('/main') -and $result.Calls[1].EndsWith("/$mainSha")) 'Source was not pinned.'
         Assert-That ($result.Output -notmatch 'Initialise, Update') 'Unattended action prompted.'
         Assert-InstalledInventory $target one $mainSha @('project.txt')
+        Assert-That (-not (Test-Path -LiteralPath (Join-Path $target $liveConstitution))) 'Initialisation created a live constitution.'
         $expectedDirectories = @('existing') + @(($paths + $manifestPath) | ForEach-Object {
             $segments = $_.Split('/')
             for ($i = 1; $i -lt $segments.Count; $i++) { $segments[0..($i - 1)] -join '/' }
@@ -255,7 +268,7 @@ try {
 
     Invoke-Scenario 'Initialise and update preserve target Spec Kit and unrelated files, including old baselines' {
         $target = New-Target protected-payload
-        $protected = $specKitPaths + $legacyPayloadPaths + @('.codex/config.toml', 'specs/001-onyx-constitution/spec.md', 'project.txt')
+        $protected = $specKitPaths + $legacyPayloadPaths + @($liveConstitution, '.codex/config.toml', 'specs/001-onyx-constitution/spec.md', 'project.txt')
         $before = @{}
         foreach ($relative in $protected) {
             Set-FixtureFile $target $relative "target/$relative"
@@ -336,6 +349,9 @@ finally { [Console]::OutputEncoding = $previousEncoding }
             @{ Control = @{ NO_SOURCE = '1' }; Error = 'resolve.*main.*develop'; Expected = 2 }
             @{ Control = @{ ARCHIVE_FAIL = '1' }; Error = 'retrieve'; Expected = 2 }
             @{ Control = @{ ARCHIVE = $incomplete }; Error = 'missing.*constitution.md'; Expected = 2 }
+            @{ Control = @{ ARCHIVE = $missingConstitutionSkill }; Error = 'missing.*onyxkit-constitution/SKILL\.md'; Expected = 2 }
+            @{ Control = @{ ARCHIVE = $missingConstitutionPublisher }; Error = 'missing.*onyxkit-constitution/scripts/Publish-Constitution\.ps1'; Expected = 2 }
+            @{ Control = @{ ARCHIVE = $missingConstitutionOverride }; Error = 'missing.*\.specify/templates/overrides/constitution-template\.md'; Expected = 2 }
             @{ Control = @{ ARCHIVE = $missingRoot }; Error = 'missing.*onyxkit-usage-reporting'; Expected = 2 }
             @{ Control = @{ ARCHIVE = $missingSkill }; Error = 'missing.*onyxkit-build'; Expected = 2 }
             @{ Control = @{ ARCHIVE = $missingStandardsIndex }; Error = 'missing.*docs/standards/onyxkit/README.md'; Expected = 2 }

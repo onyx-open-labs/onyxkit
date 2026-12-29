@@ -1,0 +1,260 @@
+{
+  "workflow": "companion",
+  "specName": "Bootstrapper Constitution Setup",
+  "branch": "feat/OK-16-bootstrapper-constitution-setup",
+  "currentStep": "converge",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T00:24:17.434Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T00:25:39.725Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T00:28:29.252Z"
+    },
+    {
+      "step": "plan",
+      "substep": "research",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T00:32:22.056Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T00:33:14.078Z"
+    },
+    {
+      "step": "plan",
+      "substep": "design",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T00:33:25.774Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T00:36:09.126Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T00:38:48.496Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T00:41:06.466Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T00:47:12.843Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T00:47:12.843Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T00:47:12.843Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T00:47:12.843Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T00:47:12.844Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T006",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T00:47:12.844Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T00:47:12.844Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T00:48:18.657Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T00:50:05.297Z"
+    }
+  ],
+  "telemetryInstanceId": "acd90d32-8e8d-4156-bf2f-0e3bd7d18f4c",
+  "planBlocks": [
+    "calls",
+    "screens"
+  ],
+  "planBlocksPicked": [
+    "calls",
+    "screens"
+  ],
+  "verified": [
+    {
+      "what": "plan blocks check out",
+      "command": "python3 .specify/extensions/companion/scripts/check_plan.py --feature-dir specs/016-bootstrapper-constitution-setup --strict",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.3,
+      "result": "[plan-check] plan.md: 1 call path, 3 lines, 1 screen, 4 parts. Every cited file and line checks out."
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Extend the existing finite curated payload for the four constitution workflow assets.",
+      "why": "The bootstrapper already owns the archive allowlist, required-entry validation, manifest and transactional writes.",
+      "rejected": "Adding a separate required initializer or broadening the payload to Spec Kit core files.",
+      "by": "agent",
+      "at": "2026-12-29T00:32:59.923Z"
+    },
+    {
+      "decision": "Keep the live constitution outside the payload and require an explicit manual workflow invocation.",
+      "why": "Bootstrap installs workflow capability while project governance remains maintainer-controlled.",
+      "rejected": "Creating or amending .specify/memory/constitution.md during bootstrap.",
+      "by": "agent",
+      "at": "2026-12-29T00:32:59.923Z"
+    },
+    {
+      "decision": "Verify the documented flow from a fresh standard Spec Kit project.",
+      "why": "The required behavior depends on the standard initialization boundary and installed Codex workflow assets.",
+      "rejected": "Checking only the already-initialized OnyxKit repository.",
+      "by": "agent",
+      "at": "2026-12-29T00:32:59.923Z"
+    }
+  ],
+  "step_summaries": {
+    "plan": {
+      "summary": "Planned the four-asset constitution workflow addition within the existing curated bootstrapper payload.",
+      "key_finding": "Standard Spec Kit owns core files, and bootstrap must preserve the target live constitution."
+    },
+    "tasks": {
+      "summary": "Generated six dependency-ordered tasks across three user stories with explicit wave joins and fresh-project verification."
+    }
+  },
+  "approach": "Extend the current source allowlist and required-file inventory, then assert all four assets and the unchanged live constitution through isolated bootstrapper tests. Update the README to show standard Spec Kit initialization, one bootstrapper invocation, and optional manual constitution invocation.",
+  "coverage": {
+    "FR-001": {
+      "title": "Running Start-OnyxKitBootstrapper.ps1 -Init in a standard Spec Kit project MUST install the OnyxKit constitution skill, its publishing script, the shared Onyx Base Constitution, and the Onyx-specific constitution template override.",
+      "tasks": [
+        "T001",
+        "T002"
+      ]
+    },
+    "FR-002": {
+      "title": "The documented bootstrapper setup MUST allow maintainers to omit Initialize-OnyxKit.ps1.",
+      "tasks": [
+        "T005"
+      ]
+    },
+    "FR-003": {
+      "title": "Bootstrapping MUST leave the project live constitution unchanged.",
+      "tasks": [
+        "T001",
+        "T003"
+      ]
+    },
+    "FR-004": {
+      "title": "Bootstrapping MUST NOT automatically create, amend, or otherwise run the constitution workflow; the maintainer must invoke it manually.",
+      "tasks": [
+        "T001",
+        "T003"
+      ]
+    },
+    "FR-005": {
+      "title": "Standard Spec Kit initialization MUST remain responsible for installing core Spec Kit files, consistent with OK-15.",
+      "tasks": [
+        "T002",
+        "T004"
+      ]
+    },
+    "FR-006": {
+      "title": "The README MUST document standard Spec Kit initialization, one OnyxKit bootstrapper invocation, and the optional manual constitution step.",
+      "tasks": [
+        "T005"
+      ]
+    },
+    "FR-007": {
+      "title": "The README manual constitution invocation MUST match an invocation supported by the installed OnyxKit constitution skill.",
+      "tasks": [
+        "T003",
+        "T005"
+      ]
+    },
+    "FR-008": {
+      "title": "The documented flow MUST be verifiable in a freshly initialized Spec Kit project, including manual availability of the constitution workflow after bootstrap.",
+      "tasks": [
+        "T004",
+        "T006"
+      ]
+    }
+  },
+  "currentTask": null,
+  "convergeStartedAt": "2026-12-29T00:48:19.025Z",
+  "convergePasses": [
+    {
+      "startedAt": "2026-12-29T00:48:19.569Z",
+      "by": "extension",
+      "finishedAt": "2026-12-29T00:50:05.949Z",
+      "added": [],
+      "completed": true
+    }
+  ]
+}
