@@ -1,0 +1,1403 @@
+{
+  "workflow": "companion",
+  "specName": "Build Workflow Automation",
+  "branch": "feat/OK-27-onyxkit-build-workflow-automation",
+  "currentStep": "converge",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T06:20:56.106Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T06:24:43.008Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T06:24:44.346Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:27:19.774Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T06:27:21.354Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:28:29.659Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T06:28:30.263Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:28:55.784Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:31:56.895Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:31:56.897Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:31:56.898Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:34:38.775Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T006",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:34:39.995Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T007",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:34:56.265Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T031",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:09.226Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T032",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:10.335Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T033",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:11.304Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T034",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:12.394Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T008",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:13.458Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T035",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:14.178Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T009",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:15.477Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T036",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:16.457Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T010",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:17.385Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T037",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:18.170Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T011",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:19.252Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T056",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:50.814Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T057",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:51.839Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T014",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:57.744Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T015",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:58.653Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T016",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:35:59.615Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T017",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:00.576Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T018",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:01.345Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T027",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:02.087Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T028",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:02.861Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T029",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:03.697Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T030",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:04.516Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T052",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:10.737Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T053",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:11.561Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T054",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:12.391Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T055",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:13.219Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T038",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:27.976Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T039",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:28.785Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T040",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:29.454Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T041",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:30.209Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T042",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:31.168Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T012",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:31.864Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T013",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:31.865Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T043",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:32.896Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T044",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:34.385Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T045",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:35.224Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T046",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:35.935Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T047",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:36.919Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T048",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:37.776Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T049",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:38.718Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T050",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:39.899Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T051",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:40.630Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T058",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:36:48.864Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T019",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:37:03.091Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T020",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:37:03.797Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T021",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:37:04.498Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T022",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:37:05.180Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T023",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:37:05.819Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T024",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:37:06.460Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T025",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:37:07.087Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T026",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:37:07.693Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T059",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:40:12.471Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T060",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:52:15.883Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T06:52:16.150Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T06:52:22.927Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T06:52:51.036Z"
+    }
+  ],
+  "telemetryInstanceId": "8a2bb9fd-0621-4044-bb4a-6e2ffb73b5af",
+  "request": "c:\\Users\\chris\\AppData\\Roaming\\Code\\User\\globalStorage\\alfredoperez.speckit-companion\\spec-editor\\1798525256058-j24evuq\\spec.md",
+  "unattended": true,
+  "expectations": [
+    "Jira workflow reconfiguration",
+    "Automatic approval, deployment, release promotion or closure",
+    "Paid-service provisioning or replacement of Spec Kit"
+  ],
+  "context": [
+    "area: OnyxKit Build and usage collection",
+    "area: bootstrapper and regression suites",
+    "constraint: approved OK-27 workflow design and existing Spec Kit hooks"
+  ],
+  "coverage": {
+    "FR-001": {
+      "title": "The workflow MUST resolve each invocation to one verified Jira issue, repository and branch before mutation.",
+      "tasks": [
+        "T005"
+      ]
+    },
+    "FR-002": {
+      "title": "Each stage MUST verify its required tools, permissions, standards, hooks, artefacts, model policy and applicable recipient before execution.",
+      "tasks": [
+        "T014"
+      ]
+    },
+    "FR-003": {
+      "title": "Each phase attempt MUST run in a fresh configured agent, with repository-mutating phases serialized per worktree.",
+      "tasks": [
+        "T015"
+      ]
+    },
+    "FR-004": {
+      "title": "Each active stage MUST confirm In Progress, invoke applicable hooks, verify its result and classify the observed outcome.",
+      "tasks": [
+        "T016"
+      ]
+    },
+    "FR-005": {
+      "title": "Every attempt MUST produce one verified Jira report or a recoverable publication blocker.",
+      "tasks": [
+        "T017"
+      ]
+    },
+    "FR-006": {
+      "title": "Progression MUST pause on blockers, mandatory decisions and failed quality gates, using confirmed In Review where possible.",
+      "tasks": [
+        "T018"
+      ]
+    },
+    "FR-007": {
+      "title": "Resume MUST reconcile recorded context and restart at the first unfinished operation.",
+      "tasks": [
+        "T006"
+      ]
+    },
+    "FR-008": {
+      "title": "StartBuild MUST verify the clean worktree and synchronize the integration branch by fast-forward to its fetched commit.",
+      "tasks": [
+        "T007"
+      ]
+    },
+    "FR-009": {
+      "title": "StartBuild MUST create a validated issue branch from that commit or reuse a verified branch on explicit resume.",
+      "tasks": [
+        "T008"
+      ]
+    },
+    "FR-010": {
+      "title": "StartBuild MUST verify branch association and base, confirm In Progress and publish one kickoff report.",
+      "tasks": [
+        "T009"
+      ]
+    },
+    "FR-011": {
+      "title": "Specify MUST run the installed skill on the existing issue branch and verify a testable specification.",
+      "tasks": [
+        "T019"
+      ]
+    },
+    "FR-012": {
+      "title": "Clarify MUST record engineer decisions and block on unanswered material questions unless properly waived.",
+      "tasks": [
+        "T020"
+      ]
+    },
+    "FR-013": {
+      "title": "Plan MUST verify the implementation approach, required design artefacts, standards and decisions.",
+      "tasks": [
+        "T021"
+      ]
+    },
+    "FR-014": {
+      "title": "Tasks MUST verify ordered, traceable tasks with appropriate test coverage.",
+      "tasks": [
+        "T022"
+      ]
+    },
+    "FR-015": {
+      "title": "Analyse MUST preserve read-only assessment and prevent implementation when findings are blocking.",
+      "tasks": [
+        "T023"
+      ]
+    },
+    "FR-016": {
+      "title": "Implement MUST run against approved tasks and report passed, failed and unexecuted checks.",
+      "tasks": [
+        "T024"
+      ]
+    },
+    "FR-017": {
+      "title": "Converge MUST preserve corrective tasks and require Implement before a subsequent convergence attempt within the configured automatic limit.",
+      "tasks": [
+        "T025"
+      ]
+    },
+    "FR-018": {
+      "title": "Clean convergence MUST require complete work, current passing checks or authorized exceptions, and confirmed In Review.",
+      "tasks": [
+        "T026"
+      ]
+    },
+    "FR-019": {
+      "title": "Gitflow MUST recommend actions from verified Git and policy state and revalidate the authorized action before executing it.",
+      "tasks": [
+        "T038"
+      ]
+    },
+    "FR-020": {
+      "title": "Delivery MUST preserve branch protection, scope and applicable authorizations, reuse matching PRs and verify external results.",
+      "tasks": [
+        "T039"
+      ]
+    },
+    "FR-021": {
+      "title": "EndBuild MUST require current verified convergence, acceptance, integration, completed reports and explicit closure authorization before transitioning to Done.",
+      "tasks": [
+        "T040"
+      ]
+    },
+    "FR-022": {
+      "title": "EndBuild MUST confirm Done and publish a consolidated report, preserving a recoverable pending report if publication fails.",
+      "tasks": [
+        "T041"
+      ]
+    },
+    "FR-023": {
+      "title": "Phase execution MUST verify configured models and effort against the runtime and obtain authorization for any substitution.",
+      "tasks": [
+        "T027"
+      ]
+    },
+    "FR-024": {
+      "title": "Projects MUST be able to configure status, notification, branch, review, delivery, agent, usage and retention policy within mandatory controls.",
+      "tasks": [
+        "T028"
+      ]
+    },
+    "FR-025": {
+      "title": "Stage reports MUST use the shared template with a verified native Jira mention in Specify, Clarify, Plan, Tasks, Analyse, Implement, Converge and Gitflow, with optional mentions in StartBuild and EndBuild.",
+      "tasks": [
+        "T029"
+      ],
+      "assumes": "Native Jira write and readback require an authorized disposable integration environment."
+    },
+    "FR-026": {
+      "title": "Report retries MUST reconcile the stable attempt marker and verified comment ID before creating a comment.",
+      "tasks": [
+        "T030"
+      ]
+    },
+    "FR-027": {
+      "title": "Phase usage MUST reuse validated existing telemetry sources and attribute measured attempts and orchestration separately.",
+      "tasks": [
+        "T052"
+      ]
+    },
+    "FR-028": {
+      "title": "Usage aggregation MUST count cached input, reasoning output and parent/child overlap according to verified provider semantics.",
+      "tasks": [
+        "T053"
+      ]
+    },
+    "FR-029": {
+      "title": "AUD estimates MUST use verified model-tier rates and dated FX with full calculation precision until aggregation.",
+      "tasks": [
+        "T054"
+      ]
+    },
+    "FR-030": {
+      "title": "Final reporting MUST aggregate unique measured attempts through a declared cutoff and distinguish token and pricing coverage.",
+      "tasks": [
+        "T055"
+      ]
+    },
+    "FR-031": {
+      "title": "The workflow MUST persist a versioned issue, repository and branch record supporting safe cross-session recovery and retention.",
+      "tasks": [
+        "T010"
+      ]
+    },
+    "FR-032": {
+      "title": "Partial failures MUST preserve verified results and invalidate affected stale downstream approvals.",
+      "tasks": [
+        "T011"
+      ]
+    },
+    "FR-033": {
+      "title": "Build MUST orchestrate the same independently callable stages, with verified engineering handover before review and authorized post-review closure.",
+      "tasks": [
+        "T042"
+      ]
+    },
+    "FR-034": {
+      "title": "Build MUST accept named issue, mode and resume arguments and preserve positional and saved-mode compatibility.",
+      "tasks": [
+        "T043"
+      ]
+    },
+    "FR-035": {
+      "title": "Manual mode MUST pause after each stage and require selection for consequential Gitflow actions.",
+      "tasks": [
+        "T044"
+      ]
+    },
+    "FR-036": {
+      "title": "Semi mode MUST run eligible stages between review gates and preserve blocking analysis and final acceptance controls.",
+      "tasks": [
+        "T045"
+      ]
+    },
+    "FR-037": {
+      "title": "Auto mode MUST advance eligible work within policy to verified engineering handover and pause at mandatory decisions, failures and closure controls.",
+      "tasks": [
+        "T046"
+      ]
+    },
+    "FR-038": {
+      "title": "The workflow MUST bind gate decisions to reviewed evidence and preserve mode, resume and ordered backlog semantics.",
+      "tasks": [
+        "T047"
+      ]
+    }
+  },
+  "classification": {
+    "projectedFiles": 24,
+    "scopeSignal": "larger",
+    "verdict": "oversized",
+    "projectedTasks": 26
+  },
+  "intent": "Deliver a resumable, Jira-integrated Build lifecycle with shared standalone stages.",
+  "source": "https://onyxdigital.atlassian.net/jira/browse/OK-27",
+  "size": "oversized",
+  "planBlocks": [
+    "calls",
+    "states"
+  ],
+  "planBlocksPicked": [
+    "calls",
+    "states"
+  ],
+  "verified": [
+    {
+      "what": "plan blocks check out",
+      "command": "python3 .specify/extensions/companion/scripts/check_plan.py --feature-dir specs/019-build-workflow-automation --strict",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.3,
+      "result": "[plan-check] plan.md: 1 call path, 5 lines, 1 state block (6 states). Every cited file and line checks out."
+    },
+    {
+      "what": "Lifecycle context and disposable Git",
+      "command": "pwsh -NoProfile -File tests/onyxkit-build/Test-LifecycleContext.ps1",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 13.8,
+      "result": "OnyxKit lifecycle context checks passed (requirement 0).",
+      "commit": "08697b7",
+      "tree": "0373326b8097a91757edac0b3282e728db782bbb"
+    },
+    {
+      "what": "Stage and report contract",
+      "command": "pwsh -NoProfile -File tests/onyxkit-build/Test-PhaseContract.ps1",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 1.4,
+      "result": "OnyxKit phase helper and host instruction contract checks passed. Live Jira and agent execution were not exercised.",
+      "commit": "08697b7",
+      "tree": "0373326b8097a91757edac0b3282e728db782bbb"
+    },
+    {
+      "what": "Build mode and authorization",
+      "command": "pwsh -NoProfile -File tests/onyxkit-build/Test-OnyxKitBuild.ps1",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 1.1,
+      "result": "OnyxKit Build policy behavior and conversational host contract checks passed (All).",
+      "commit": "08697b7",
+      "tree": "0373326b8097a91757edac0b3282e728db782bbb"
+    },
+    {
+      "what": "Token and AUD fixtures",
+      "command": "pwsh -NoProfile -File tests/onyxkit-build/Test-LifecycleUsage.ps1",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 1.2,
+      "result": "OnyxKit lifecycle usage checks passed.",
+      "commit": "08697b7",
+      "tree": "0373326b8097a91757edac0b3282e728db782bbb"
+    },
+    {
+      "what": "Constitution regression",
+      "command": "pwsh -NoProfile -File tests/onyxkit-constitution/Test-OnyxKitConstitution.ps1",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 2.8,
+      "result": "OnyxKit deterministic constitution fixture checks passed.",
+      "commit": "08697b7",
+      "tree": "0373326b8097a91757edac0b3282e728db782bbb"
+    },
+    {
+      "what": "Windows PowerShell bootstrapper",
+      "command": "powershell -NoProfile -File tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 74.7,
+      "result": "PASS Help, banner, logging opt-in, independent sinks and safe correlated diagnostics · PASS Logging cancellation from a script inside the target leaves the target unchanged · 20 bootstrapper scenarios passed on Windows PowerShell 5.1.26100.10248.",
+      "commit": "08697b7",
+      "tree": "75ae5e43db7a2e1a877c061ca1d1f0517cea1a06"
+    },
+    {
+      "what": "Git whitespace validation",
+      "command": "git diff --check",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.3,
+      "result": "The file will have its original line endings in your working directory · warning: LF will be replaced by CRLF in tests/onyxkit-build/Test-OnyxKitBuild.ps1. · The file will have its original line endings in your working directory",
+      "commit": "08697b7",
+      "tree": "0373326b8097a91757edac0b3282e728db782bbb"
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Share host phase execution and PowerShell policy",
+      "rejected": "A second workflow CLI",
+      "why": "Preserve skill dispatch and existing authentication",
+      "by": "agent",
+      "at": "2026-12-29T06:27:17.954Z"
+    },
+    {
+      "decision": "Use private atomic lifecycle files",
+      "rejected": "Tracked runtime state",
+      "why": "Support recovery without committing runtime evidence",
+      "by": "agent",
+      "at": "2026-12-29T06:27:17.954Z"
+    },
+    {
+      "decision": "Verify mentions and use verified dated rates",
+      "rejected": "Plain text mentions and guessed pricing",
+      "why": "Keep external results and AUD estimates attributable",
+      "by": "agent",
+      "at": "2026-12-29T06:27:17.954Z"
+    }
+  ],
+  "step_summaries": {
+    "plan": {
+      "summary": "Planned the shared lifecycle, state and delivery contracts",
+      "key_finding": "The existing bootstrapper includes supporting assets under allowed skill roots."
+    },
+    "tasks": {
+      "summary": "60 tasks in 46 waves across setup, foundation, four stories and verification."
+    },
+    "implement": {
+      "summary": "Added standalone stages, Build coordination, lifecycle state and verified reporting policy."
+    }
+  },
+  "approach": "Use thin standalone skills, one shared execution procedure and a deterministic PowerShell module. Reuse the installed Spec Kit stages, Jira connector and telemetry collector.",
+  "currentTask": "T060",
+  "task_summaries": {
+    "T001": {
+      "status": "DONE",
+      "did": "Added defaults for stage routing, delivery, review, status and usage.",
+      "files": [
+        ".agents/skills/onyxkit-build/config/lifecycle.json"
+      ]
+    },
+    "T002": {
+      "status": "DONE",
+      "did": "Added the shared policy, state, routing, usage and Jira verification foundation.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-build/references/phase-execution.md",
+        ".agents/skills/onyxkit-build/references/jira-reporting.md"
+      ],
+      "wave": "T002-T004"
+    },
+    "T003": {
+      "status": "DONE",
+      "did": "Added the shared policy, state, routing, usage and Jira verification foundation.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-build/references/phase-execution.md",
+        ".agents/skills/onyxkit-build/references/jira-reporting.md"
+      ],
+      "wave": "T002-T004"
+    },
+    "T004": {
+      "status": "DONE",
+      "did": "Added the shared policy, state, routing, usage and Jira verification foundation.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-build/references/phase-execution.md",
+        ".agents/skills/onyxkit-build/references/jira-reporting.md"
+      ],
+      "wave": "T002-T004"
+    },
+    "T005": {
+      "status": "DONE",
+      "did": "Passed local lifecycle fixture for FR-001.",
+      "files": [
+        "tests/onyxkit-build/Test-LifecycleContext.ps1"
+      ]
+    },
+    "T006": {
+      "status": "DONE",
+      "did": "Passed local lifecycle fixture for FR-007.",
+      "files": [
+        "tests/onyxkit-build/Test-LifecycleContext.ps1"
+      ]
+    },
+    "T007": {
+      "status": "DONE",
+      "did": "Passed local lifecycle fixture for FR-008.",
+      "files": [
+        "tests/onyxkit-build/Test-LifecycleContext.ps1"
+      ]
+    },
+    "T031": {
+      "status": "DONE",
+      "did": "Exposed standalone specify through shared execution and verified installed skill routing.",
+      "files": [
+        ".agents/skills/onyxkit-specify/SKILL.md"
+      ]
+    },
+    "T032": {
+      "status": "DONE",
+      "did": "Exposed standalone clarify through shared execution and verified installed skill routing.",
+      "files": [
+        ".agents/skills/onyxkit-clarify/SKILL.md"
+      ]
+    },
+    "T033": {
+      "status": "DONE",
+      "did": "Exposed standalone plan through shared execution and verified installed skill routing.",
+      "files": [
+        ".agents/skills/onyxkit-plan/SKILL.md"
+      ]
+    },
+    "T034": {
+      "status": "DONE",
+      "did": "Exposed standalone tasks through shared execution and verified installed skill routing.",
+      "files": [
+        ".agents/skills/onyxkit-tasks/SKILL.md"
+      ]
+    },
+    "T008": {
+      "status": "DONE",
+      "did": "Passed local lifecycle fixture for FR-009.",
+      "files": [
+        "tests/onyxkit-build/Test-LifecycleContext.ps1"
+      ]
+    },
+    "T035": {
+      "status": "DONE",
+      "did": "Exposed standalone analyse through shared execution and verified installed skill routing.",
+      "files": [
+        ".agents/skills/onyxkit-analyse/SKILL.md"
+      ]
+    },
+    "T009": {
+      "status": "DONE",
+      "did": "Passed local lifecycle fixture for FR-010.",
+      "files": [
+        "tests/onyxkit-build/Test-LifecycleContext.ps1"
+      ]
+    },
+    "T036": {
+      "status": "DONE",
+      "did": "Exposed standalone implement through shared execution and verified installed skill routing.",
+      "files": [
+        ".agents/skills/onyxkit-implement/SKILL.md"
+      ]
+    },
+    "T010": {
+      "status": "DONE",
+      "did": "Passed local lifecycle fixture for FR-031.",
+      "files": [
+        "tests/onyxkit-build/Test-LifecycleContext.ps1"
+      ]
+    },
+    "T037": {
+      "status": "DONE",
+      "did": "Exposed standalone converge through shared execution and verified installed skill routing.",
+      "files": [
+        ".agents/skills/onyxkit-converge/SKILL.md"
+      ]
+    },
+    "T011": {
+      "status": "DONE",
+      "did": "Passed local lifecycle fixture for FR-032.",
+      "files": [
+        "tests/onyxkit-build/Test-LifecycleContext.ps1"
+      ]
+    },
+    "T056": {
+      "status": "DONE",
+      "did": "Documented scoped lifecycle telemetry, AUD conversion, cutoff and publication",
+      "files": [
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md"
+      ]
+    },
+    "T057": {
+      "status": "DONE",
+      "did": "Added all ten independently callable lifecycle skills to the installer allowlist",
+      "files": [
+        "build/Start-OnyxKitBootstrapper.ps1"
+      ]
+    },
+    "T014": {
+      "status": "DONE",
+      "did": "Verified preflight instructions and rejection of unavailable model routes.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T015": {
+      "status": "DONE",
+      "did": "Exercised the phase attempt fence and verified fresh-worker instructions.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T016": {
+      "status": "DONE",
+      "did": "Exercised exact Jira destination selection and unavailable status handling.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T017": {
+      "status": "DONE",
+      "did": "Exercised preservation of a completed attempt pending publication.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T018": {
+      "status": "DONE",
+      "did": "Exercised a mandatory decision gate in auto mode.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T027": {
+      "status": "DONE",
+      "did": "Exercised rejection of unavailable configured models and unsupported effort.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T028": {
+      "status": "DONE",
+      "did": "Exercised project policy validation and preserved engineering review.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T029": {
+      "status": "DONE",
+      "did": "Verified native Jira mention publication and readback instructions.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T030": {
+      "status": "DONE",
+      "did": "Verified report correlation and uncertain-write reconciliation instructions.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T052": {
+      "status": "DONE",
+      "did": "Verified scoped Codex child collection and attributable orchestration",
+      "files": [
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1"
+      ]
+    },
+    "T053": {
+      "status": "DONE",
+      "did": "Verified measured zero, inclusive counters and overlapping scope exclusions",
+      "files": [
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1"
+      ]
+    },
+    "T054": {
+      "status": "DONE",
+      "did": "Verified exact AUD arithmetic and unavailable rates or telemetry",
+      "files": [
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1"
+      ]
+    },
+    "T055": {
+      "status": "DONE",
+      "did": "Verified cutoff, unique attempts and separate usage and pricing coverage",
+      "files": [
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1"
+      ]
+    },
+    "T038": {
+      "status": "DONE",
+      "did": "Checked the installed Gitflow action selection and pre-write revalidation contract.",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ]
+    },
+    "T039": {
+      "status": "DONE",
+      "did": "Checked stale merge approval handling and documented matching PR reuse.",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ]
+    },
+    "T040": {
+      "status": "DONE",
+      "did": "Checked that merge evidence cannot authorize closure and verified the installed integration requirement.",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ]
+    },
+    "T041": {
+      "status": "DONE",
+      "did": "Exercised confirmed Done as a no-op transition and checked publication-only recovery.",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ]
+    },
+    "T042": {
+      "status": "DONE",
+      "did": "Verified the installed Build stage order against all ten standalone entry points.",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ]
+    },
+    "T012": {
+      "status": "DONE",
+      "did": "Added verified StartBuild and all shared Spec Kit stage operations.",
+      "files": [
+        ".agents/skills/onyxkit-start-build/SKILL.md",
+        ".agents/skills/onyxkit-build/references/stages.md"
+      ],
+      "wave": "T012-T013"
+    },
+    "T013": {
+      "status": "DONE",
+      "did": "Added verified StartBuild and all shared Spec Kit stage operations.",
+      "files": [
+        ".agents/skills/onyxkit-start-build/SKILL.md",
+        ".agents/skills/onyxkit-build/references/stages.md"
+      ],
+      "wave": "T012-T013"
+    },
+    "T043": {
+      "status": "DONE",
+      "did": "Exercised positional, named, ordered-list, invalid-mode and saved-mode argument cases.",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ]
+    },
+    "T044": {
+      "status": "DONE",
+      "did": "Exercised manual review routing for all active stages and Gitflow.",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ]
+    },
+    "T045": {
+      "status": "DONE",
+      "did": "Exercised semi routing for default, waived and additional review gates.",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ]
+    },
+    "T046": {
+      "status": "DONE",
+      "did": "Exercised automatic gate routing including mandatory decisions and engineering review.",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ]
+    },
+    "T047": {
+      "status": "DONE",
+      "did": "Exercised mode change persistence, stale review invalidation and the backlog instruction contract.",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ]
+    },
+    "T048": {
+      "status": "DONE",
+      "did": "Added standalone Gitflow through the shared phase and delivery procedures.",
+      "files": [
+        ".agents/skills/onyxkit-gitflow/SKILL.md"
+      ]
+    },
+    "T049": {
+      "status": "DONE",
+      "did": "Added standalone EndBuild through the shared phase and closure procedures.",
+      "files": [
+        ".agents/skills/onyxkit-end-build/SKILL.md"
+      ]
+    },
+    "T050": {
+      "status": "DONE",
+      "did": "Defined authorized action selection, external evidence reconciliation and closure reporting.",
+      "files": [
+        ".agents/skills/onyxkit-build/references/delivery.md"
+      ]
+    },
+    "T051": {
+      "status": "DONE",
+      "did": "Replaced inline Build stages with shared coordination, mode gates, resume and backlog handling.",
+      "files": [
+        ".agents/skills/onyxkit-build/SKILL.md"
+      ]
+    },
+    "T058": {
+      "status": "DONE",
+      "did": "Verified fresh payload inventory and upgrade installation with a preserved local skill conflict",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ]
+    },
+    "T019": {
+      "status": "DONE",
+      "did": "Verified Specify dispatch and existing branch instructions.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T020": {
+      "status": "DONE",
+      "did": "Verified Clarify decisions, review blocking and waiver instructions.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T021": {
+      "status": "DONE",
+      "did": "Verified Plan prerequisites and design evidence instructions.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T022": {
+      "status": "DONE",
+      "did": "Verified Tasks ordering, requirements coverage and output instructions.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T023": {
+      "status": "DONE",
+      "did": "Verified read-only Analyse with prerequisite tasks and blocking findings instructions.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T024": {
+      "status": "DONE",
+      "did": "Verified approved inputs and failed and unexecuted check reporting in Implement.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T025": {
+      "status": "DONE",
+      "did": "Verified corrective Implement routing and limits in Converge instructions.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T026": {
+      "status": "DONE",
+      "did": "Exercised stale evidence rejection and verified clean Converge review rules.",
+      "files": [
+        "tests/onyxkit-build/Test-PhaseContract.ps1"
+      ]
+    },
+    "T059": {
+      "status": "DONE",
+      "did": "Documented selection, standalone use, configuration, privacy and migration.",
+      "files": [
+        "README.md"
+      ]
+    },
+    "T060": {
+      "status": "DONE",
+      "did": "Recorded passing local checks and the live acceptance scenarios requiring authorized resources.",
+      "files": [
+        "specs/019-build-workflow-automation/validation.md"
+      ]
+    }
+  },
+  "risk": {
+    "tier": "high",
+    "computed": "high",
+    "reasons": [
+      "26 files changed"
+    ]
+  },
+  "selectedAt": "2026-12-29T06:20:56.106Z",
+  "convergeStartedAt": "2026-12-29T06:53:22.525Z",
+  "convergePasses": [
+    {
+      "startedAt": "2026-12-29T06:52:24.536Z",
+      "by": "extension",
+      "finishedAt": "2026-12-29T06:52:51.358Z",
+      "added": [
+        "T061"
+      ]
+    },
+    {
+      "startedAt": "2026-12-29T06:53:18.562Z",
+      "by": "extension",
+      "finishedAt": "2026-12-29T06:53:29.328Z",
+      "added": []
+    }
+  ],
+  "concerns": [
+    {
+      "step": "converge",
+      "note": "T061 remains open after the correction round. Local fixtures passed. The live delegated Codex, Jira and Git hosting scenarios need an authorized disposable issue and repository with delivery and closure permissions."
+    }
+  ]
+}

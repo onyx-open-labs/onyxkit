@@ -6,13 +6,31 @@
 $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot '../../build/Start-OnyxKitBootstrapper.ps1'
 $scratch = Join-Path ([IO.Path]::GetTempPath()) ('onyxkit-test-' + [guid]::NewGuid().ToString('N'))
+$workflowPaths = @(
+    '.agents/skills/onyxkit-analyse/SKILL.md'
+    '.agents/skills/onyxkit-build/config/lifecycle.json'
+    '.agents/skills/onyxkit-build/references/delivery.md'
+    '.agents/skills/onyxkit-build/references/jira-reporting.md'
+    '.agents/skills/onyxkit-build/references/phase-execution.md'
+    '.agents/skills/onyxkit-build/references/stages.md'
+    '.agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1'
+    '.agents/skills/onyxkit-clarify/SKILL.md'
+    '.agents/skills/onyxkit-converge/SKILL.md'
+    '.agents/skills/onyxkit-end-build/SKILL.md'
+    '.agents/skills/onyxkit-gitflow/SKILL.md'
+    '.agents/skills/onyxkit-implement/SKILL.md'
+    '.agents/skills/onyxkit-plan/SKILL.md'
+    '.agents/skills/onyxkit-specify/SKILL.md'
+    '.agents/skills/onyxkit-start-build/SKILL.md'
+    '.agents/skills/onyxkit-tasks/SKILL.md'
+)
 $paths = @(
     '.agents/skills/onyxkit-conventional-commits/SKILL.md'
     '.agents/skills/onyxkit-docs-maintenance/SKILL.md'
     '.agents/skills/onyxkit-semantic-versioning/SKILL.md'
     '.agents/skills/onyxkit-standards/SKILL.md'
     '.agents/skills/onyxkit-build/SKILL.md'
-    '.agents/skills/onyxkit-build/scripts/workflow.ps1'
+    '.agents/skills/onyxkit-build/scripts/Get-PhaseTokenUsage.ps1'
     '.agents/skills/onyxkit-constitution/SKILL.md'
     '.agents/skills/onyxkit-constitution/scripts/Publish-Constitution.ps1'
     '.agents/skills/onyxkit-usage-reporting/SKILL.md'
@@ -20,7 +38,7 @@ $paths = @(
     '.specify/templates/overrides/constitution-template.md'
     'docs/standards/onyxkit/README.md'
     'docs/standards/onyxkit/testing.md'
-)
+) + $workflowPaths
 $specKitPaths = @(
     '.agents/skills/speckit-plan/SKILL.md'
     '.agents/skills/speckit-companion-plan/SKILL.md'
@@ -299,6 +317,36 @@ try {
         Assert-InstalledInventory $target two $nextSha $protected
         foreach ($relative in $protected) {
             Assert-That ((Get-FileHash -LiteralPath (Join-Path $target $relative)).Hash -eq $before[$relative]) "Update changed $relative."
+        }
+    }
+
+    Invoke-Scenario 'Update installs lifecycle assets into an older installation and preserves an untracked local skill' {
+        $target = New-Target workflow-upgrade
+        $record = @{
+            schemaVersion = 1
+            repository = 'onyx-open-labs/onyxkit'
+            branch = 'main'
+            commitSha = $mainSha
+            files = @{}
+        }
+        foreach ($relative in $paths | Where-Object { $_ -cnotin $workflowPaths }) {
+            Set-FixtureFile $target $relative "one/$relative"
+            $record.files[$relative] = (Get-FileHash -LiteralPath (Join-Path $target $relative)).Hash
+        }
+        Set-FixtureFile $target $manifestPath ($record | ConvertTo-Json -Depth 4)
+        $customSkill = '.agents/skills/onyxkit-plan/SKILL.md'
+        Set-FixtureFile $target $customSkill 'project-authored plan skill'
+
+        $result = Invoke-Bootstrapper $target '-Update' @{ SHA = $nextSha; ARCHIVE = $revisionTwo }
+        Assert-Result $result $true "main revision $nextSha.*1 conflict"
+        Assert-That ($result.Output.Contains("Conflict: $customSkill (preserved)")) 'Update omitted the new skill conflict.'
+        Assert-That ([IO.File]::ReadAllText((Join-Path $target $customSkill)) -eq 'project-authored plan skill') 'Update replaced the local skill.'
+        $state = Get-Content -LiteralPath (Join-Path $target $manifestPath) -Raw | ConvertFrom-Json
+        Assert-That ($null -eq $state.files.$customSkill) 'Update claimed ownership of the local skill.'
+        foreach ($relative in $workflowPaths | Where-Object { $_ -cne $customSkill }) {
+            $destination = Join-Path $target $relative
+            Assert-That ([IO.File]::ReadAllText($destination) -eq "two/$relative") "Update omitted $relative."
+            Assert-That ($state.files.$relative -eq (Get-FileHash -LiteralPath $destination).Hash) "Update did not record $relative."
         }
     }
 

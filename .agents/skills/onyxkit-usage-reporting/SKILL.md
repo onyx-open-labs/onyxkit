@@ -16,12 +16,13 @@ model selection and cost optimisation.
 
 ## Inputs
 
-- Reporting scope: Prompt, Agent, Session or Workflow.
+- Reporting scope: Prompt, Agent, Session, Workflow or Issue Lifecycle.
 - Workflow name (optional).
 - Workflow run identifier (optional).
 - Agent or session identifiers (where available).
 - Execution start and finish timestamps (where available).
 - Model pricing configuration (optional).
+- Dated AUD exchange-rate configuration for non-AUD prices (optional).
 - JIRA issue key or URL (optional).
 
 Default to the current completed execution when no scope
@@ -79,6 +80,20 @@ Use session and agent identifiers to attribute usage to the
 correct execution. Do not attribute unrelated session activity
 to the requested reporting scope.
 
+For an OnyxKit lifecycle, collect each actual phase attempt, including failures
+and retries, under its stable attempt ID. Track orchestration separately using
+an attributable interval ID. Record the UTC start, finish and measurement
+cutoff, source and billing semantics, actual model and service tier, and any
+exclusions. If the parent counters include child counters, use independently
+verified orchestration increments where available. Otherwise flag the overlap
+and retain the missing orchestration coverage.
+
+Keep raw usage evidence and private runtime IDs in the worktree-local lifecycle
+record. Reuse verified prior measurements when resuming and keep earlier
+unmeasured attempts in the expected count. Collection for an external report
+retry belongs to the existing report operation, without creating a duplicate
+engineering attempt.
+
 ## Step 2: Validate Usage Metrics
 
 Validate that:
@@ -127,6 +142,12 @@ Do not substitute pricing from another model.
 If verified pricing is unavailable, continue reporting
 token consumption and mark estimated cost as Unavailable.
 
+For a non-AUD price, also resolve the dated AUD amount per unit of the
+native currency using an approved local snapshot or a reputable published FX
+source. Retain the source, date and conversion direction. Use a factor of one
+for AUD prices. If verified conversion inputs are missing, report the AUD
+estimate as Unavailable while preserving measurable token usage.
+
 ## Step 4: Calculate Estimated Cost
 
 For models where reasoning tokens are included in output
@@ -141,8 +162,10 @@ tokens, calculate:
     OutputCost =
         OutputTokens * OutputPrice / 1000000
 
-    EstimatedCost =
+    NativeCost =
         InputCost + CachedInputCost + OutputCost
+    EstimatedAUD =
+        NativeCost * AUDPerNativeCurrencyUnit
 
 Apply separate reasoning-token charges only where the
 provider explicitly defines separate billing.
@@ -152,7 +175,7 @@ Use deterministic arithmetic.
 Preserve full calculation precision until aggregation.
 Round displayed costs to four decimal places.
 
-Label all calculated costs as Estimated API-Equivalent Cost.
+Label AUD values **Estimated API-equivalent cost (AUD)**.
 
 Do not represent estimated API-equivalent costs as actual
 ChatGPT subscription charges or allowances consumed.
@@ -174,6 +197,33 @@ For multi-phase workflows:
    of cumulative agent execution time.
 
 Do not treat missing usage or unavailable pricing as zero.
+
+In the lifecycle path, import the sibling
+[lifecycle module](../onyxkit-build/scripts/OnyxKitLifecycle.psm1).
+For verified inclusive counter semantics, pass the attempt's `input`, `cached`,
+`output`, `reasoning`, actual `model` and `tier` to `Get-OnyxUsageEstimate`
+with `semantics = 'inclusive'`. Pass the verified matching price and dated
+exchange record when available. If a provider uses other semantics, validate
+and account for its billing categories before producing a measurement.
+
+For an issue lifecycle, consult the active policy's `usage.telemetry`,
+`usage.pricingPath` and `usage.fxPath`. Resolve relative paths against the
+verified repository and read only approved sources. Select the unique dated
+price for the actual model and service tier and the matching dated conversion
+to AUD. Verify source and date before passing the records to the calculator.
+When evidence is unusable or missing, retain measured usage and leave cost
+unavailable. The configured telemetry source may restrict which verified
+observations can be used.
+
+Use `Measure-OnyxLifecycleUsage` with the unique expected attempt and
+orchestration scope IDs, their measurements, and the UTC cutoff. Each
+measurement supplies `scope`, `cutoff`, `totalTokens` and `estimatedAud`
+when known. Mark overlapping measurements with `overlaps` to exclude them
+from the attributed subtotal. Use compatible scope measurements across
+sessions and investigate conflicting duplicates before claiming reconciled
+totals. Include EndBuild's execution through the declared cutoff and account
+for uncovered activity after it. Retain rates and FX evidence so totals can
+be reproduced without relying on current prices.
 
 ## Step 6: Assess Measurement Coverage
 
@@ -247,6 +297,13 @@ Support the following reporting destinations:
 
 When invoked by a parent workflow, return the report to the
 orchestrator for consolidated publication.
+
+For a Build lifecycle, the calling stage publishes through the shared
+[Jira reporting contract](../onyxkit-build/references/jira-reporting.md).
+Return validated attempt measurements for the phase report and reconciled
+phase and orchestration totals for EndBuild. Include token and pricing
+coverage, pricing and FX provenance, and the UTC cutoff. Exclude transcripts,
+incidental sensitive data, private runtime IDs and local telemetry paths.
 
 Do not publish duplicate JIRA comments.
 
