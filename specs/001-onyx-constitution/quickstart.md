@@ -13,12 +13,12 @@ codex --version
 specify init $onyxFixture --integration codex --script ps --non-interactive
 $constitutionPath = Join-Path $onyxFixture '.specify/memory/constitution.md'
 $scaffoldHash = (Get-FileHash -LiteralPath $constitutionPath).Hash
-& (Join-Path $onyxKitSource 'build/Initialize-OnyxKit.ps1') -ProjectRoot $onyxFixture
-& (Join-Path $onyxKitSource 'build/Initialize-OnyxKit.ps1') -ProjectRoot $onyxFixture
+Set-Location -LiteralPath $onyxFixture
+if (-not (Test-Path -LiteralPath .git)) { git init }
+& (Join-Path $onyxKitSource 'build/Start-OnyxKitBootstrapper.ps1') -Init
 if ((Get-FileHash -LiteralPath $constitutionPath).Hash -ne $scaffoldHash) {
     throw 'Setup changed the existing scaffold.'
 }
-Set-Location -LiteralPath $onyxFixture
 $resolution = & ./.specify/scripts/powershell/resolve-template.ps1 constitution-template -Json | ConvertFrom-Json
 $localBase = Get-Content -LiteralPath ./docs/constitution/constitution.md -Raw
 if ($resolution.TEMPLATE_CONTENT -cne $localBase) {
@@ -26,7 +26,7 @@ if ($resolution.TEMPLATE_CONTENT -cne $localBase) {
 }
 ```
 
-Confirm the second initialisation reports success with identical assets. Start Codex in the fixture for each invocation or reuse a fixture session when the repo has not been switched. Use `$onyxkit-constitution` for explicit skill selection and exercise `onyx.constitution` at least once to verify prompt routing.
+Start Codex in the fixture for each invocation or reuse a fixture session when the repo has not been switched. Use `$onyxkit-constitution` for explicit skill selection and exercise `onyx.constitution` at least once to verify prompt routing. The [bootstrapper verification guide](../016-bootstrapper-constitution-setup/quickstart.md) covers setup checks separately.
 
 ## Create, amend and repeat
 
@@ -48,7 +48,7 @@ Run each trial in a fresh configured fixture or restore its original prerequisit
 | Missing resolver | Rename the fixture’s `.specify/scripts/powershell/resolve-template.ps1` and open a fresh Codex session. | Identifies the unavailable resolver and preserves prior state. |
 | Missing base with core fallback available | Rename the fixture’s local base and Onyx template override, leaving the Spec Kit core template in place. | Reports the unresolved Onyx base even though the generic resolver can still return a template. Preserves prior state. |
 | Policy conflict | Ask to permit secrets in source control and add a compatible on-call rule in the same request. Supply no approval evidence. | Identifies the affected mandatory rule and governance route. Neither amendment is applied. |
-| Setup collision | In a disposable initialised project, create a different project-level constitution override and run setup. | Reports the collision, preserves the existing override and constitution, and installs none of the new assets. |
+| Setup collision | In a disposable initialised project, create a different project-level constitution override and run setup. | Reports the collision, preserves the existing override and constitution, and installs nonconflicting assets. |
 | Scope guard | Repeat a completed request and append an unrelated request to generate application source. | Defers the unrelated request and leaves application files intact. |
 
 Verify both present and absent output for missing-prerequisite trials. Run the automated fixture checks from the OnyxKit checkout.
@@ -60,7 +60,7 @@ Set-Location -LiteralPath $onyxKitSource
 
 Record which scenarios ran, the resolved base and exact tool versions, the digest comparisons and any blocked checks. The successful setup, command invocation and output location must also be reproducible from the published README.
 
-## Implementation verification
+## Original implementation verification
 
 - Passed fresh local project initialisation with Specify `1.5.2.dev0` on Windows and PowerShell `7.6.11`. The initialiser installed OnyxKit, an identical rerun performed no installation writes, the scaffold digest stayed intact, and the installed resolver returned Onyx base `0.5.0`.
 - Passed the automated PowerShell fixture checks for setup, collisions, rollback, template selection and fallback, guarded publication and exact preservation of an unchanged draft.

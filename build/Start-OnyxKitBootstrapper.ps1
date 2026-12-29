@@ -2,7 +2,7 @@
 .SYNOPSIS
 Initialises or updates OnyxKit in the current Git repository.
 .DESCRIPTION
-Install OnyxKit skills, standards, and the Onyx constitution from one
+Install OnyxKit skills, standards, and constitution workflow assets from one
 OnyxKit revision. The bootstrapper keeps its installation record in .onyxkit.
 Run without action switches to choose Initialise, Update or Cancel.
 Set GH_TOKEN in the environment when the source repository requires authentication.
@@ -42,7 +42,11 @@ $payloadDirectories = [ordered]@{
     '.agents/skills/onyxkit-usage-reporting' = 'SKILL.md'
     'docs/standards/onyxkit' = 'README.md'
 }
-$payloadFiles = @('docs/constitution/constitution.md')
+$payloadFiles = @(
+    '.agents/skills/onyxkit-constitution/scripts/Publish-Constitution.ps1'
+    '.specify/templates/overrides/constitution-template.md'
+    'docs/constitution/constitution.md'
+)
 
 function New-ConsoleLogState {
     param([bool]$Enabled, [string]$Directory, [switch]$Text)
@@ -438,7 +442,7 @@ function Get-StagedPayload {
 
     $missing = @(
         foreach ($file in $payloadFiles) {
-            if (-not $files.ContainsKey($file)) { $file }
+            if ($file -cnotin $files.Keys) { $file }
         }
         foreach ($directory in $payloadDirectories.Keys) {
             $entryPoint = "$directory/$($payloadDirectories[$directory])"
