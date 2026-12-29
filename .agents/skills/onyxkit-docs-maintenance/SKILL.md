@@ -1,12 +1,12 @@
 ---
-name: onyx-docs-maintenance
+name: onyxkit-docs-maintenance
 description: Assess documentation impact and update repository guidance when CLI behaviour, setup, architecture, or support procedures change in Solution Bootstrapper CLI. Use when planning, implementing, or reviewing such changes, or when maintaining project documentation.
 ---
 
 # Onyx Documentation Maintenance
 
-Use the project's documentation standard (`docs/standards/documentation-ai.md`)
-and delivery standard (`docs/standards/delivery-review.md`) where available.
+Use the project's documentation standard (`docs/standards/onyxkit/documentation-ai.md`)
+and delivery standard (`docs/standards/onyxkit/delivery-review.md`) where available.
 If either is missing, record that gap and consult the Onyx Base Constitution's
 [documentation principle](../../../docs/constitution/constitution.md#vii-accurate-documentation-and-responsible-ai-assistance)
 and [delivery quality gates](../../../docs/constitution/constitution.md#development-workflow-and-quality-gates).

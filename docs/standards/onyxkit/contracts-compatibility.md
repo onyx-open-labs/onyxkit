@@ -1,6 +1,6 @@
 # Contracts and compatibility
 
-Use this guidance for public APIs, CLI behaviour, events, exported files and other interfaces that callers rely on. See Principle II of the [Onyx Base Constitution](../constitution/constitution.md) for the governing rule.
+Use this guidance for public APIs, CLI behaviour, events, exported files and other interfaces that callers rely on. See Principle II of the [Onyx Base Constitution](../../constitution/constitution.md) for the governing rule.
 
 ## Baseline requirements
 

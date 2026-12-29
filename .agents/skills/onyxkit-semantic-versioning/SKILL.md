@@ -1,5 +1,5 @@
 ---
-name: onyx-semantic-versioning
+name: onyxkit-semantic-versioning
 description: Apply Semantic Versioning when proposing, reviewing, or updating Onyx release versions for applications, packages, or engineering standards.
 ---
 

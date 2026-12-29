@@ -309,7 +309,7 @@ Instructions:
    target repository has a `develop` branch. From the repository root, run
    `git add -A` to stage the entire working tree, including additions,
    modifications and deletions. Review the staged change and commit it with
-   a message that follows `onyx-conventional-commits`, describes the change
+   a message that follows `onyxkit-conventional-commits`, describes the change
    and references the Jira issue. Record the commit SHA and verify the
    working tree is clean. On retry, reuse an already verified workflow commit
    when it contains the full change and the working tree is clean.

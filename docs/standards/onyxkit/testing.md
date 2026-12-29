@@ -1,6 +1,6 @@
 # Behaviour-Focused Testing
 
-Follow [the Onyx Base Constitution](../constitution/constitution.md#iii-behaviour-focused-testing) and use the project's supported test tools.
+Follow [the Onyx Base Constitution](../../constitution/constitution.md#iii-behaviour-focused-testing) and use the project's supported test tools.
 
 ## Requirements
 

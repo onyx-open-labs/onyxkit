@@ -13,6 +13,7 @@ The common folders keep source, tests, documentation, automation, and delivery a
 - `docs/operations/` holds support, deployment, recovery, and handover guidance.
 - `docs/api/` holds API and interface documentation.
 - `docs/standards/` holds applicable engineering standards.
+- `docs/standards/onyxkit/` holds the standards shipped by OnyxKit.
 - `src/` holds production projects. Give each project a folder named for its project and assembly.
 - `tests/` holds automated test projects. Mirror production project names where practical.
 - `build/` holds shared local and CI scripts for building, testing, packaging, and publishing.

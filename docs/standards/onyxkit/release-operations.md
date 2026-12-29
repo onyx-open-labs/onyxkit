@@ -1,6 +1,6 @@
 # Release and Operational Readiness
 
-**Constitution basis**: [Development Workflow and Quality Gates](../constitution/constitution.md#development-workflow-and-quality-gates) and [Governance](../constitution/constitution.md#governance).
+**Constitution basis**: [Development Workflow and Quality Gates](../../constitution/constitution.md#development-workflow-and-quality-gates) and [Governance](../../constitution/constitution.md#governance).
 
 ## Requirements
 

@@ -51,7 +51,7 @@ As a project maintainer with an existing standard Spec Kit installation, I want 
 
 ### Functional Requirements
 
-- **FR-001**: The bootstrapper MUST make both `-Init` and `-Update` operate only on the maintained Onyx and OnyxKit skills, documentation, and standards designated for the payload.
+- **FR-001**: Both `-Init` and `-Update` MUST install only the curated `onyxkit-*` skills, `docs/constitution/constitution.md`, and `docs/standards/onyxkit/`, and write the installation record under `.onyxkit/`. Spec Kit Companion skills and extension files MUST be excluded.
 - **FR-002**: The bootstrapper MUST exclude unrelated source repository files from both initialisation and update.
 - **FR-003**: The bootstrapper MUST NOT install, replace, or remove standard Spec Kit base skills, scripts, templates, or configuration; standard Spec Kit initialisation supplies those assets.
 - **FR-004**: The bootstrapper MUST leave pre-existing standard Spec Kit files unchanged during initialisation and update.

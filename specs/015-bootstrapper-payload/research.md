@@ -2,11 +2,11 @@
 
 ## Decision: Replace recursive repository roots with a curated allowlist
 
-**Decision**: Include `.agents/skills/onyx-conventional-commits/`, `.agents/skills/onyx-docs-maintenance/`, `.agents/skills/onyx-semantic-versioning/`, `.agents/skills/onyx-standards/`, `.agents/skills/onyxkit-build/`, `.agents/skills/onyxkit-constitution/`, `.agents/skills/onyxkit-usage-reporting/`, `.agents/skills/speckit-companion-*/`, `.specify/extensions/companion/`, `docs/standards/`, and `docs/constitution/constitution.md`, preserving source-relative destinations.
+**Decision**: Install the named `onyxkit-*` skill roots, `docs/standards/onyxkit/`, and `docs/constitution/constitution.md` at their source-relative destinations. Generate the installation record in `.onyxkit/`.
 
-**Rationale**: These are maintained Onyx and OnyxKit skills, standards, and constitution assets. Repository membership alone does not establish payload eligibility. The source tree contains general Spec Kit skills and many unrelated files alongside these maintained assets.
+**Rationale**: These are maintained OnyxKit skills, standards, and constitution assets. Repository membership alone does not establish payload eligibility. The source tree contains general Spec Kit skills and many unrelated files alongside these maintained assets.
 
-**Alternatives considered**: Copying the full `.agents/skills/` tree includes standard `speckit-*` skills; copying the full `.specify/` tree imports Spec Kit scripts, templates, configuration, and unrelated extensions. Both violate the requested payload boundary. Omitting `.specify/extensions/companion/` would leave the maintained OnyxKit Companion skills without their extension implementation. Including `.codex/config.toml` or `specs/001-onyx-constitution/` would add repository configuration or a spec tree outside the specified skills, documentation, and standards set.
+**Alternatives considered**: Shared parent directories would also include unrelated skills or project standards. The OK-15 review explicitly excludes both Companion skills and extension files from installation.
 
 ## Decision: Apply the same path predicate to archive extraction and manifest validation
 

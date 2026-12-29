@@ -7,27 +7,32 @@ $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot '../../build/Start-OnyxKitBootstrapper.ps1'
 $scratch = Join-Path ([IO.Path]::GetTempPath()) ('onyxkit-test-' + [guid]::NewGuid().ToString('N'))
 $paths = @(
-    '.agents/skills/onyx-conventional-commits/SKILL.md'
-    '.agents/skills/onyx-docs-maintenance/SKILL.md'
-    '.agents/skills/onyx-semantic-versioning/SKILL.md'
-    '.agents/skills/onyx-standards/SKILL.md'
+    '.agents/skills/onyxkit-conventional-commits/SKILL.md'
+    '.agents/skills/onyxkit-docs-maintenance/SKILL.md'
+    '.agents/skills/onyxkit-semantic-versioning/SKILL.md'
+    '.agents/skills/onyxkit-standards/SKILL.md'
     '.agents/skills/onyxkit-build/SKILL.md'
     '.agents/skills/onyxkit-build/scripts/workflow.ps1'
     '.agents/skills/onyxkit-constitution/SKILL.md'
     '.agents/skills/onyxkit-usage-reporting/SKILL.md'
-    '.agents/skills/speckit-companion-plan/SKILL.md'
-    '.agents/skills/speckit-companion-plan/references/workflow.md'
-    '.agents/skills/speckit-companion-review/SKILL.md'
-    '.specify/extensions/companion/extension.yml'
-    '.specify/extensions/companion/scripts/writer.py'
     'docs/constitution/constitution.md'
-    'docs/standards/README.md'
+    'docs/standards/onyxkit/README.md'
+    'docs/standards/onyxkit/testing.md'
 )
 $specKitPaths = @(
     '.agents/skills/speckit-plan/SKILL.md'
+    '.agents/skills/speckit-companion-plan/SKILL.md'
+    '.agents/skills/speckit-companion-plan/references/workflow.md'
+    '.specify/extensions/companion/extension.yml'
+    '.specify/extensions/companion/scripts/writer.py'
     '.specify/scripts/powershell/check-prerequisites.ps1'
     '.specify/templates/fixture.md'
     '.specify/extensions.yml'
+)
+$legacyPayloadPaths = @(
+    '.agents/skills/onyx-standards/SKILL.md'
+    'docs/standards/README.md'
+    'docs/standards/project-standard.md'
 )
 $unrelatedSourcePaths = @(
     '.agents/skills/fixture/SKILL.md'
@@ -36,6 +41,7 @@ $unrelatedSourcePaths = @(
     '.specify/extensions/companion-extra/extension.yml'
     'specs/001-onyx-constitution/spec.md'
     '.codex/config.toml'
+    '.onyxkit/unrelated.json'
     'docs/constitution/notes.md'
     'src/sentinel.txt'
     'project.txt'
@@ -76,7 +82,7 @@ function New-Archive([string]$Name, [string]$Omit, [switch]$Unsafe, [switch]$Lin
     $archive = Join-Path $scratch "$Name.zip"
     $zip = [IO.Compression.ZipFile]::Open($archive, 'Create')
     try {
-        foreach ($relative in ($paths + $specKitPaths + $unrelatedSourcePaths)) {
+        foreach ($relative in ($paths + $specKitPaths + $legacyPayloadPaths + $unrelatedSourcePaths)) {
             if ($relative -eq $Omit) { continue }
             $entry = $zip.CreateEntry("onyxkit-fixture/$relative")
             $writer = [IO.StreamWriter]::new($entry.Open())
@@ -221,7 +227,7 @@ try {
     $incomplete = New-Archive incomplete -Omit 'docs/constitution/constitution.md'
     $missingRoot = New-Archive missing-root -Omit '.agents/skills/onyxkit-usage-reporting/SKILL.md'
     $missingSkill = New-Archive missing-skill -Omit '.agents/skills/onyxkit-build/SKILL.md'
-    $missingCompanionSkill = New-Archive missing-companion-skill -Omit '.agents/skills/speckit-companion-plan/SKILL.md'
+    $missingStandardsIndex = New-Archive missing-standards-index -Omit 'docs/standards/onyxkit/README.md'
     $unsafe = New-Archive unsafe -Unsafe
     $link = New-Archive link -Link
     $instrumented = New-InstrumentedScript
@@ -249,7 +255,7 @@ try {
 
     Invoke-Scenario 'Initialise and update preserve target Spec Kit and unrelated files, including old baselines' {
         $target = New-Target protected-payload
-        $protected = $specKitPaths + @('.codex/config.toml', 'specs/001-onyx-constitution/spec.md', 'project.txt')
+        $protected = $specKitPaths + $legacyPayloadPaths + @('.codex/config.toml', 'specs/001-onyx-constitution/spec.md', 'project.txt')
         $before = @{}
         foreach ($relative in $protected) {
             Set-FixtureFile $target $relative "target/$relative"
@@ -332,7 +338,7 @@ finally { [Console]::OutputEncoding = $previousEncoding }
             @{ Control = @{ ARCHIVE = $incomplete }; Error = 'missing.*constitution.md'; Expected = 2 }
             @{ Control = @{ ARCHIVE = $missingRoot }; Error = 'missing.*onyxkit-usage-reporting'; Expected = 2 }
             @{ Control = @{ ARCHIVE = $missingSkill }; Error = 'missing.*onyxkit-build'; Expected = 2 }
-            @{ Control = @{ ARCHIVE = $missingCompanionSkill }; Error = 'missing.*speckit-companion-plan'; Expected = 2 }
+            @{ Control = @{ ARCHIVE = $missingStandardsIndex }; Error = 'missing.*docs/standards/onyxkit/README.md'; Expected = 2 }
             @{ Control = @{ ARCHIVE = $unsafe }; Error = 'unsafe'; Expected = 2 }
             @{ Control = @{ ARCHIVE = $link }; Error = 'link'; Expected = 2 }
         )) {
@@ -452,9 +458,9 @@ finally { [Console]::OutputEncoding = $previousEncoding }
         $target = New-Target recovery
         Assert-Result (Invoke-Bootstrapper $target '-Init') $true "main revision $mainSha"
         $gitBefore = Get-Snapshot (Join-Path $target '.git')
-        $residualPath = 'docs/standards/README.md'
+        $residualPath = 'docs/standards/onyxkit/README.md'
         $result = Invoke-Bootstrapper $target '-Update' @{
-            SHA = $nextSha; ARCHIVE = $revisionTwo; FAIL_WRITE = 'installation.json'; FAIL_ROLLBACK = '\standards\README.md'
+            SHA = $nextSha; ARCHIVE = $revisionTwo; FAIL_WRITE = 'installation.json'; FAIL_ROLLBACK = $residualPath.Replace('/', '\')
         }
         Assert-Result $result $false 'Rollback requires recovery.*README\.md'
         $diagnostic = ($result.Error -split '\r?\n' | Where-Object { $_ -match '^\{' } | Select-Object -First 1) | ConvertFrom-Json

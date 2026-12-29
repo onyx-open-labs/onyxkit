@@ -4,7 +4,7 @@ Use this guidance when changing dependencies, registries, build tools or advisor
 
 ## Constitution requirements
 
-Principles I and VI of the [Onyx Base Constitution](../constitution/constitution.md) require dependencies to have a clear purpose and follow documented architecture. Production code cannot depend on test-only components. Keep credentials out of source and diagnostics, use approved environment configuration and apply least privilege. Security-sensitive changes require explicit security consideration during review.
+Principles I and VI of the [Onyx Base Constitution](../../constitution/constitution.md) require dependencies to have a clear purpose and follow documented architecture. Production code cannot depend on test-only components. Keep credentials out of source and diagnostics, use approved environment configuration and apply least privilege. Security-sensitive changes require explicit security consideration during review.
 
 ## Recommended practice
 

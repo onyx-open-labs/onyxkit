@@ -2,9 +2,8 @@
 .SYNOPSIS
 Initialises or updates OnyxKit in the current Git repository.
 .DESCRIPTION
-Install shared Onyx and OnyxKit skills, Companion, standards, and the Onyx
-constitution from one OnyxKit revision. Standard Spec Kit assets are managed
-by Spec Kit initialization.
+Install OnyxKit skills, standards, and the Onyx constitution from one
+OnyxKit revision. The bootstrapper keeps its installation record in .onyxkit.
 Run without action switches to choose Initialise, Update or Cancel.
 Set GH_TOKEN in the environment when the source repository requires authentication.
 .PARAMETER Init
@@ -34,17 +33,15 @@ $ErrorActionPreference = 'Stop'
 $sourceRepository = 'onyx-open-labs/onyxkit'
 $manifestRelativePath = '.onyxkit/installation.json'
 $payloadDirectories = [ordered]@{
-    '.agents/skills/onyx-conventional-commits' = 'SKILL.md'
-    '.agents/skills/onyx-docs-maintenance' = 'SKILL.md'
-    '.agents/skills/onyx-semantic-versioning' = 'SKILL.md'
-    '.agents/skills/onyx-standards' = 'SKILL.md'
     '.agents/skills/onyxkit-build' = 'SKILL.md'
     '.agents/skills/onyxkit-constitution' = 'SKILL.md'
+    '.agents/skills/onyxkit-conventional-commits' = 'SKILL.md'
+    '.agents/skills/onyxkit-docs-maintenance' = 'SKILL.md'
+    '.agents/skills/onyxkit-semantic-versioning' = 'SKILL.md'
+    '.agents/skills/onyxkit-standards' = 'SKILL.md'
     '.agents/skills/onyxkit-usage-reporting' = 'SKILL.md'
-    '.specify/extensions/companion' = 'extension.yml'
-    'docs/standards' = 'README.md'
+    'docs/standards/onyxkit' = 'README.md'
 }
-$companionSkillRoot = '.agents/skills/speckit-companion-'
 $payloadFiles = @('docs/constitution/constitution.md')
 
 function New-ConsoleLogState {
@@ -382,8 +379,7 @@ function Test-ManagedPath {
     foreach ($directory in $payloadDirectories.Keys) {
         if ($Path.StartsWith("$directory/", [StringComparison]::Ordinal)) { return $true }
     }
-    return $Path.StartsWith($companionSkillRoot, [StringComparison]::Ordinal) -and
-        $Path.IndexOf('/', $companionSkillRoot.Length) -gt $companionSkillRoot.Length
+    return $false
 }
 
 function Get-FileSha {
@@ -446,14 +442,6 @@ function Get-StagedPayload {
         }
         foreach ($directory in $payloadDirectories.Keys) {
             $entryPoint = "$directory/$($payloadDirectories[$directory])"
-            if ($entryPoint -cnotin $files.Keys) { $entryPoint }
-        }
-        $companionSkills = @($files.Keys -clike "$companionSkillRoot*" | ForEach-Object {
-            $_.Substring(0, $_.IndexOf('/', $companionSkillRoot.Length))
-        } | Sort-Object -Unique)
-        if ($companionSkills.Count -eq 0) { "$companionSkillRoot*/SKILL.md" }
-        foreach ($directory in $companionSkills) {
-            $entryPoint = "$directory/SKILL.md"
             if ($entryPoint -cnotin $files.Keys) { $entryPoint }
         }
     )

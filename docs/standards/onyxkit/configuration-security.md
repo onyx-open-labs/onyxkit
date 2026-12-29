@@ -1,6 +1,6 @@
 # Security and configuration
 
-Use this guidance for trust boundaries, access controls, configuration and external input. See Principle VI of the [Onyx Base Constitution](../constitution/constitution.md) for the governing rule.
+Use this guidance for trust boundaries, access controls, configuration and external input. See Principle VI of the [Onyx Base Constitution](../../constitution/constitution.md) for the governing rule.
 
 ## Baseline requirements
 

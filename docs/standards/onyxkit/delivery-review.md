@@ -1,6 +1,6 @@
 # Delivery and Review
 
-**Constitution basis**: [Development Workflow and Quality Gates](../constitution/constitution.md#development-workflow-and-quality-gates).
+**Constitution basis**: [Development Workflow and Quality Gates](../../constitution/constitution.md#development-workflow-and-quality-gates).
 
 ## Requirements
 

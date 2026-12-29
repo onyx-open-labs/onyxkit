@@ -1,6 +1,6 @@
 # Data Lifecycle and Migrations
 
-Follow [the Onyx Base Constitution](../constitution/constitution.md#ii-clear-code-and-focused-changes) for changes to persistent data. Apply its requirements for consistent state and diagnosable [failures](../constitution/constitution.md#iv-safe-failure-and-data-integrity).
+Follow [the Onyx Base Constitution](../../constitution/constitution.md#ii-clear-code-and-focused-changes) for changes to persistent data. Apply its requirements for consistent state and diagnosable [failures](../../constitution/constitution.md#iv-safe-failure-and-data-integrity).
 
 ## Requirements
 
