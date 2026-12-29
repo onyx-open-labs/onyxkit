@@ -27,7 +27,7 @@ For repositories with deployed components, link to applicable deployment and pro
 - Check instructions against the current repository tree, dependency or tool manifests, supported scripts, and CI definitions where present. Prefer supported repository entry points. State the platform, shell, working directory, and permissions when they affect a command.
 - Update affected README content and the maintained pages it links to when setup, usage, architecture, release, or support changes. Use descriptive headings, fenced command blocks, relative links for local files, and tables where they help readers scan structured information.
 - Check changed paths and local links, including case. Run changed commands and examples when practical and confirm that the prerequisites and outputs match the instructions. Record verification limits and any missing maintainer inputs in the delivery summary.
-- Assess README impact using this standard alongside the [Onyx Documentation Maintenance skill](../../.agents/skills/onyx-docs-maintenance/SKILL.md).
+- Assess README impact using this standard alongside the [Onyx Documentation Maintenance skill](../../../.agents/skills/onyxkit-docs-maintenance/SKILL.md).
 
 ## Spec Kit projects
 

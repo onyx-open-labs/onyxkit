@@ -1,0 +1,604 @@
+{
+  "workflow": "companion",
+  "specName": "Specification: Restrict OnyxKit Bootstrapper Payload",
+  "branch": "feat/OK-15-bootstrapper-payload",
+  "currentStep": "converge",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-28T10:08:51.668Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T10:11:29.699Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-28T10:13:29.635Z"
+    },
+    {
+      "step": "plan",
+      "substep": "research",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:18:14.945Z"
+    },
+    {
+      "step": "plan",
+      "substep": "design",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:18:22.182Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:19:22.396Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-28T10:21:42.702Z"
+    },
+    {
+      "step": "tasks",
+      "substep": "generate",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:25:47.959Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:25:57.696Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-28T10:27:13.257Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:29:09.355Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:30:15.343Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:30:26.826Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:30:26.827Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:30:26.828Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T006",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:30:26.829Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T007",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:30:26.830Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T008",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:30:26.830Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T009",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:30:28.103Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T010",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:30:28.104Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T011",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:30:28.104Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T012",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:30:28.105Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T013",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:30:28.106Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T014",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:30:28.106Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T015",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:30:28.107Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T016",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:34:55.461Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-28T10:34:55.705Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-28T10:36:39.791Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-28T10:38:03.808Z"
+    }
+  ],
+  "telemetryInstanceId": "c80841ad-3afa-4b2c-a6d5-b1717fb51329",
+  "request": "## Observed behavior\n\nDuring manual testing, the OnyxKit PowerShell bootstrapper copied the contents of the source repository into the target repository, including files outside the intended OnyxKit payload.\n\n## Steps to reproduce\n\n1. Run `Start-OnyxKitBootstrapper.ps1 -Init` from a test Git repository.\n2. Inspect the files added to the target and compare them with the OnyxKit skills, documentation, and standards in the source repository.\n\n## Expected behavior and acceptance criteria\n\n* Both `-Init` and `-Update` copy only Onyx and OnyxKit skills, documentation, and standards from the source repository.\n* Standard Spec Kit initialization provides all other Spec Kit assets, including its base skills, scripts, templates, and configuration. The OnyxKit bootstrapper leaves existing Spec Kit files untouched.\n* Unrelated source repository files are excluded from installation and update.\n* Verify the copied files in a clean target and confirm that an update preserves an existing standard Spec Kit installation.\n\nRelated story [OK-13](https://onyxdigital.atlassian.net/browse/OK-13).",
+  "expectations": [
+    "Installing or updating standard Spec Kit assets remains the responsibility of standard Spec Kit initialisation.",
+    "Changing the contents or behavior of the OnyxKit skills, documentation, or standards themselves is outside scope.",
+    "Copying application source, tests, deployment assets, or other unrelated repository content is outside scope."
+  ],
+  "context": [
+    "area: build/Start-OnyxKitBootstrapper.ps1 and tests/onyxkit-bootstrapper cover payload installation and verification boundaries",
+    "constraint: standard Spec Kit assets remain outside the bootstrapper-managed payload",
+    "constraint: specify is separated from plan and tasks on this OK-15 workflow"
+  ],
+  "coverage": {
+    "FR-001": {
+      "title": "The bootstrapper MUST make both -Init and -Update operate only on the maintained Onyx and OnyxKit skills, documentation, and standards designated for the payload.",
+      "tasks": [
+        "T001",
+        "T002",
+        "T003",
+        "T009"
+      ],
+      "tests": [
+        "Test-OnyxKitBootstrapper.ps1::clean init and protected payload update inventory"
+      ]
+    },
+    "FR-002": {
+      "title": "The bootstrapper MUST exclude unrelated source repository files from both initialisation and update.",
+      "tasks": [
+        "T001",
+        "T002",
+        "T004",
+        "T010"
+      ],
+      "tests": [
+        "Test-OnyxKitBootstrapper.ps1::exact initialisation and update file inventories"
+      ]
+    },
+    "FR-003": {
+      "title": "The bootstrapper MUST NOT install, replace, or remove standard Spec Kit base skills, scripts, templates, or configuration; standard Spec Kit initialisation supplies those assets.",
+      "tasks": [
+        "T001",
+        "T002",
+        "T005",
+        "T011"
+      ],
+      "tests": [
+        "Test-OnyxKitBootstrapper.ps1::clean init excludes base assets and protected update retains them"
+      ]
+    },
+    "FR-004": {
+      "title": "The bootstrapper MUST leave pre-existing standard Spec Kit files unchanged during initialisation and update.",
+      "tasks": [
+        "T001",
+        "T002",
+        "T012"
+      ],
+      "tests": [
+        "Test-OnyxKitBootstrapper.ps1::Spec Kit paths and hashes preserved by init and update"
+      ]
+    },
+    "FR-005": {
+      "title": "The bootstrapper MUST preserve unrelated target project files during initialisation and update.",
+      "tasks": [
+        "T001",
+        "T002",
+        "T006",
+        "T013"
+      ],
+      "tests": [
+        "Test-OnyxKitBootstrapper.ps1::protected target project files and legacy baselines"
+      ]
+    },
+    "FR-006": {
+      "title": "The bootstrapper MUST report success only when the eligible payload has been applied without changing excluded source content or protected target content.",
+      "tasks": [
+        "T001",
+        "T002",
+        "T007",
+        "T014",
+        "T016"
+      ],
+      "tests": [
+        "Test-OnyxKitBootstrapper.ps1::incomplete sources and write failures leave target unchanged and report failure"
+      ]
+    },
+    "FR-007": {
+      "title": "Verification MUST cover the files installed into a clean target and confirm an update preserves a pre-existing standard Spec Kit installation.",
+      "tasks": [
+        "T001",
+        "T008",
+        "T015",
+        "T016"
+      ],
+      "tests": [
+        "Test-OnyxKitBootstrapper.ps1::exact payload inventories and protected Spec Kit hashes"
+      ]
+    }
+  },
+  "classification": {
+    "projectedFiles": 2,
+    "projectedTasks": 7,
+    "scopeSignal": "none",
+    "verdict": "normal"
+  },
+  "intent": "Limit bootstrapper installation and updates to curated OnyxKit payload paths while preserving standard Spec Kit and unrelated target content.",
+  "size": "normal",
+  "source": "[OK-15](https://onyxdigital.atlassian.net/browse/OK-15)",
+  "planBlocks": [
+    "calls"
+  ],
+  "planBlocksPicked": [
+    "calls"
+  ],
+  "verified": [
+    {
+      "what": "plan blocks check out",
+      "command": "python3 .specify/extensions/companion/scripts/check_plan.py --feature-dir specs/015-bootstrapper-payload --strict",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.1,
+      "result": "[plan-check] plan.md: 2 call paths, 6 lines. Every cited file and line checks out."
+    },
+    {
+      "what": "Windows PowerShell 5.1 bootstrapper regression",
+      "command": "set \"PSModulePath=\" && powershell.exe -NoProfile -File tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 62.3,
+      "result": "PASS Help, banner, logging opt-in, independent sinks and safe correlated diagnostics · PASS Logging cancellation from a script inside the target leaves the target unchanged · 19 bootstrapper scenarios passed on Windows PowerShell 5.1.26100.10248.",
+      "commit": "32ef04e",
+      "tree": "657fe9d2920ec5f35c49004656a51c29c65b8b31"
+    },
+    {
+      "what": "Whitespace validation",
+      "command": "git diff --check",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.2,
+      "result": "no output",
+      "commit": "32ef04e",
+      "tree": "657fe9d2920ec5f35c49004656a51c29c65b8b31"
+    },
+    {
+      "what": "Independent requirement review",
+      "result": "FR-001 through FR-007 met. Public CLI fixtures verify Companion family boundaries, entry point validation, preserved conflicts and legacy baseline handling."
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Use an explicit allowlist of maintained Onyx, OnyxKit, Companion extension, standards, and constitution paths",
+      "why": "The previous recursive roots include unrelated files and standard Spec Kit base assets",
+      "rejected": "Copying all of .agents/skills or .specify",
+      "by": "agent",
+      "at": "2026-12-28T10:18:36.585Z"
+    },
+    {
+      "decision": "Use the same eligibility predicate for archive staging and installation-state validation",
+      "why": "One boundary prevents source and manifest path rules from drifting",
+      "rejected": "Separate source and manifest path checks",
+      "by": "agent",
+      "at": "2026-12-28T10:18:36.585Z"
+    },
+    {
+      "decision": "Leave out-of-allowlist target files untouched, including paths from older broader manifests",
+      "why": "Removing old files could alter a standard Spec Kit installation or unrelated project content",
+      "rejected": "Pruning stale paths from the target",
+      "by": "agent",
+      "at": "2026-12-28T10:18:36.585Z"
+    },
+    {
+      "decision": "Preserve the existing CLI and extend the isolated PowerShell test harness",
+      "why": "The behavior boundary changes while action identifiers remain stable, and current seams can verify exact installed paths",
+      "rejected": "Adding a test dependency or changing CLI behavior",
+      "by": "agent",
+      "at": "2026-12-28T10:18:36.585Z"
+    },
+    {
+      "decision": "Require each represented curated directory entry point before apply",
+      "why": "Files used only as support do not constitute a usable skill, extension or standards payload",
+      "rejected": "Accept any descendant as proof that a curated root is complete",
+      "by": "agent",
+      "at": "2026-12-28T10:34:58.724Z"
+    },
+    {
+      "decision": "Drop valid excluded baselines and retain their target files",
+      "why": "Older records include files owned by the target project and Spec Kit",
+      "rejected": "Fail update on or delete previously managed paths outside the allowlist",
+      "by": "agent",
+      "at": "2026-12-28T10:34:58.724Z"
+    }
+  ],
+  "step_summaries": {
+    "plan": {
+      "summary": "Planned a curated OnyxKit payload boundary for initialization and update with protected Spec Kit assets.",
+      "key_finding": "The existing broad .specify and skills roots include standard Spec Kit and unrelated source assets; an allowlist must govern extraction and state validation together."
+    },
+    "tasks": {
+      "summary": "Generated 16 ordered tasks: shared failure-first tests and one curated boundary, six clean-init checks, seven update checks, and final success-criteria validation."
+    },
+    "implement": {
+      "summary": "Restricted both bootstrapper actions to the curated OnyxKit payload and verified compatibility with existing Spec Kit and legacy installation state."
+    }
+  },
+  "approach": "Keep the current bootstrapper transaction model and replace broad recursive payload roots with explicit maintained path roots. Apply one path predicate for source filtering and managed state, then verify exact file inventories and hashes for clean initialization and updates with pre-existing Spec Kit assets.",
+  "hookRuns": [
+    {
+      "step": "tasks",
+      "when": "before",
+      "anchor": "command",
+      "index": 0,
+      "type": "command",
+      "ref": "speckit.companion.before-step",
+      "outcome": "skipped",
+      "reason": "Companion task start records the lifecycle",
+      "by": "ai",
+      "at": "2026-12-28T10:25:37.183Z"
+    },
+    {
+      "step": "tasks",
+      "when": "after",
+      "anchor": "command",
+      "index": 0,
+      "type": "command",
+      "ref": "speckit.companion.after-tasks",
+      "outcome": "skipped",
+      "reason": "Companion advance records the lifecycle",
+      "by": "ai",
+      "at": "2026-12-28T10:25:57.220Z"
+    }
+  ],
+  "currentTask": null,
+  "task_summaries": {
+    "T001": {
+      "status": "DONE",
+      "did": "Added public CLI regression scenarios and reproduced over-copying on Windows PowerShell 5.1",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ]
+    },
+    "T002": {
+      "status": "DONE",
+      "did": "Applied one source and manifest allowlist; preserved previously managed files outside it",
+      "files": [
+        "build/Start-OnyxKitBootstrapper.ps1"
+      ]
+    },
+    "T003": {
+      "status": "DONE",
+      "did": "Verified clean init inventory, exclusions, manifest hashes, project preservation and CLI success",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ],
+      "wave": "T003-T008"
+    },
+    "T004": {
+      "status": "DONE",
+      "did": "Verified clean init inventory, exclusions, manifest hashes, project preservation and CLI success",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ],
+      "wave": "T003-T008"
+    },
+    "T005": {
+      "status": "DONE",
+      "did": "Verified clean init inventory, exclusions, manifest hashes, project preservation and CLI success",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ],
+      "wave": "T003-T008"
+    },
+    "T006": {
+      "status": "DONE",
+      "did": "Verified clean init inventory, exclusions, manifest hashes, project preservation and CLI success",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ],
+      "wave": "T003-T008"
+    },
+    "T007": {
+      "status": "DONE",
+      "did": "Verified clean init inventory, exclusions, manifest hashes, project preservation and CLI success",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ],
+      "wave": "T003-T008"
+    },
+    "T008": {
+      "status": "DONE",
+      "did": "Verified clean init inventory, exclusions, manifest hashes, project preservation and CLI success",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ],
+      "wave": "T003-T008"
+    },
+    "T009": {
+      "status": "DONE",
+      "did": "Verified update inventory, Spec Kit and project hashes, legacy baseline handling and CLI status",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ],
+      "wave": "T009-T015"
+    },
+    "T010": {
+      "status": "DONE",
+      "did": "Verified update inventory, Spec Kit and project hashes, legacy baseline handling and CLI status",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ],
+      "wave": "T009-T015"
+    },
+    "T011": {
+      "status": "DONE",
+      "did": "Verified update inventory, Spec Kit and project hashes, legacy baseline handling and CLI status",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ],
+      "wave": "T009-T015"
+    },
+    "T012": {
+      "status": "DONE",
+      "did": "Verified update inventory, Spec Kit and project hashes, legacy baseline handling and CLI status",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ],
+      "wave": "T009-T015"
+    },
+    "T013": {
+      "status": "DONE",
+      "did": "Verified update inventory, Spec Kit and project hashes, legacy baseline handling and CLI status",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ],
+      "wave": "T009-T015"
+    },
+    "T014": {
+      "status": "DONE",
+      "did": "Verified update inventory, Spec Kit and project hashes, legacy baseline handling and CLI status",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ],
+      "wave": "T009-T015"
+    },
+    "T015": {
+      "status": "DONE",
+      "did": "Verified update inventory, Spec Kit and project hashes, legacy baseline handling and CLI status",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ],
+      "wave": "T009-T015"
+    },
+    "T016": {
+      "status": "DONE",
+      "did": "Passed all 19 PowerShell 5.1 scenarios, covering the four success criteria and no writes on incomplete source",
+      "files": [
+        "tests/onyxkit-bootstrapper/Test-OnyxKitBootstrapper.ps1"
+      ]
+    }
+  },
+  "last_action": "19 Windows PowerShell 5.1 scenarios and Git whitespace verification passed.",
+  "risk": {
+    "tier": "normal",
+    "computed": "normal",
+    "reasons": [
+      "2 files changed"
+    ]
+  },
+  "convergeStartedAt": "2026-12-28T10:36:40.172Z",
+  "convergePasses": [
+    {
+      "startedAt": "2026-12-28T10:36:40.708Z",
+      "by": "extension",
+      "finishedAt": "2026-12-28T10:38:05.244Z",
+      "added": [],
+      "completed": true
+    }
+  ]
+}

@@ -62,9 +62,9 @@ limits. AI assistance MUST NOT expand authorised scope or weaken execution contr
 
 ## Applicable Engineering Standards
 
-Detailed conventions are maintained in the [standards index](../../docs/standards/README.md).
+Detailed conventions are maintained in the [standards index](../../docs/standards/onyxkit/README.md).
 Apply relevant adopted standards independently of whether an agent skill is invoked.
-Use the [Onyx standards skill](../../.agents/skills/onyx-standards/SKILL.md) for the
+Use the [Onyx standards skill](../../.agents/skills/onyxkit-standards/SKILL.md) for the
 procedure to select, apply and verify those standards.
 
 Project adoption MUST identify applicable standard versions and project-specific architecture,

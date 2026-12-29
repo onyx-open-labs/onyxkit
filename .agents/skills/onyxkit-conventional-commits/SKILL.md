@@ -1,5 +1,5 @@
 ---
-name: onyx-conventional-commits
+name: onyxkit-conventional-commits
 description: Apply Conventional Commits when drafting, reviewing, or writing Git commit messages, including squash commit messages.
 ---
 

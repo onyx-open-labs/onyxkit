@@ -12,7 +12,7 @@ Added principles:
 - VII. Accurate Documentation and Responsible AI Assistance
 Added sections: Applicable Engineering Standards, Development Workflow and Quality Gates.
 Removed sections: none. Omitted the scaffold's Ratified field because adoption occurs on merge.
-Follow-up: Provision docs/standards/README.md and .agents/skills/onyx-standards/SKILL.md.
+Follow-up: Provision docs/standards/onyxkit/README.md and .agents/skills/onyxkit-standards/SKILL.md.
 Both paths are specified by the supplied base and are absent from this checkout.
 -->
 
@@ -84,10 +84,10 @@ limits. AI assistance MUST NOT expand authorised scope or weaken execution contr
 
 ## Applicable Engineering Standards
 
-The standards index belongs at `docs/standards/README.md` and records detailed conventions,
+The standards index belongs at `docs/standards/onyxkit/README.md` and records detailed conventions,
 local guidance and baseline decisions. Teams MUST apply relevant adopted standards independently
 of skill invocation. Teams MUST use the Onyx standards skill at
-`.agents/skills/onyx-standards/SKILL.md` to select, apply and verify those standards.
+`.agents/skills/onyxkit-standards/SKILL.md` to select, apply and verify those standards.
 
 Project documentation MUST identify applicable standard versions and project-specific
 architecture, toolchain and operational constraints. Language-specific conventions apply only

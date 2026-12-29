@@ -4,7 +4,7 @@ Use this companion to the [coding standard](./coding.md) when naming production 
 
 ## Baseline requirements
 
-Principle II of the [Onyx Base Constitution](../constitution/constitution.md#ii-clear-code-and-focused-changes) requires code to communicate intent through domain names. Changes MUST stay within the agreed scope and preserve public behaviour unless the change explicitly calls for a different result. Changes to public contracts MUST address compatibility, migration impact and recovery.
+Principle II of the [Onyx Base Constitution](../../constitution/constitution.md#ii-clear-code-and-focused-changes) requires code to communicate intent through domain names. Changes MUST stay within the agreed scope and preserve public behaviour unless the change explicitly calls for a different result. Changes to public contracts MUST address compatibility, migration impact and recovery.
 
 ## Recommended naming practices
 

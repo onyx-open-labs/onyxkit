@@ -7,12 +7,44 @@ $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot '../../build/Start-OnyxKitBootstrapper.ps1'
 $scratch = Join-Path ([IO.Path]::GetTempPath()) ('onyxkit-test-' + [guid]::NewGuid().ToString('N'))
 $paths = @(
-    '.agents/skills/fixture/SKILL.md'
-    '.specify/templates/fixture.md'
-    'specs/001-onyx-constitution/spec.md'
-    'docs/standards/README.md'
+    '.agents/skills/onyxkit-conventional-commits/SKILL.md'
+    '.agents/skills/onyxkit-docs-maintenance/SKILL.md'
+    '.agents/skills/onyxkit-semantic-versioning/SKILL.md'
+    '.agents/skills/onyxkit-standards/SKILL.md'
+    '.agents/skills/onyxkit-build/SKILL.md'
+    '.agents/skills/onyxkit-build/scripts/workflow.ps1'
+    '.agents/skills/onyxkit-constitution/SKILL.md'
+    '.agents/skills/onyxkit-usage-reporting/SKILL.md'
     'docs/constitution/constitution.md'
+    'docs/standards/onyxkit/README.md'
+    'docs/standards/onyxkit/testing.md'
+)
+$specKitPaths = @(
+    '.agents/skills/speckit-plan/SKILL.md'
+    '.agents/skills/speckit-companion-plan/SKILL.md'
+    '.agents/skills/speckit-companion-plan/references/workflow.md'
+    '.specify/extensions/companion/extension.yml'
+    '.specify/extensions/companion/scripts/writer.py'
+    '.specify/scripts/powershell/check-prerequisites.ps1'
+    '.specify/templates/fixture.md'
+    '.specify/extensions.yml'
+)
+$legacyPayloadPaths = @(
+    '.agents/skills/onyx-standards/SKILL.md'
+    'docs/standards/README.md'
+    'docs/standards/project-standard.md'
+)
+$unrelatedSourcePaths = @(
+    '.agents/skills/fixture/SKILL.md'
+    '.agents/skills/onyxkit-build-extra/SKILL.md'
+    '.agents/skills/speckit-companion/SKILL.md'
+    '.specify/extensions/companion-extra/extension.yml'
+    'specs/001-onyx-constitution/spec.md'
     '.codex/config.toml'
+    '.onyxkit/unrelated.json'
+    'docs/constitution/notes.md'
+    'src/sentinel.txt'
+    'project.txt'
 )
 $mainSha = 'a' * 40
 $nextSha = 'b' * 40
@@ -46,12 +78,12 @@ function Get-Snapshot([string]$Directory) {
     } | Sort-Object) -join [Environment]::NewLine
 }
 
-function New-Archive([string]$Name, [switch]$Incomplete, [switch]$Unsafe, [switch]$Link) {
+function New-Archive([string]$Name, [string]$Omit, [switch]$Unsafe, [switch]$Link) {
     $archive = Join-Path $scratch "$Name.zip"
     $zip = [IO.Compression.ZipFile]::Open($archive, 'Create')
     try {
-        foreach ($relative in $paths) {
-            if ($Incomplete -and $relative -eq '.codex/config.toml') { continue }
+        foreach ($relative in ($paths + $specKitPaths + $legacyPayloadPaths + $unrelatedSourcePaths)) {
+            if ($relative -eq $Omit) { continue }
             $entry = $zip.CreateEntry("onyxkit-fixture/$relative")
             $writer = [IO.StreamWriter]::new($entry.Open())
             try { $writer.Write("$Name/$relative") } finally { $writer.Dispose() }
@@ -64,6 +96,24 @@ function New-Archive([string]$Name, [switch]$Incomplete, [switch]$Unsafe, [switc
     }
     finally { $zip.Dispose() }
     return $archive
+}
+
+function Assert-InstalledInventory([string]$Target, [string]$Revision, [string]$Sha, [string[]]$Existing) {
+    $actualPaths = @(Get-ChildItem -LiteralPath $Target -File -Recurse -Force |
+        ForEach-Object { $_.FullName.Substring($Target.Length + 1).Replace('\', '/') } |
+        Where-Object { -not $_.StartsWith('.git/') })
+    $expectedPaths = $paths + $manifestPath + $Existing
+    $difference = Compare-Object $expectedPaths $actualPaths -CaseSensitive
+    Assert-That (-not $difference) "Unexpected installed inventory: $($difference | Out-String)"
+
+    $state = Get-Content -LiteralPath (Join-Path $Target $manifestPath) -Raw | ConvertFrom-Json
+    $recordedPaths = @($state.files.PSObject.Properties.Name)
+    Assert-That ($state.commitSha -eq $Sha -and -not (Compare-Object $paths $recordedPaths -CaseSensitive)) 'Invalid state inventory.'
+    foreach ($relative in $paths) {
+        $destination = Join-Path $Target $relative
+        Assert-That ([IO.File]::ReadAllText($destination) -eq "$Revision/$relative") "Incorrect file $relative."
+        Assert-That ($state.files.$relative -eq (Get-FileHash -LiteralPath $destination).Hash) "Invalid hash for $relative."
+    }
 }
 
 function New-InstrumentedScript {
@@ -174,7 +224,10 @@ $passed = 0
 try {
     $revisionOne = New-Archive one
     $revisionTwo = New-Archive two
-    $incomplete = New-Archive incomplete -Incomplete
+    $incomplete = New-Archive incomplete -Omit 'docs/constitution/constitution.md'
+    $missingRoot = New-Archive missing-root -Omit '.agents/skills/onyxkit-usage-reporting/SKILL.md'
+    $missingSkill = New-Archive missing-skill -Omit '.agents/skills/onyxkit-build/SKILL.md'
+    $missingStandardsIndex = New-Archive missing-standards-index -Omit 'docs/standards/onyxkit/README.md'
     $unsafe = New-Archive unsafe -Unsafe
     $link = New-Archive link -Link
     $instrumented = New-InstrumentedScript
@@ -187,27 +240,53 @@ try {
         Assert-Result $result $true "main revision $mainSha"
         Assert-That ($result.Calls.Count -eq 2 -and $result.Calls[0].EndsWith('/main') -and $result.Calls[1].EndsWith("/$mainSha")) 'Source was not pinned.'
         Assert-That ($result.Output -notmatch 'Initialise, Update') 'Unattended action prompted.'
-        foreach ($relative in $paths) {
-            Assert-That ([IO.File]::ReadAllText((Join-Path $target $relative)) -eq "one/$relative") "Incorrect file $relative."
-        }
-        $state = Get-Content -LiteralPath (Join-Path $target $manifestPath) -Raw | ConvertFrom-Json
-        Assert-That ($state.commitSha -eq $mainSha -and @($state.files.PSObject.Properties).Count -eq $paths.Count) 'Invalid state.'
-        foreach ($relative in $paths) {
-            Assert-That ($state.files.$relative -eq (Get-FileHash -LiteralPath (Join-Path $target $relative)).Hash) "Invalid hash for $relative."
-        }
-        $files = @(Get-ChildItem -LiteralPath $target -File -Recurse -Force | Where-Object {
-            -not $_.FullName.StartsWith((Join-Path $target '.git') + '\')
-        })
-        Assert-That ($files.Count -eq ($paths.Count + 2)) 'Unexpected files were installed.'
-        $directories = @('.agents', '.agents/skills', '.agents/skills/fixture', '.codex', '.onyxkit',
-            '.specify', '.specify/templates', 'docs', 'docs/constitution', 'docs/standards',
-            'existing', 'specs', 'specs/001-onyx-constitution')
+        Assert-InstalledInventory $target one $mainSha @('project.txt')
+        $expectedDirectories = @('existing') + @(($paths + $manifestPath) | ForEach-Object {
+            $segments = $_.Split('/')
+            for ($i = 1; $i -lt $segments.Count; $i++) { $segments[0..($i - 1)] -join '/' }
+        } | Sort-Object -Unique)
         $actualDirectories = @(Get-ChildItem -LiteralPath $target -Directory -Recurse -Force |
             ForEach-Object { $_.FullName.Substring($target.Length + 1).Replace('\', '/') } |
             Where-Object { $_ -ne '.git' -and -not $_.StartsWith('.git/') })
-        Assert-That (@(Compare-Object $directories $actualDirectories).Count -eq 0) 'Unexpected directories were created.'
+        Assert-That (-not (Compare-Object $expectedDirectories $actualDirectories -CaseSensitive)) 'Unexpected directories were created.'
         Assert-That ((Get-Snapshot (Join-Path $target '.git')) -eq $gitBefore) 'Git metadata changed.'
         Assert-That ((Get-Content -LiteralPath (Join-Path $target 'project.txt')) -eq 'project content') 'Project file changed.'
+    }
+
+    Invoke-Scenario 'Initialise and update preserve target Spec Kit and unrelated files, including old baselines' {
+        $target = New-Target protected-payload
+        $protected = $specKitPaths + $legacyPayloadPaths + @('.codex/config.toml', 'specs/001-onyx-constitution/spec.md', 'project.txt')
+        $before = @{}
+        foreach ($relative in $protected) {
+            Set-FixtureFile $target $relative "target/$relative"
+            $before[$relative] = (Get-FileHash -LiteralPath (Join-Path $target $relative)).Hash
+        }
+        Assert-Result (Invoke-Bootstrapper $target '-Init') $true "Initialisation complete from main revision $mainSha.*0 conflict"
+        Assert-InstalledInventory $target one $mainSha $protected
+        foreach ($relative in $protected) {
+            Assert-That ((Get-FileHash -LiteralPath (Join-Path $target $relative)).Hash -eq $before[$relative]) "Initialisation changed $relative."
+        }
+
+        $recordPath = Join-Path $target $manifestPath
+        $record = Get-Content -LiteralPath $recordPath -Raw | ConvertFrom-Json
+        foreach ($relative in $protected | Where-Object { $_ -ne 'project.txt' }) {
+            Add-Member -InputObject $record.files -NotePropertyName $relative -NotePropertyValue $before[$relative]
+        }
+        $oldMissingPath = '.specify/scripts/previously-deleted.ps1'
+        Add-Member -InputObject $record.files -NotePropertyName $oldMissingPath -NotePropertyValue ('c' * 64)
+        Set-FixtureFile $target $manifestPath ($record | ConvertTo-Json -Depth 4)
+
+        $snapshot = Get-Snapshot $target
+        $result = Invoke-Bootstrapper $target '-Update' @{ SHA = $nextSha; ARCHIVE = $missingSkill }
+        Assert-Result $result $false 'missing.*onyxkit-build'
+        Assert-That ((Get-Snapshot $target) -eq $snapshot) 'Update with incomplete source changed the target.'
+
+        $result = Invoke-Bootstrapper $target '-Update' @{ SHA = $nextSha; ARCHIVE = $revisionTwo }
+        Assert-Result $result $true "Update complete from main revision $nextSha.*0 conflict"
+        Assert-InstalledInventory $target two $nextSha $protected
+        foreach ($relative in $protected) {
+            Assert-That ((Get-FileHash -LiteralPath (Join-Path $target $relative)).Hash -eq $before[$relative]) "Update changed $relative."
+        }
     }
 
     Invoke-Scenario 'Initialise finds a non-ASCII Git root under a legacy console code page' {
@@ -256,7 +335,10 @@ finally { [Console]::OutputEncoding = $previousEncoding }
         foreach ($case in @(
             @{ Control = @{ NO_SOURCE = '1' }; Error = 'resolve.*main.*develop'; Expected = 2 }
             @{ Control = @{ ARCHIVE_FAIL = '1' }; Error = 'retrieve'; Expected = 2 }
-            @{ Control = @{ ARCHIVE = $incomplete }; Error = 'missing.*config.toml'; Expected = 2 }
+            @{ Control = @{ ARCHIVE = $incomplete }; Error = 'missing.*constitution.md'; Expected = 2 }
+            @{ Control = @{ ARCHIVE = $missingRoot }; Error = 'missing.*onyxkit-usage-reporting'; Expected = 2 }
+            @{ Control = @{ ARCHIVE = $missingSkill }; Error = 'missing.*onyxkit-build'; Expected = 2 }
+            @{ Control = @{ ARCHIVE = $missingStandardsIndex }; Error = 'missing.*docs/standards/onyxkit/README.md'; Expected = 2 }
             @{ Control = @{ ARCHIVE = $unsafe }; Error = 'unsafe'; Expected = 2 }
             @{ Control = @{ ARCHIVE = $link }; Error = 'link'; Expected = 2 }
         )) {
@@ -303,7 +385,7 @@ finally { [Console]::OutputEncoding = $previousEncoding }
             Assert-That ($result.Output.IndexOf("Conflict: $relative") -ge 0 -and $result.Output.IndexOf("Conflict: $relative") -lt $result.Output.IndexOf('Applying')) 'Conflict reported too late.'
         }
         Assert-That ((Get-Content -LiteralPath (Join-Path $target $paths[0])) -eq 'local edit') 'Local edit lost.'
-        foreach ($relative in $paths[2..5]) {
+        foreach ($relative in $paths[2..($paths.Count - 1)]) {
             Assert-That ((Get-Content -LiteralPath (Join-Path $target $relative)) -eq "two/$relative") "File did not update: $relative"
         }
         $state = Get-Content -LiteralPath (Join-Path $target $manifestPath) -Raw | ConvertFrom-Json
@@ -376,19 +458,22 @@ finally { [Console]::OutputEncoding = $previousEncoding }
         $target = New-Target recovery
         Assert-Result (Invoke-Bootstrapper $target '-Init') $true "main revision $mainSha"
         $gitBefore = Get-Snapshot (Join-Path $target '.git')
+        $residualPath = 'docs/standards/onyxkit/README.md'
         $result = Invoke-Bootstrapper $target '-Update' @{
-            SHA = $nextSha; ARCHIVE = $revisionTwo; FAIL_WRITE = 'installation.json'; FAIL_ROLLBACK = 'config.toml'
+            SHA = $nextSha; ARCHIVE = $revisionTwo; FAIL_WRITE = 'installation.json'; FAIL_ROLLBACK = $residualPath.Replace('/', '\')
         }
-        Assert-Result $result $false "Rollback requires recovery.*config.toml"
+        Assert-Result $result $false 'Rollback requires recovery.*README\.md'
         $diagnostic = ($result.Error -split '\r?\n' | Where-Object { $_ -match '^\{' } | Select-Object -First 1) | ConvertFrom-Json
+        $residualDestination = Join-Path $target $residualPath
+        Assert-That ($diagnostic.message.Contains($residualDestination)) 'Recovery diagnostic did not identify the residual destination.'
         $backup = [regex]::Match($diagnostic.message, "from '([^']+)'").Groups[1].Value
-        Assert-That ($backup -and (Get-Content -LiteralPath $backup) -eq "one/$($paths[5])") 'Recovery file is missing or contains incorrect bytes.'
+        Assert-That ($backup -and (Get-Content -LiteralPath $backup) -eq "one/$residualPath") 'Recovery file is missing or contains incorrect bytes.'
         $recoveryDirectory = Split-Path -LiteralPath $backup
         Assert-That ($recoveryDirectory.StartsWith([IO.Path]::GetTempPath(), [StringComparison]::OrdinalIgnoreCase) -and
             (Split-Path -Leaf $recoveryDirectory) -match '^onyxkit-[a-f0-9]{32}$') 'Unexpected recovery directory.'
         [IO.Directory]::Delete($recoveryDirectory, $true)
-        Assert-That ((Get-Content -LiteralPath (Join-Path $target $paths[5])) -eq "two/$($paths[5])") 'Expected residual asset is absent.'
-        foreach ($relative in $paths[0..4]) {
+        Assert-That ((Get-Content -LiteralPath $residualDestination) -eq "two/$residualPath") 'Expected residual asset is absent.'
+        foreach ($relative in $paths | Where-Object { $_ -ne $residualPath }) {
             Assert-That ((Get-Content -LiteralPath (Join-Path $target $relative)) -eq "one/$relative") "Unexpected residual change: $relative."
         }
         Assert-That ((Get-Snapshot (Join-Path $target '.git')) -eq $gitBefore) 'Git metadata changed.'
