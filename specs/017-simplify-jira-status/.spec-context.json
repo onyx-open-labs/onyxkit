@@ -1,0 +1,544 @@
+{
+  "workflow": "companion",
+  "specName": "Simplify Jira status updates in OnyxKit Build",
+  "branch": "feat/OK-26-simplify-jira-status-updates",
+  "currentStep": "converge",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T01:44:25.206Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T01:45:04.691Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T01:46:49.618Z"
+    },
+    {
+      "step": "plan",
+      "substep": "research",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T01:50:27.650Z"
+    },
+    {
+      "step": "plan",
+      "substep": "design",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T01:51:28.000Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T01:51:50.272Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T01:53:33.043Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T01:57:21.485Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T01:59:16.718Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T02:00:11.680Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T02:01:06.207Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T02:01:20.437Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T02:01:20.437Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T02:01:20.439Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T006",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T02:01:28.611Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T007",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T02:01:28.612Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T008",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T02:01:28.614Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T009",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T02:01:28.615Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T010",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T02:01:36.025Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T011",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T02:01:36.026Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T012",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T02:01:36.027Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T013",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T02:01:46.943Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-29T02:01:47.202Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-29T02:05:03.209Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-29T02:06:00.923Z"
+    }
+  ],
+  "telemetryInstanceId": "6a546891-1419-4016-b671-d64a7fb6c00a",
+  "request": "As a developer, I want the OnyxKit Kanban board to show whether a build is underway, needs review, or is done so I can tell which issues need attention at a glance.\n\nAcceptance criteria:\n- When OnyxKit Build starts or resumes active work in Specify, Plan, Tasks, Implement, or Converge, the Jira issue is In Progress.\n- When the workflow pauses at a review gate or because of a blocker, the Jira issue moves to In Review. When active work resumes, the issue returns to In Progress.\n- When the build workflow finishes, the Jira issue moves to In Review for final approval. Build completion alone does not move the issue to Done.\n- OnyxKit Build checks the Jira destinations it uses and skips redundant transitions when the issue is already in the target status.\n\nThe five phase names remain part of the build workflow. The Jira automation uses the shared statuses above for active work and review.",
+  "expectations": [
+    "Changing Jira workflow configuration or creating new Jira statuses.",
+    "Changing the build phase names or their order.",
+    "Automatically approving work or moving an issue to Done.",
+    "Changing the content or timing of phase reports and token usage reports."
+  ],
+  "context": [
+    "area: .agents/skills/onyxkit-build.md build lifecycle and Jira status transitions",
+    "constraint: preserve the five phase names and separate final approval from build completion",
+    "constraint: apply behavior-focused testing and measurable acceptance outcomes"
+  ],
+  "coverage": {
+    "FR-001": {
+      "title": "OnyxKit Build MUST set an issue to In Progress when active work starts or resumes in Specify, Plan, Tasks, Implement, or Converge.",
+      "tasks": [
+        "T001",
+        "T002",
+        "T003"
+      ],
+      "tests": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1 -Scenario Active"
+      ]
+    },
+    "FR-002": {
+      "title": "OnyxKit Build MUST set an issue to In Review when the workflow pauses at a review gate or because of a blocker.",
+      "tasks": [
+        "T001",
+        "T002",
+        "T006"
+      ],
+      "tests": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1 -Scenario Pause"
+      ]
+    },
+    "FR-003": {
+      "title": "OnyxKit Build MUST return an issue to In Progress when active work resumes after a review pause or blocker.",
+      "tasks": [
+        "T001",
+        "T002",
+        "T007"
+      ],
+      "tests": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1 -Scenario Pause"
+      ]
+    },
+    "FR-004": {
+      "title": "OnyxKit Build MUST set an issue to In Review when the build workflow finishes and hands the change over for final approval.",
+      "tasks": [
+        "T001",
+        "T002",
+        "T010"
+      ],
+      "tests": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1 -Scenario Handover"
+      ]
+    },
+    "FR-005": {
+      "title": "OnyxKit Build MUST NOT move an issue to Done solely because the build workflow finishes.",
+      "tasks": [
+        "T001",
+        "T002",
+        "T011"
+      ],
+      "tests": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1 -Scenario Handover"
+      ]
+    },
+    "FR-006": {
+      "title": "Before making a Jira status transition, OnyxKit Build MUST check the issue's current status and skip the transition when it already matches the target status.",
+      "tasks": [
+        "T001",
+        "T002",
+        "T004",
+        "T008",
+        "T012"
+      ],
+      "tests": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1 -Scenario All"
+      ]
+    },
+    "FR-007": {
+      "title": "OnyxKit Build MUST preserve the five named phases: Specify, Plan, Tasks, Implement, and Converge.",
+      "tasks": [
+        "T001",
+        "T002",
+        "T005"
+      ],
+      "tests": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1 -Scenario Active"
+      ]
+    },
+    "FR-008": {
+      "title": "OnyxKit Build MUST report a failed or unavailable required status transition as a blocker and MUST NOT claim the target status was reached.",
+      "tasks": [
+        "T001",
+        "T002",
+        "T009"
+      ],
+      "tests": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1 -Scenario Pause"
+      ]
+    }
+  },
+  "classification": {
+    "verdict": "normal",
+    "projectedFiles": 3,
+    "scopeSignal": "none",
+    "projectedTasks": 8
+  },
+  "size": "normal",
+  "source": "https://onyxdigital.atlassian.net/browse/OK-26",
+  "intent": "Use In Progress for active build work and In Review for pauses and final approval handover, while skipping redundant Jira transitions.",
+  "planBlocks": [
+    "calls",
+    "states"
+  ],
+  "planBlocksPicked": [
+    "calls",
+    "states"
+  ],
+  "verified": [
+    {
+      "what": "plan blocks check out",
+      "command": "python3 .specify/extensions/companion/scripts/check_plan.py --feature-dir specs/017-simplify-jira-status --strict",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.2,
+      "result": "[plan-check] plan.md: 1 call path, 2 lines, 1 state block (3 states). Every cited file and line checks out."
+    },
+    {
+      "what": "OnyxKit Build workflow regression",
+      "command": "pwsh -NoProfile -File tests/onyxkit-build/Test-OnyxKitBuild.ps1",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.9,
+      "result": "OnyxKit Build workflow instruction checks passed (All).",
+      "commit": "66763d3",
+      "tree": "cc772aeac08bb546146602c50aaa9cebee54326a"
+    },
+    {
+      "what": "Constitution regression",
+      "command": "pwsh -NoProfile -File tests/onyxkit-constitution/Test-OnyxKitConstitution.ps1",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 3.4,
+      "result": "OnyxKit deterministic constitution fixture checks passed.",
+      "commit": "66763d3",
+      "tree": "cc772aeac08bb546146602c50aaa9cebee54326a"
+    },
+    {
+      "what": "Git whitespace check",
+      "command": "git diff --check",
+      "source": "derived",
+      "exitCode": 0,
+      "durationSeconds": 0.2,
+      "result": "no output",
+      "commit": "66763d3",
+      "tree": "cc772aeac08bb546146602c50aaa9cebee54326a"
+    },
+    {
+      "what": "Public workflow surface review",
+      "result": "Independent review checked FR-001 through FR-008 against the installed skill and regression assertions."
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Use In Progress for active work across the five existing phases and In Review for pauses and final approval handover.",
+      "why": "The acceptance criteria ask for shared board states while preserving phase identity and leaving Done to separate approval.",
+      "rejected": "Keeping one Jira status per build phase would retain the status complexity the request removes.",
+      "by": "agent",
+      "at": "2026-12-29T01:50:20.241Z"
+    },
+    {
+      "decision": "Check current status and verify Jira returned status for each required transition.",
+      "why": "A current-status check skips redundant transitions and the returned destination is authoritative evidence of the resulting state.",
+      "rejected": "Treating a requested or successful transition call as proof of the target status could hide an unmet destination.",
+      "by": "agent",
+      "at": "2026-12-29T01:50:20.241Z"
+    },
+    {
+      "decision": "Use focused PowerShell regression checks and scenario guidance for the Markdown workflow owner.",
+      "why": "The behavior is implemented through an agent skill, and static regression coverage is deterministic without mutating a live Jira issue.",
+      "rejected": "A live Jira end-to-end test would depend on tenant workflow configuration and external issue state.",
+      "by": "agent",
+      "at": "2026-12-29T01:50:20.241Z"
+    },
+    {
+      "decision": "Use a single Jira status procedure from phase start, pause, resume and handover.",
+      "why": "One procedure checks the current status, verifies the returned destination and handles Jira failures consistently.",
+      "rejected": "Duplicate the Jira transition procedure for every phase.",
+      "by": "agent",
+      "at": "2026-12-29T02:03:50.053Z"
+    }
+  ],
+  "step_summaries": {
+    "plan": {
+      "summary": "Planned shared Jira status handling for active, paused, and completed build work with verified transitions.",
+      "key_finding": "The workflow skill is the single owner of phase orchestration and already requires Jira status confirmation at phase boundaries."
+    },
+    "tasks": {
+      "summary": "Thirteen ordered tasks: setup, shared foundation, ten checks across three P1 stories, and polish."
+    },
+    "implement": {
+      "summary": "Implemented shared Jira status handling and passed the workflow instruction regressions."
+    }
+  },
+  "approach": "Update the existing OnyxKit Build skill to use shared In Progress and In Review statuses while preserving phase names, reporting, and separate approval. Guard each move with a current-status check, confirm the status Jira returns, and block dependent work when the required destination is unavailable or fails.",
+  "currentTask": null,
+  "task_summaries": {
+    "T001": {
+      "status": "DONE",
+      "did": "Added regression scenarios and confirmed the original skill fails them",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ]
+    },
+    "T002": {
+      "status": "DONE",
+      "did": "Updated the shared Jira status rules and wired phase starts pauses resumes and closeout",
+      "files": [
+        ".agents/skills/onyxkit-build/SKILL.md"
+      ]
+    },
+    "T003": {
+      "status": "DONE",
+      "did": "Verified active start or resume duplicate protection and phase ordering",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ],
+      "wave": "T003-T005"
+    },
+    "T004": {
+      "status": "DONE",
+      "did": "Verified active start or resume duplicate protection and phase ordering",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ],
+      "wave": "T003-T005"
+    },
+    "T005": {
+      "status": "DONE",
+      "did": "Verified active start or resume duplicate protection and phase ordering",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ],
+      "wave": "T003-T005"
+    },
+    "T006": {
+      "status": "DONE",
+      "did": "Verified review and blocker pauses resume duplicate protection and failed moves",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ],
+      "wave": "T006-T009"
+    },
+    "T007": {
+      "status": "DONE",
+      "did": "Verified review and blocker pauses resume duplicate protection and failed moves",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ],
+      "wave": "T006-T009"
+    },
+    "T008": {
+      "status": "DONE",
+      "did": "Verified review and blocker pauses resume duplicate protection and failed moves",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ],
+      "wave": "T006-T009"
+    },
+    "T009": {
+      "status": "DONE",
+      "did": "Verified review and blocker pauses resume duplicate protection and failed moves",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ],
+      "wave": "T006-T009"
+    },
+    "T010": {
+      "status": "DONE",
+      "did": "Verified In Review handover separate Done approval and duplicate protection",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ],
+      "wave": "T010-T012"
+    },
+    "T011": {
+      "status": "DONE",
+      "did": "Verified In Review handover separate Done approval and duplicate protection",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ],
+      "wave": "T010-T012"
+    },
+    "T012": {
+      "status": "DONE",
+      "did": "Verified In Review handover separate Done approval and duplicate protection",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ],
+      "wave": "T010-T012"
+    },
+    "T013": {
+      "status": "DONE",
+      "did": "Passed the full regression script covering all five success criteria",
+      "files": [
+        "tests/onyxkit-build/Test-OnyxKitBuild.ps1"
+      ]
+    }
+  },
+  "risk": {
+    "tier": "normal",
+    "computed": "low",
+    "reasons": [
+      "only docs and tests changed"
+    ],
+    "raised": {
+      "tier": "normal",
+      "reason": "Markdown instructions control Jira status moves and their failure reporting.",
+      "by": "ai",
+      "at": "2026-12-29T02:03:21.147Z"
+    }
+  },
+  "concerns": [
+    {
+      "note": "PowerShell regressions inspect the public Markdown skill instructions. Live Jira status scenarios require a test issue configured for the shared statuses and were not run.",
+      "step": "implement"
+    },
+    {
+      "note": "The unrelated bootstrapper fixture could not launch powershell.exe from PowerShell 7 PSHOME on this host. It does not exercise the Jira status skill.",
+      "step": "implement"
+    }
+  ],
+  "last_action": "Completed and verified all 13 implementation tasks.",
+  "convergeStartedAt": "2026-12-29T02:05:03.685Z",
+  "convergePasses": [
+    {
+      "startedAt": "2026-12-29T02:05:04.381Z",
+      "by": "extension",
+      "finishedAt": "2026-12-29T02:06:02.083Z",
+      "added": [],
+      "completed": true
+    }
+  ]
+}

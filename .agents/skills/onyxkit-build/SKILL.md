@@ -26,9 +26,9 @@ the workflow.
 1. Read the applicable repository instructions.
 2. Verify Spec Kit and OnyxKit are initialised.
 3. Verify access to the nominated JIRA issue.
-4. Verify that the required workflow commands, JIRA target statuses listed
-   below, sub-agent models and reasoning levels are available. Verify that the
-   issue can reach the target status for each phase before starting that phase.
+4. Verify that the required workflow commands, Jira statuses listed in
+   [Jira Status Updates](#jira-status-updates), sub-agent models and reasoning
+   levels are available.
 5. Execute all phases sequentially. Start with Manager Kickoff after
    preflight and before any workflow status transition.
 6. Spawn a new sub-agent for each phase.
@@ -41,9 +41,10 @@ the workflow.
 10. Wait for the current agent to finish. Collect its usage privately,
     publish one phase report, and retain the Jira comment ID before
     advancing. Publish token usage only in the closing Jira summary.
-11. Stop the workflow if an issue blocks progression or a workflow action
-    requires human approval before it can proceed. UAT and final approval
-    are part of the engineering handover after pull request creation.
+11. Pause when a phase fails, a blocker prevents progression, or a review
+    gate or workflow action requires human approval. Follow
+    [Failure Handling](#failure-handling). UAT and final approval are part of
+    the engineering handover after pull request creation.
 12. Do not substitute unavailable models or reasoning levels
     without user approval.
 13. Do not execute phase-specific work in the parent agent.
@@ -92,23 +93,39 @@ phase to continue. A successful fallback invocation needs no limitation entry.
 
 ## Workflow Configuration
 
-| Phase     | Model       | Reasoning | JIRA target status       |
-|-----------|-------------|-----------|--------------------------|
-| Manager Kickoff | gpt-6.2-sol | low | Current status |
-| Specify   | gpt-6-luna  | medium    | Specify                  |
-| Plan      | gpt-6-luna  | high      | Plan                     |
-| Tasks     | gpt-6-luna  | low       | Tasks                    |
-| Implement | gpt-6.2-sol | low       | Implement                |
-| Converge  | gpt-6.2-sol | low       | Converge                 |
-| Manager Closeout | gpt-6.2-sol | low | In Review after pull request creation |
+| Phase | Model | Reasoning |
+|---|---|---|
+| Manager Kickoff | gpt-6.2-sol | low |
+| Specify | gpt-6-luna | medium |
+| Plan | gpt-6-luna | high |
+| Tasks | gpt-6-luna | low |
+| Implement | gpt-6.2-sol | low |
+| Converge | gpt-6.2-sol | low |
+| Manager Closeout | gpt-6.2-sol | low |
 
-Preflight verifies that all five exact destination names are configured for
-the Jira issue's work type. Before each phase, verify that its destination
-is reachable from the issue's current status. Resolve by destination status
-and confirm the status returned by Jira before running the Spec Kit command.
-If Jira already shows the target status, continue without repeating the
-transition. If the destination is missing or the transition fails, report the
-blocker before starting the phase.
+## Jira Status Updates
+
+Preflight verifies that `In Progress` and `In Review` are configured for the
+Jira issue's work type. Check reachability from the issue's current status
+when each move is needed. If preflight cannot verify either status, report
+the blocker before kickoff with the actual Jira status, if known.
+
+1. Read the current Jira issue status. If it already matches the target, skip
+   the transition and use the current status as confirmation.
+2. Otherwise, resolve an available transition by its exact destination status.
+   Request that transition and confirm that the status Jira returns matches
+   the target before proceeding.
+3. If the current-status read or transition lookup fails, the destination is
+   unavailable, the transition fails, or the returned status does not match,
+   report a blocker with the requested destination, the actual Jira status
+   and the reason. Read the issue again after a failed transition to
+   establish the actual status. If the current status cannot be verified,
+   say so and include the last observed status if available. Do not claim
+   the target was reached. Stop work that requires the unconfirmed target
+   and preserve the work for resumption.
+
+Never transition to `Done` as part of the build. Final approval is a separate
+decision.
 
 ## Phase 0: Manager Kickoff
 
@@ -187,7 +204,8 @@ Reasoning: medium
 
 Instructions:
 
-1. Transition the JIRA issue to "Specify".
+1. Confirm `In Progress` using [Jira Status Updates](#jira-status-updates)
+   before starting or resuming work in this phase.
 2. Retrieve and review the JIRA issue requirements.
 3. Execute the installed Spec Kit Specify workflow on the verified branch
    from Phase 0. Reuse that branch for specification setup.
@@ -210,7 +228,8 @@ Reasoning: high
 
 Instructions:
 
-1. Transition the JIRA issue to "Plan".
+1. Confirm `In Progress` using [Jira Status Updates](#jira-status-updates)
+   before starting or resuming work in this phase.
 2. Review the specification and engineering standards.
 3. Execute the installed Spec Kit Plan workflow.
 4. Validate architecture and implementation decisions.
@@ -231,7 +250,8 @@ Reasoning: low
 
 Instructions:
 
-1. Transition the JIRA issue to "Tasks".
+1. Confirm `In Progress` using [Jira Status Updates](#jira-status-updates)
+   before starting or resuming work in this phase.
 2. Review the specification and implementation plan.
 3. Execute the installed Spec Kit Tasks workflow.
 4. Validate task completeness and dependencies.
@@ -252,7 +272,8 @@ Reasoning: low
 
 Instructions:
 
-1. Transition the JIRA issue to "Implement".
+1. Confirm `In Progress` using [Jira Status Updates](#jira-status-updates)
+   before starting or resuming work in this phase.
 2. Review the specification, implementation plan and tasks.
 3. Execute the installed Spec Kit Implement workflow.
 4. Apply all applicable OnyxKit engineering skills and standards.
@@ -276,7 +297,8 @@ Reasoning: low
 
 Instructions:
 
-1. Transition the JIRA issue to "Converge".
+1. Confirm `In Progress` using [Jira Status Updates](#jira-status-updates)
+   before starting or resuming work in this phase.
 2. Execute the installed Spec Kit Converge workflow.
 3. Verify alignment between requirements, implementation and tests.
 4. Review compliance with engineering standards.
@@ -325,14 +347,13 @@ Instructions:
    head and base, UAT and final approval needed, and any remaining blockers.
 
 After Manager Closeout verifies the change and confirms the pull request,
-the orchestrator transitions the issue to the exact Jira destination
-`In Review`. Confirm the destination returned by Jira, or accept the
-current status if Jira already shows `In Review`. Collect Manager Closeout
-usage and publish the Jira closeout report with the commit and pull request
-links, the confirmed status, and the handover for engineer UAT and final
-approval. If the transition fails, report the actual status and blocker in
-the closeout comment. Publish the token usage summary after the closeout
-report as the final Jira action.
+the orchestrator confirms `In Review` using [Jira Status Updates](#jira-status-updates).
+Collect Manager Closeout usage and publish the Jira closeout report with the
+commit and pull request links, the confirmed status, and the handover for
+engineer UAT and final approval. If `In Review` cannot be confirmed, report
+the actual status and blocker in the closeout comment and pause the handover.
+Publish the token usage summary after the closeout report as the final Jira
+action, subject to its pause rules.
 
 ## Sub-Agent Handover
 
@@ -435,13 +456,21 @@ keeps the measurements privately and handles publication.
 
 ## Failure Handling
 
-When a phase fails or is blocked:
+When the workflow pauses at a review gate or a blocker:
 
 1. Stop progression to subsequent phases.
-2. Publish the phase report with the failure and supporting details in Jira.
-3. Report the blocker to the user.
+2. Confirm `In Review` using [Jira Status Updates](#jira-status-updates).
+   If confirmation fails, keep the workflow paused and report the additional
+   blocker. When the pause follows a failed move to `In Review`, report that
+   failure without retrying the same move as part of the pause.
+3. Publish the phase report with the actual Jira status and the reason for the
+   pause, including any failure details. Report the blocker or review needed
+   to the user.
 4. Preserve existing work and phase artefacts.
 5. Request clarification or approval where required.
+
+Before resuming active work after Manager Kickoff, confirm `In Progress`
+using [Jira Status Updates](#jira-status-updates) at the first unfinished step.
 
 If closeout fails at commit, push, or pull request creation, record the
 failed step and any commit SHA or pull request already created. Resume at
