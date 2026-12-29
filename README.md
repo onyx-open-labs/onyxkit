@@ -13,14 +13,16 @@ specify version
 specify init C:/Projects/my-project --integration codex --script ps --non-interactive
 ```
 
-Run the initialiser from the OnyxKit checkout, passing the root of the configured project.
+From the initialized project, run the bootstrapper once. If the project is new to Git, initialize Git first. Replace `C:/Projects/onyxkit` with the path to your OnyxKit checkout.
 
 ```powershell
-& ./build/Initialize-OnyxKit.ps1 -ProjectRoot C:/Projects/my-project
+Set-Location C:/Projects/my-project
+git init # For a new Git repository only
+& C:/Projects/onyxkit/build/Start-OnyxKitBootstrapper.ps1 -Init
 ```
 
-The initialiser copies the versioned base and installs the Onyx skill and Spec Kit template override. You can rerun setup when the installed assets are identical. If setup reports a conflicting file, review that file before retrying.
+The bootstrapper installs the OnyxKit constitution skill, its publishing script, the shared base, and the Spec Kit template override. Bootstrap preserves the project's live constitution. If setup reports a conflicting file, review that file before retrying.
 
-Open Codex at the configured project root. Enter `onyx.constitution` or explicitly select `$onyxkit-constitution`. You can supply project details or describe an amendment as a desired end state. The result is written to `.specify/memory/constitution.md`. Requested governance changes take effect when merged to `main`. If the workflow reports a missing prerequisite, restore the specified installed asset and rerun. If it reports a policy conflict, follow the approval route it identifies.
+To create or amend the live constitution, open Codex at the project root and enter `onyx.constitution` or explicitly select `$onyxkit-constitution`. You can supply project details or describe an amendment as a desired end state. The workflow writes the result to `.specify/memory/constitution.md`. Requested governance changes take effect when merged to `main`. If the workflow reports a missing prerequisite, restore the specified installed asset and rerun. If it reports a policy conflict, follow the approval route it identifies.
 
-See the [validation guide](specs/001-onyx-constitution/quickstart.md) for fixture checks and verification status.
+See the [setup verification guide](specs/016-bootstrapper-constitution-setup/quickstart.md) for the fresh-project checks.
