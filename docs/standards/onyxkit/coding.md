@@ -4,7 +4,7 @@ Use this standard when writing, refactoring or reviewing production code, tests,
 
 ## Baseline requirements
 
-These requirements summarize the [Onyx Base Constitution](../constitution/constitution.md). Apply the version adopted by the consuming repository.
+These requirements summarize the [Onyx Base Constitution](../../constitution/constitution.md). Apply the version adopted by the consuming repository.
 
 - Give functions, classes and modules cohesive responsibilities. Express intent through domain names and make required dependencies explicit. Give each abstraction a clear purpose and follow the documented dependency boundaries.
 - Validate external inputs and enforce domain invariants. Handle failures deliberately, preserve consistent state and make partial failure visible.

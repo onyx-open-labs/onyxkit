@@ -1,6 +1,6 @@
 # Error Handling
 
-**Constitution basis**: [Principle IV](../constitution/constitution.md#iv-safe-failure-and-data-integrity).
+**Constitution basis**: [Principle IV](../../constitution/constitution.md#iv-safe-failure-and-data-integrity).
 
 Apply this standard to Onyx applications, APIs, CLIs, background jobs, integrations, scripts and automation. Use each project's adopted error contracts, language conventions and logging infrastructure. Leave operations in a consistent or recoverable state and give callers and operators enough information to act.
 
