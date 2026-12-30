@@ -115,6 +115,21 @@ function Get-OnyxLifecyclePolicy {
                 $policy.retention.completedDays -gt 36500))) {
         throw 'Invalid lifecycle policy values.'
     }
+    if ($policy.jira.site -and $policy.jira.site -cnotmatch '^(?:[a-zA-Z0-9](?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?)$' -or
+        ($null -ne $policy.jira.recipientAccountId -and
+            ($policy.jira.recipientAccountId -isnot [string] -or !$policy.jira.recipientAccountId.Trim())) -or
+        $policy.jira.useApprovedAssignee -isnot [bool] -or $policy.jira.mentionKickoff -isnot [bool] -or
+        $policy.jira.mentionCloseout -isnot [bool] -or
+        $policy.git.remote -isnot [string] -or $policy.git.remote -cnotmatch '^[a-zA-Z0-9][a-zA-Z0-9._-]*$' -or
+        $policy.git.integrationBranch -isnot [string] -or $policy.git.integrationBranch -cnotmatch '^[A-Za-z0-9._/-]+$' -or
+        $policy.git.closureBranch -isnot [string] -or $policy.git.closureBranch -cnotmatch '^[A-Za-z0-9._/-]+$' -or
+        $policy.models.Count -lt 1 -or $policy.phases.Count -ne $script:phaseOrder.Count -or
+        $policy.review.semiAfter -isnot [array] -or $policy.review.additionalAfter -isnot [array] -or
+        ($policy.usage.telemetry -isnot [string] -or !$policy.usage.telemetry.Trim()) -or
+        ($null -ne $policy.usage.pricingPath -and $policy.usage.pricingPath -isnot [string]) -or
+        ($null -ne $policy.usage.fxPath -and $policy.usage.fxPath -isnot [string])) {
+        throw 'Invalid lifecycle policy values.'
+    }
     $statuses = @($policy.status.active, $policy.status.review, $policy.status.closed)
     if (@($statuses | Where-Object { !($_ -is [string]) -or !$_.Trim() }).Count) {
         throw 'Each Jira status requires a name.'
@@ -126,19 +141,52 @@ function Get-OnyxLifecyclePolicy {
     foreach ($phase in @($policy.review.semiAfter) + @($policy.review.additionalAfter)) {
         if ($phase -cnotin $script:phaseOrder) { throw "Invalid review phase: $phase" }
     }
+    foreach ($workType in $policy.git.prefixes.Keys) {
+        if ($workType -isnot [string] -or $workType -cnotmatch '^[A-Za-z][A-Za-z0-9 _-]*$' -or
+            $policy.git.prefixes[$workType] -isnot [string] -or
+            $policy.git.prefixes[$workType] -cnotmatch '^[a-z][a-z0-9-]*/$') {
+            throw 'Invalid lifecycle policy values.'
+        }
+    }
+    foreach ($profile in $policy.models.Keys) {
+        if ($policy.models[$profile] -isnot [string] -or !$policy.models[$profile].Trim()) {
+            throw 'Invalid lifecycle policy values.'
+        }
+    }
+    foreach ($phase in $script:phaseOrder) {
+        $route = $policy.phases[$phase]
+        if (!$route -or !$policy.models.Contains($route.profile) -or $route.effort -isnot [string] -or
+            $route.effort -cnotmatch '^[a-z][a-z0-9-]{0,31}$') { throw 'Invalid lifecycle policy values.' }
+    }
     return $policy
 }
 
 function Resolve-OnyxPhaseRoute {
     param([Parameter(Mandatory)][System.Collections.IDictionary]$Policy,
-        [Parameter(Mandatory)][string]$Phase, [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$Catalogue)
+        [Parameter(Mandatory)][string]$Phase, [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$Catalogue,
+        [System.Collections.IDictionary]$ApprovedAlternative)
 
     if ($Phase -cnotin $script:phaseOrder) { throw "Unknown stage: $Phase" }
     $route = $Policy.phases[$Phase]
     $model = $Policy.models[$route.profile]
     $match = @($Catalogue | Where-Object { $_.id -ceq $model -and $route.effort -cin $_.efforts })
-    if ($match.Count -ne 1) { throw "Model or reasoning unavailable for $Phase. Obtain approval for an alternative." }
-    return @{ model = $model; effort = $route.effort }
+    if ($match.Count -eq 1) {
+        return @{ model = $model; effort = $route.effort; requestedModel = $model
+            requestedEffort = $route.effort; approvedRoute = $null }
+    }
+    if (!$ApprovedAlternative -or !$ApprovedAlternative.model -or !$ApprovedAlternative.effort -or
+        !$ApprovedAlternative.reference -or !$ApprovedAlternative.actor -or
+        !(Test-OnyxDateEvidence $ApprovedAlternative.at -RequireTime)) {
+        throw "Model or reasoning unavailable for $Phase. Obtain approval for an alternative."
+    }
+    $alternateMatch = @($Catalogue | Where-Object {
+        $_.id -ceq $ApprovedAlternative.model -and $ApprovedAlternative.effort -cin $_.efforts
+    })
+    if ($alternateMatch.Count -ne 1) { throw "The approved alternative route is unavailable for $Phase." }
+    return @{ model = $ApprovedAlternative.model; effort = $ApprovedAlternative.effort
+        requestedModel = $model; requestedEffort = $route.effort
+        approvedRoute = @{ model = $ApprovedAlternative.model; effort = $ApprovedAlternative.effort
+            actor = $ApprovedAlternative.actor; reference = $ApprovedAlternative.reference; at = $ApprovedAlternative.at } }
 }
 
 function Get-OnyxIssueBranch {
@@ -357,7 +405,10 @@ function Get-OnyxLifecycleArchiveCandidate {
         $record = Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Json -AsHashtable
         if ($record['schemaVersion'] -ne 1 -or !(Test-OnyxDateEvidence $record['completedAt'] -RequireTime) -or
             $record['pendingGate'] -or !$record['attempts'] -or !$record['receipts'] -or
-            @($record['attempts'] | Where-Object { !$_['closedAt'] -or !$_['commentId'] }).Count -or
+            @($record['attempts'] | Where-Object {
+                $reportReceipt = $_['report']
+                !$_['closedAt'] -or !$_['commentId'] -or ($reportReceipt -and $reportReceipt['state'] -cne 'confirmed')
+            }).Count -or
             @($record['receipts'].Values | Where-Object { $_['state'] -cne 'confirmed' }).Count) { continue }
         $last = $record['attempts'][-1]
         $closure = $record['receipts']['closed-status']
@@ -369,18 +420,75 @@ function Get-OnyxLifecycleArchiveCandidate {
     }
 }
 
+function Test-OnyxLifecycleRecord {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Record)
+
+    if ($Record['schemaVersion'] -ne 1 -or -not ($Record['revision'] -is [int] -or $Record['revision'] -is [long]) -or $Record['revision'] -lt 0 -or
+        $Record['lifecycleId'] -cnotmatch '^[a-f0-9]{32}$' -or
+        $Record['issueKey'] -cnotmatch '^[A-Z][A-Z0-9]+-\d+$' -or
+        $Record['repository'] -isnot [string] -or [string]::IsNullOrWhiteSpace($Record['repository']) -or
+        $Record['branch'] -isnot [string] -or $Record['baseSha'] -cnotmatch '^(?:[a-f0-9]{40}|[a-f0-9]{64})$' -or
+        $Record['mode'] -cnotin @('manual','semi','auto') -or
+        !(Test-OnyxDateEvidence $Record['createdAt'] -RequireTime) -or
+        ($Record['completedAt'] -and !(Test-OnyxDateEvidence $Record['completedAt'] -RequireTime)) -or
+        $Record['stage'] -cnotin $script:phaseOrder -or
+        $Record['nextAction'] -isnot [string] -or [string]::IsNullOrWhiteSpace($Record['nextAction']) -or
+        ($null -ne $Record['pendingGate'] -and $Record['pendingGate'] -isnot [string]) -or
+        -not ($Record['correctionCount'] -is [int] -or $Record['correctionCount'] -is [long]) -or
+        $Record['correctionCount'] -lt 0 -or $Record['backlog'] -isnot [array] -or $Record['modeChanges'] -isnot [array] -or
+        $Record['attempts'] -isnot [array] -or $Record['receipts'] -isnot [System.Collections.IDictionary]) {
+        throw 'Lifecycle record shape or required fields are invalid. Preserve it for recovery.'
+    }
+    $attemptIds = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    foreach ($attempt in $Record['attempts']) {
+        if ($attempt -isnot [System.Collections.IDictionary] -or $attempt['id'] -cnotmatch '^[a-f0-9]{32}$' -or
+            !$attemptIds.Add($attempt['id']) -or $attempt['phase'] -cnotin $script:phaseOrder -or
+            -not ($attempt['number'] -is [int] -or $attempt['number'] -is [long]) -or $attempt['number'] -lt 1 -or
+            !(Test-OnyxDateEvidence $attempt['startedAt'] -RequireTime) -or
+            ($attempt['closedAt'] -and !(Test-OnyxDateEvidence $attempt['closedAt'] -RequireTime))) {
+            throw 'Lifecycle attempt shape is invalid. Preserve it for recovery.'
+        }
+        if ($attempt['report']) {
+            $report = $attempt['report']
+            if ($report['state'] -cnotin @('pending','confirmed') -or
+                ($report['marker'] -and $attempt['marker'] -and $report['marker'] -cne $attempt['marker']) -or
+                ($report['state'] -ceq 'confirmed' -and (!$report['commentId'] -or
+                    !(Test-OnyxDateEvidence $report['confirmedAt'] -RequireTime)))) {
+                throw 'Lifecycle report receipt shape is invalid. Preserve it for recovery.'
+            }
+        }
+    }
+    return $true
+}
+
 function Read-OnyxLifecycle {
     param([Parameter(Mandatory)][string]$Path, [Parameter(Mandatory)][string]$IssueKey,
         [Parameter(Mandatory)][string]$Repository, [Parameter(Mandatory)][string]$Branch,
-        [string]$IssueUrl)
+        [string]$IssueUrl, [string]$BaseSha)
 
     if (!(Test-Path -LiteralPath $Path -PathType Leaf)) { return $null }
-    $record = Get-Content -Raw -LiteralPath $Path | ConvertFrom-Json -AsHashtable
+    try { $record = Get-Content -Raw -LiteralPath $Path | ConvertFrom-Json -AsHashtable -ErrorAction Stop }
+    catch { throw 'Lifecycle JSON is malformed. Preserve it for operator recovery.' }
+    if ($record['schemaVersion'] -ne 1) {
+        throw 'Lifecycle version is unsupported. Preserve it for operator recovery.'
+    }
+    # These are unambiguous additive v1 fields; default them in memory only.
+    if (!$record.Contains('attempts')) { $record['attempts'] = @() }
+    if (!$record.Contains('receipts')) { $record['receipts'] = @{} }
+    if (!$record.Contains('reviews')) { $record['reviews'] = @() }
+    if (!$record.Contains('artefacts')) { $record['artefacts'] = @{} }
+    if (!$record.Contains('usage')) { $record['usage'] = @() }
+    if (!$record.Contains('modeChanges')) { $record['modeChanges'] = @() }
+    if (!$record.Contains('completedAt')) { $record['completedAt'] = $null }
+    if (!$record.Contains('correctionCount')) { $record['correctionCount'] = 0 }
+    if (!$record.Contains('backlog')) { $record['backlog'] = @() }
+    $null = Test-OnyxLifecycleRecord $record
     $savedIssue = ConvertTo-OnyxIssue $record['issueUrl']
     $verifiedIssue = if ($IssueUrl) { ConvertTo-OnyxIssue $IssueUrl } else { $savedIssue }
     if ($record.schemaVersion -ne 1 -or $record.revision -lt 1 -or $record.lifecycleId -cnotmatch '^[a-f0-9]{32}$' -or
         $record.issueKey -cne $IssueKey -or $record.repository -cne $Repository -or $record.branch -cne $Branch -or
-        !$savedIssue.site -or $savedIssue.key -cne $IssueKey -or $savedIssue.url -cne $verifiedIssue.url) {
+        !$savedIssue.site -or $savedIssue.key -cne $IssueKey -or $savedIssue.url -cne $verifiedIssue.url -or
+        ($BaseSha -and $record.baseSha -cne $BaseSha)) {
         throw 'Lifecycle version or issue, repository and branch identity do not match.'
     }
     return $record
@@ -416,7 +524,8 @@ function Save-OnyxLifecycle {
     try {
         $current = Read-OnyxLifecycle $Path $Record.issueKey $Record.repository $Record.branch -IssueUrl $Record.issueUrl
         if ((!$current -and $revision -ne 0) -or
-            ($current -and ($current.revision -ne $revision -or $current.lifecycleId -cne $Record.lifecycleId))) {
+            ($current -and ($current.revision -ne $revision -or $current.lifecycleId -cne $Record.lifecycleId -or
+                $current.baseSha -cne $Record.baseSha))) {
             throw 'Lifecycle record changed. Reload it and reconcile pending work before continuing.'
         }
         $active = @($Record.attempts | Where-Object { !$_['closedAt'] })
@@ -431,8 +540,20 @@ function Save-OnyxLifecycle {
             }
         }
         $Record.revision = $revision + 1
-        [IO.File]::WriteAllText($temporaryPath, (ConvertTo-Json -InputObject $Record -Depth 40 -WarningAction Stop))
+        $null = Test-OnyxLifecycleRecord $Record
+        $json = ConvertTo-Json -InputObject $Record -Depth 40 -WarningAction Stop
+        $stream = [IO.File]::Open($temporaryPath, 'CreateNew', 'Write', 'None')
+        try {
+            $bytes = [Text.UTF8Encoding]::new($false).GetBytes($json)
+            $stream.Write($bytes, 0, $bytes.Length)
+            $stream.Flush($true)
+        }
+        finally { $stream.Dispose() }
         [IO.File]::Move($temporaryPath, $Path, $true)
+        $saved = Read-OnyxLifecycle $Path $Record.issueKey $Record.repository $Record.branch -IssueUrl $Record.issueUrl
+        if ($saved.revision -ne $revision + 1 -or $saved.lifecycleId -cne $Record.lifecycleId) {
+            throw 'Lifecycle atomic replacement could not be verified. Reread and reconcile before continuing.'
+        }
     }
     catch {
         $Record.revision = $revision
@@ -461,7 +582,8 @@ function New-OnyxPhaseAttempt {
 
     if ($Phase -cnotin $script:phaseOrder) { throw "Unknown stage: $Phase" }
     foreach ($previous in $Record.attempts) {
-        if (!$previous.closedAt -or !$previous.commentId) {
+        if (!$previous.closedAt -or !$previous.report -or $previous.report.state -cne 'confirmed' -or
+            !$previous.report.commentId -or ($previous.commentId -and $previous.commentId -cne $previous.report.commentId)) {
             throw 'Reconcile the unfinished phase or its report before starting another attempt.'
         }
     }
@@ -469,13 +591,171 @@ function New-OnyxPhaseAttempt {
         id = [guid]::NewGuid().ToString('N'); phase = $Phase
         number = @($Record.attempts | Where-Object phase -CEQ $Phase).Count + 1
         startedAt = [DateTimeOffset]::UtcNow.ToString('o'); closedAt = $null
-        requestedModel = $Route['model']; requestedEffort = $Route['effort']
-        result = $null; commentId = $null
+        requestedModel = if ($Route['requestedModel']) { $Route['requestedModel'] } else { $Route['model'] }
+        requestedEffort = if ($Route['requestedEffort']) { $Route['requestedEffort'] } else { $Route['effort'] }
+        approvedRoute = $Route['approvedRoute']
+        result = $null; commentId = $null; actualModel = $null; actualEffort = $null
+        report = $null; artefacts = @(); evidence = @(); blocker = $null; nextAction = $null; usageReference = $null
     }
     $attempt.marker = "OnyxKit/$($Record.lifecycleId)/$($attempt.id)"
     $Record.attempts += $attempt
     $Record.stage = $Phase
     return $attempt
+}
+
+function New-OnyxPhaseHandover {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Record,
+        [Parameter(Mandatory)][System.Collections.IDictionary]$Attempt,
+        [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$PassCriteria,
+        [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$Prerequisites,
+        [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$NextAllowedActions)
+
+    if (!$Record.lifecycleId -or !$Attempt.id -or $Attempt.closedAt -or
+        @($Record.attempts | Where-Object { $_.id -ceq $Attempt.id -and !$_.closedAt }).Count -ne 1) {
+        throw 'Handover requires a verified open attempt belonging to the lifecycle.'
+    }
+    $safeArtefacts = @(
+        foreach ($entry in $Record.artefacts.GetEnumerator()) {
+            $role = [string]$entry.Key
+            if ($role.EndsWith('Sha', [StringComparison]::Ordinal)) { continue }
+            $path = if ($entry.Value -is [string]) { $entry.Value } else { $entry.Value.path }
+            $digest = if ($entry.Value -is [string]) { $Record.artefacts["${role}Sha"] } else { $entry.Value.fingerprint }
+            if ($path -is [string] -and $path -notmatch '^(?:[A-Za-z]:|/|\\)' -and
+                $path -notmatch '(^|[\\/])\.\.?([\\/]|$)' -and
+                $digest -match '^(?:[a-f0-9]{40}|[a-f0-9]{64})$') {
+                @{ role = $role; path = $path; fingerprint = $digest; producer = if ($entry.Value -is [string]) { $null } else { $entry.Value.producer } }
+            }
+        }
+    )
+    $currentFingerprints = @{}
+    foreach ($entry in $Record.artefacts.GetEnumerator()) {
+        if ($entry.Value -is [System.Collections.IDictionary] -and $entry.Value.fingerprint) {
+            $currentFingerprints[[string]$entry.Key] = $entry.Value.fingerprint
+        }
+        elseif ($entry.Value -is [string] -and $Record.artefacts["$($entry.Key)Sha"]) {
+            $currentFingerprints[[string]$entry.Key] = $Record.artefacts["$($entry.Key)Sha"]
+        }
+    }
+    $evidenceIndex = @{}
+    foreach ($review in @($Record.reviews)) { if ($review.id) { $evidenceIndex[$review.id] = $review } }
+    $approvedDecisions = @(
+        foreach ($review in @($Record.reviews)) {
+            if ($review.decision -ceq 'approved' -and $review.gate -and
+                (Test-OnyxReviewEvidence $review $review.gate ([string]$review['revision']) `
+                    -CurrentFingerprints $currentFingerprints -EvidenceById $evidenceIndex)) {
+                Get-OnyxReviewEvidenceProjection $review
+            }
+        }
+    )
+    return @{
+        contractVersion = 1; lifecycleId = $Record.lifecycleId; attemptId = $Attempt.id
+        attemptNumber = $Attempt.number; correlationMarker = $Attempt.marker; phase = $Attempt.phase
+        issueKey = $Record.issueKey; issueUrl = $Record.issueUrl; repository = $Record.repository
+        branch = $Record.branch; baseSha = $Record.baseSha; executionMode = $Record.mode
+        requestedRoute = @{ model = $Attempt.requestedModel; effort = $Attempt.requestedEffort }
+        approvedRoute = $Attempt.approvedRoute
+        artefacts = $safeArtefacts; approvedDecisions = $approvedDecisions
+        constraints = @('No lifecycle writes', 'No external writes without parent authorization')
+        passCriteria = @($PassCriteria | ForEach-Object { @{ id = $_.id } })
+        prerequisites = @($Prerequisites | ForEach-Object { @{ id = $_.id; required = [bool]$_.required } })
+        nextAllowedActions = @($NextAllowedActions | Where-Object { $_ -is [string] })
+    }
+}
+
+function Test-OnyxPhaseOutcome {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Outcome,
+        [Parameter(Mandatory)][System.Collections.IDictionary]$Record,
+        [Parameter(Mandatory)][System.Collections.IDictionary]$Attempt,
+        [switch]$AllowSkipped, [switch]$ApprovedAlternateRoute,
+        [string[]]$RequiredHooks = @(), [string[]]$RequiredCriteria = @(),
+        [System.Collections.IDictionary]$CurrentFingerprints = @{})
+
+    if ($Outcome.contractVersion -ne 1 -or $Outcome.lifecycleId -cne $Record.lifecycleId -or
+        $Outcome.attemptId -cne $Attempt.id -or $Outcome.correlationMarker -cne $Attempt.marker -or
+        $Outcome.phase -cne $Attempt.phase -or
+        $Outcome.result -cnotin @('PASSED','FAILED','BLOCKED','NEEDS_REVIEW','SKIPPED')) { return $false }
+    if ($Outcome.requestedRoute.model -cne $Attempt.requestedModel -or
+        $Outcome.requestedRoute.effort -cne $Attempt.requestedEffort) { return $false }
+    if (!$Outcome.actualRoute -or [string]::IsNullOrWhiteSpace($Outcome.actualRoute.model) -or
+        [string]::IsNullOrWhiteSpace($Outcome.actualRoute.effort)) { return $false }
+    $sameRoute = $Outcome.actualRoute.model -ceq $Attempt.requestedModel -and
+        $Outcome.actualRoute.effort -ceq $Attempt.requestedEffort
+    if (!$sameRoute -and (!$ApprovedAlternateRoute -or !$Attempt.approvedRoute -or
+        $Attempt.approvedRoute.model -cne $Outcome.actualRoute.model -or
+        $Attempt.approvedRoute.effort -cne $Outcome.actualRoute.effort)) { return $false }
+    if ($Outcome.result -ceq 'SKIPPED' -and !$AllowSkipped) { return $false }
+    if ($Outcome.result -ceq 'PASSED') {
+        if (@($Outcome.evidence).Count -eq 0) { return $false }
+        foreach ($criterion in @($Outcome.evidence)) {
+            if (!$criterion.check -or $criterion.result -cne 'PASSED' -or !$criterion.fingerprints) { return $false }
+            foreach ($fingerprint in $criterion.fingerprints.GetEnumerator()) {
+                if ($fingerprint.Value -notmatch '^(?:[a-f0-9]{40}|[a-f0-9]{64})$' -or
+                    ($CurrentFingerprints.Contains($fingerprint.Key) -and
+                        $CurrentFingerprints[$fingerprint.Key] -cne $fingerprint.Value)) { return $false }
+            }
+        }
+        foreach ($criterion in $RequiredCriteria) {
+            if (@($Outcome.evidence | Where-Object { $_.check -ceq $criterion -and $_.result -ceq 'PASSED' -and $_.fingerprints }).Count -ne 1) {
+                return $false
+            }
+        }
+        $previousOrder = 0
+        foreach ($hook in $RequiredHooks) {
+            $matching = @($Outcome.hooks | Where-Object { $_.name -ceq $hook -and $_.result -ceq 'PASSED' })
+            if ($matching.Count -ne 1 -or $matching[0].order -le $previousOrder) {
+                return $false
+            }
+            $previousOrder = $matching[0].order
+        }
+        if (@($Outcome.hooks | Where-Object { $_.result -cne 'PASSED' }).Count) { return $false }
+    }
+    return $true
+}
+
+function Get-OnyxPublicPhaseEvidence {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Record,
+        [Parameter(Mandatory)][System.Collections.IDictionary]$Attempt)
+
+    return @{ lifecycleId = $Record.lifecycleId; issueKey = $Record.issueKey; phase = $Attempt.phase
+        attemptId = $Attempt.id; result = $Attempt.result; artefacts = @($Attempt.artefacts | ForEach-Object {
+            @{ role = $_.role; path = $_.path; fingerprint = $_.fingerprint }
+        }); evidence = @($Attempt.evidence | ForEach-Object {
+            @{ check = $_.check; result = $_.result }
+        }) }
+}
+
+function Complete-OnyxPhaseAttempt {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Record,
+        [Parameter(Mandatory)][System.Collections.IDictionary]$Attempt,
+        [Parameter(Mandatory)][System.Collections.IDictionary]$Outcome,
+        [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$ParentNextAction,
+        [string]$ParentBlocker, [switch]$AllowSkipped, [switch]$ApprovedAlternateRoute,
+        [string[]]$RequiredHooks = @(), [string[]]$RequiredCriteria = @(),
+        [System.Collections.IDictionary]$CurrentFingerprints = @{})
+
+    if (@($Record.attempts | Where-Object { $_.id -ceq $Attempt.id -and !$_.closedAt }).Count -ne 1 -or
+        !(Test-OnyxPhaseOutcome $Outcome $Record $Attempt -AllowSkipped:$AllowSkipped `
+            -ApprovedAlternateRoute:$ApprovedAlternateRoute -RequiredHooks $RequiredHooks `
+            -RequiredCriteria $RequiredCriteria -CurrentFingerprints $CurrentFingerprints)) {
+        throw 'Phase outcome is incomplete, stale, or does not match the open attempt.'
+    }
+    foreach ($artefact in @($Outcome.artefacts)) {
+        if (!$artefact.path -or $artefact.path -match '^(?:[A-Za-z]:|/|\\)' -or
+            $artefact.path -match '(^|[\\/])\.\.?([\\/]|$)' -or
+            $artefact.fingerprint -notmatch '^(?:[a-f0-9]{40}|[a-f0-9]{64})$') {
+            throw 'Phase outcome contains an unsafe artefact path or fingerprint.'
+        }
+    }
+    $Attempt.closedAt = [DateTimeOffset]::UtcNow.ToString('o')
+    $Attempt.result = $Outcome.result
+    $Attempt.artefacts = @($Outcome.artefacts)
+    $Attempt.evidence = @($Outcome.evidence)
+    $Attempt.blocker = $ParentBlocker
+    $Attempt.nextAction = $ParentNextAction
+    $Attempt.actualModel = $Outcome.actualRoute.model
+    $Attempt.actualEffort = $Outcome.actualRoute.effort
+    $Attempt.usageReference = $Outcome.usageReference
+    return $Attempt
 }
 
 function Get-OnyxReviewGate {
@@ -508,13 +788,61 @@ function Test-OnyxDateEvidence {
 
 function Test-OnyxReviewEvidence {
     param([System.Collections.IDictionary]$Evidence, [Parameter(Mandatory)][string]$Gate,
-        [Parameter(Mandatory)][string]$CurrentRevision)
+        [Parameter(Mandatory)][AllowEmptyString()][string]$CurrentRevision,
+        [System.Collections.IDictionary]$CurrentFingerprints,
+        [System.Collections.IDictionary]$EvidenceById = @{})
 
-    return [bool]($Evidence -and $Evidence['gate'] -ceq $Gate -and $Evidence['decision'] -ceq 'approved' -and
-        $Evidence['revision'] -ceq $CurrentRevision -and $Evidence['actor'] -is [string] -and
+    $revisionCurrent = $Evidence -and $Evidence['revision'] -ceq $CurrentRevision
+    $fingerprintBound = $Evidence -and $Evidence['inputFingerprints'] -and $CurrentFingerprints
+    $valid = [bool]($Evidence -and $Evidence['gate'] -ceq $Gate -and $Evidence['decision'] -ceq 'approved' -and
+        ($revisionCurrent -or $fingerprintBound) -and $Evidence['actor'] -is [string] -and
         ![string]::IsNullOrWhiteSpace($Evidence['actor']) -and $Evidence['reference'] -is [string] -and
         ![string]::IsNullOrWhiteSpace($Evidence['reference']) -and
         (Test-OnyxDateEvidence $Evidence['at'] -RequireTime))
+    if (!$valid) { return $false }
+    if ($Evidence['inputFingerprints'] -or $Evidence['dependsOn']) {
+        if (!$CurrentFingerprints -or !(Test-OnyxEvidenceCurrent $Evidence $CurrentFingerprints $EvidenceById)) { return $false }
+    }
+    return $true
+}
+
+function Test-OnyxEvidenceCurrent {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Evidence,
+        [Parameter(Mandatory)][System.Collections.IDictionary]$CurrentFingerprints,
+        [System.Collections.IDictionary]$EvidenceById = @{},
+        [string[]]$Visited = @())
+
+    $id = $Evidence['id']
+    if ($id -and $id -cin $Visited) { return $false }
+    if ($id) { $Visited += $id }
+    $inputs = $Evidence['inputFingerprints']
+    if ($inputs -isnot [System.Collections.IDictionary] -or !$inputs.Count) { return $false }
+    foreach ($entry in $inputs.GetEnumerator()) {
+        if (!$CurrentFingerprints.Contains($entry.Key) -or $CurrentFingerprints[$entry.Key] -cne $entry.Value) { return $false }
+    }
+    $dependencies = $Evidence['dependsOn']
+    if ($null -eq $dependencies) { $dependencies = @() }
+    if ($dependencies -isnot [array] -and $dependencies -isnot [System.Collections.IList]) { return $false }
+    foreach ($dependencyId in $dependencies) {
+        if ($dependencyId -isnot [string] -or [string]::IsNullOrWhiteSpace($dependencyId)) { return $false }
+        if (!$EvidenceById.Contains($dependencyId) -or
+            !(Test-OnyxEvidenceCurrent $EvidenceById[$dependencyId] $CurrentFingerprints $EvidenceById $Visited)) {
+            return $false
+        }
+    }
+    return $true
+}
+
+function Get-OnyxReviewEvidenceProjection {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Evidence)
+
+    $fingerprints = @{}
+    if ($Evidence['inputFingerprints'] -is [System.Collections.IDictionary]) {
+        foreach ($entry in $Evidence['inputFingerprints'].GetEnumerator()) { $fingerprints[[string]$entry.Key] = [string]$entry.Value }
+    }
+    return @{ gate = $Evidence['gate']; decision = $Evidence['decision']; result = $Evidence['result']
+        actor = $Evidence['actor']; reference = $Evidence['reference']; at = $Evidence['at']; attemptId = $Evidence['attemptId']
+        inputFingerprints = $fingerprints }
 }
 
 function Get-OnyxCorrectiveAction {
@@ -561,6 +889,201 @@ function Resolve-OnyxJiraReport {
         throw 'The correlated Jira comment could not be verified.'
     }
     return @{ action = 'reuse'; commentId = $comment['id'] }
+}
+
+function New-OnyxJiraReportReceipt {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Attempt,
+        [Parameter(Mandatory)][string]$IssueId, [Parameter(Mandatory)][string]$Body,
+        [Parameter(Mandatory)][ValidateSet('adf','html','markdown','plain')][string]$ContentFormat,
+        [Parameter(Mandatory)][string]$PublisherId, [string]$MentionAccountId,
+        [string]$ExpectedJiraStatus, [ValidateSet('PASSED','FAILED','BLOCKED','NEEDS_REVIEW','SKIPPED')][string]$ExpectedOutcome)
+
+    if (!$Attempt.id -or !$Attempt.marker -or !$IssueId -or !$PublisherId -or !$Body) {
+        throw 'A phase report receipt requires verified attempt, issue, body and publisher identity.'
+    }
+    if ($Attempt['report']) {
+        $receipt = $Attempt['report']
+        if ($receipt.marker -cne $Attempt.marker -or $receipt.issueId -cne $IssueId -or
+            $receipt.publisherId -cne $PublisherId -or $receipt.body -cne $Body -or
+            $receipt.contentFormat -cne $ContentFormat -or
+            ($ExpectedJiraStatus -and $receipt['expectedJiraStatus'] -and $receipt['expectedJiraStatus'] -cne $ExpectedJiraStatus) -or
+            ($ExpectedOutcome -and $receipt['expectedOutcome'] -and $receipt['expectedOutcome'] -cne $ExpectedOutcome) -or
+            ($MentionAccountId -and $receipt['mentionAccountId'] -and $receipt['mentionAccountId'] -cne $MentionAccountId)) {
+            throw 'The saved report intent differs from the current request. Reconcile it before changing the report.'
+        }
+        if (!$receipt['preparedAt']) { $receipt['preparedAt'] = [DateTimeOffset]::UtcNow.ToString('o') }
+        if (!$receipt.Contains('writeRequestedAt')) { $receipt.writeRequestedAt = $null }
+        if (!$receipt.Contains('writeOutcomeUnknown')) { $receipt.writeOutcomeUnknown = [bool]$Attempt.commentId }
+        return $receipt
+    }
+    $legacyPending = [bool]$Attempt.commentId
+    $receipt = @{ state = 'pending'; issueId = $IssueId; marker = $Attempt.marker; body = $Body
+        contentFormat = $ContentFormat; publisherId = $PublisherId; mentionAccountId = $MentionAccountId
+        expectedJiraStatus = $ExpectedJiraStatus; expectedOutcome = $ExpectedOutcome
+        preparedAt = [DateTimeOffset]::UtcNow.ToString('o')
+        writeRequestedAt = $null; writeOutcomeUnknown = $legacyPending
+        verifiedIncompleteAt = $null; verifiedIncompleteReference = $null
+        commentId = $Attempt.commentId; confirmedAt = $null; observedJiraStatus = $null
+        observedOutcome = $null; verifiedMentionAccountId = $null }
+    $Attempt.report = $receipt
+    return $receipt
+}
+
+function Set-OnyxJiraReportWriteRequested {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Attempt)
+
+    $receipt = $Attempt.report
+    if (!$receipt -or $receipt.state -cne 'pending') { throw 'Persist a pending report receipt before requesting a Jira write.' }
+    if ($receipt.writeRequestedAt -or $receipt.writeOutcomeUnknown) { throw 'The Jira write outcome is unresolved; read back before another request.' }
+    $receipt.writeRequestedAt = [DateTimeOffset]::UtcNow.ToString('o')
+    return $receipt
+}
+
+function Set-OnyxJiraReportVerifiedIncomplete {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Attempt,
+        [Parameter(Mandatory)][ValidateSet('verified-no-match')][string]$ReadbackResult,
+        [Parameter(Mandatory)][string]$ReadbackReference,
+        [Parameter(Mandatory)][string]$VerifiedAt)
+
+    $receipt = $Attempt.report
+    if (!$receipt -or $receipt.state -cne 'pending' -or !$receipt.writeRequestedAt -and !$receipt.writeOutcomeUnknown -or
+        !(Test-OnyxDateEvidence $VerifiedAt -RequireTime) -or [string]::IsNullOrWhiteSpace($ReadbackReference)) {
+        throw 'A pending report needs authoritative evidence of no effect before retry is allowed.'
+    }
+    if ($receipt.writeRequestedAt -and [DateTimeOffset]$VerifiedAt -lt [DateTimeOffset]$receipt.writeRequestedAt) {
+        throw 'No-effect evidence predates the saved Jira write intent.'
+    }
+    $receipt.verifiedIncompleteAt = $VerifiedAt
+    $receipt.verifiedIncompleteReference = $ReadbackReference
+    $receipt.writeRequestedAt = $null
+    $receipt.writeOutcomeUnknown = $false
+    return $receipt
+}
+
+function New-OnyxExternalReceipt {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Record,
+        [Parameter(Mandatory)][ValidateSet('jira-status','jira-comment','git-branch','git-commit','pull-request','merge','closure')][string]$Type,
+        [Parameter(Mandatory)][string]$Target, [Parameter(Mandatory)][string]$DesiredOperation,
+        [string]$OperationId = [guid]::NewGuid().ToString('N'))
+
+    if ($OperationId -cnotmatch '^[a-f0-9]{32}$' -or !$Target.Trim() -or !$DesiredOperation.Trim()) {
+        throw 'External operation identity, target and desired operation are required.'
+    }
+    if ($Record.receipts.Contains($OperationId)) {
+        $saved = $Record.receipts[$OperationId]
+        if ($saved.type -cne $Type -or $saved.target -cne $Target -or $saved.desiredOperation -cne $DesiredOperation) {
+            throw 'Operation identity was reused for a different external effect.'
+        }
+        return $saved
+    }
+    $receipt = @{ operationId = $OperationId; marker = "OnyxKit/$($Record.lifecycleId)/$OperationId"
+        type = $Type; target = $Target; desiredOperation = $DesiredOperation
+        preparedAt = [DateTimeOffset]::UtcNow.ToString('o'); writeRequestedAt = $null
+        writeOutcomeUnknown = $false; state = 'pending'; outcome = $null; reference = $null
+        verifiedIncompleteAt = $null; verifiedIncompleteReference = $null }
+    $Record.receipts[$OperationId] = $receipt
+    return $receipt
+}
+
+function Set-OnyxExternalWriteRequested {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Receipt)
+
+    if ($Receipt.state -cne 'pending' -or $Receipt.writeRequestedAt -or $Receipt.writeOutcomeUnknown) {
+        throw 'Resolve the pending external operation before requesting another write.'
+    }
+    $Receipt.writeRequestedAt = [DateTimeOffset]::UtcNow.ToString('o')
+    return $Receipt
+}
+
+function Resolve-OnyxExternalReceipt {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Receipt,
+        [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$AuthoritativeReadback)
+
+    if ($Receipt.state -ceq 'confirmed') { return @{ action = 'reuse'; reference = $Receipt.reference } }
+    $matches = @($AuthoritativeReadback | Where-Object {
+        $_.operationId -ceq $Receipt.operationId -and $_.marker -ceq $Receipt.marker -and
+        $_.target -ceq $Receipt.target -and $_.desiredOperation -ceq $Receipt.desiredOperation
+    })
+    if ($matches.Count -gt 1) { throw 'Multiple external effects match this operation. Reconcile manually.' }
+    if ($matches.Count -eq 1) {
+        if (!$matches[0].outcome -or !$matches[0].reference) { throw 'Authoritative readback is incomplete.' }
+        $Receipt.state = 'confirmed'; $Receipt.outcome = $matches[0].outcome; $Receipt.reference = $matches[0].reference
+        $Receipt.writeOutcomeUnknown = $false
+        return @{ action = 'reuse'; reference = $Receipt.reference }
+    }
+    if ($Receipt.writeRequestedAt -or $Receipt.writeOutcomeUnknown) {
+        throw 'External operation outcome is unresolved; obtain authoritative no-effect evidence before retry.'
+    }
+    if ($Receipt.verifiedIncompleteReference) { return @{ action = 'retry'; reference = $Receipt.verifiedIncompleteReference } }
+    return @{ action = 'create'; reference = $null }
+}
+
+function Set-OnyxExternalVerifiedIncomplete {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Receipt,
+        [Parameter(Mandatory)][ValidateSet('verified-no-match')][string]$ReadbackResult,
+        [Parameter(Mandatory)][string]$Reference, [Parameter(Mandatory)][string]$VerifiedAt)
+
+    if ($Receipt.state -cne 'pending' -or (!$Receipt.writeRequestedAt -and !$Receipt.writeOutcomeUnknown) -or
+        !$Reference.Trim() -or !(Test-OnyxDateEvidence $VerifiedAt -RequireTime)) {
+        throw 'A pending external operation needs authoritative evidence of no effect before retry.'
+    }
+    if ($Receipt.writeRequestedAt -and [DateTimeOffset]$VerifiedAt -lt [DateTimeOffset]$Receipt.writeRequestedAt) {
+        throw 'No-effect evidence predates the saved external write intent.'
+    }
+    $Receipt.writeRequestedAt = $null; $Receipt.writeOutcomeUnknown = $false
+    $Receipt.verifiedIncompleteAt = $VerifiedAt; $Receipt.verifiedIncompleteReference = $Reference
+    return $Receipt
+}
+
+function Resolve-OnyxJiraReportReceipt {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Attempt,
+        [Parameter(Mandatory)][string]$ObservedIssueId,
+        [Parameter(Mandatory)][string]$PublisherId,
+        [string]$MentionAccountId, [string]$ObservedJiraStatus, [string]$ObservedOutcome,
+        [object[]]$ObservedComments = @())
+
+    $receipt = $Attempt.report
+    if (!$receipt -or $receipt.issueId -cne $ObservedIssueId -or $receipt.publisherId -cne $PublisherId -or
+        $receipt.marker -cne $Attempt.marker -or $receipt.state -cnotin @('pending','confirmed')) {
+        throw 'Jira report receipt identity or state is invalid.'
+    }
+    if ($MentionAccountId -and $receipt['mentionAccountId'] -and $MentionAccountId -cne $receipt['mentionAccountId']) {
+        throw 'The requested native mention differs from the saved report intent.'
+    }
+    $expectedMention = $receipt['mentionAccountId']
+    $resolution = Resolve-OnyxJiraReport -Marker $receipt.marker -PublisherId $PublisherId `
+        -MentionAccountId $expectedMention -RecordedCommentId $receipt.commentId `
+        -Uncertain:([bool]($receipt.writeRequestedAt -or $receipt.writeOutcomeUnknown)) -ObservedComments $ObservedComments
+    if ($resolution.action -ceq 'reuse') {
+        if ($receipt.commentId -and $receipt.commentId -cne $resolution.commentId) {
+            throw 'Jira report readback conflicts with the saved comment identity.'
+        }
+        if ($ObservedJiraStatus) {
+            if (!$receipt['expectedJiraStatus'] -or $receipt['expectedJiraStatus'] -cne $ObservedJiraStatus) {
+                throw 'Observed Jira status does not match the saved redacted report.'
+            }
+            if ($receipt.observedJiraStatus -and $receipt.observedJiraStatus -cne $ObservedJiraStatus) {
+                throw 'Observed Jira status conflicts with the saved report receipt.'
+            }
+            $receipt.observedJiraStatus = $ObservedJiraStatus
+        }
+        if ($ObservedOutcome) {
+            if (!$receipt['expectedOutcome'] -or $receipt['expectedOutcome'] -cne $ObservedOutcome) {
+                throw 'Observed outcome does not match the saved redacted report.'
+            }
+            if ($receipt.observedOutcome -and $receipt.observedOutcome -cne $ObservedOutcome) {
+                throw 'Observed outcome conflicts with the saved report receipt.'
+            }
+            $receipt.observedOutcome = $ObservedOutcome
+        }
+        $receipt.state = 'confirmed'
+        $receipt.commentId = $resolution.commentId
+        if (!$receipt.confirmedAt) { $receipt.confirmedAt = [DateTimeOffset]::UtcNow.ToString('o') }
+        $receipt.verifiedMentionAccountId = if ($expectedMention) { $expectedMention } else { $null }
+        $receipt.writeOutcomeUnknown = $false
+        $Attempt.commentId = $resolution.commentId
+    }
+    return $resolution
 }
 
 function Test-OnyxDeliveryAuthorization {
@@ -683,4 +1206,9 @@ Export-ModuleMember -Function ConvertTo-OnyxIssue, Resolve-OnyxBuildArguments, G
     Set-OnyxBacklog, Get-OnyxLifecycleArchiveCandidate, Set-OnyxLifecycleMode, New-OnyxPhaseAttempt,
     Get-OnyxReviewGate, Test-OnyxReviewEvidence, Get-OnyxCorrectiveAction,
     Select-OnyxJiraTransition, Resolve-OnyxJiraReport, Test-OnyxDeliveryAuthorization,
-    Get-OnyxUsageEstimate, Measure-OnyxLifecycleUsage
+    Get-OnyxUsageEstimate, Measure-OnyxLifecycleUsage, New-OnyxPhaseHandover, Test-OnyxPhaseOutcome,
+    Get-OnyxPublicPhaseEvidence, New-OnyxJiraReportReceipt, Set-OnyxJiraReportWriteRequested,
+    Resolve-OnyxJiraReportReceipt, Set-OnyxJiraReportVerifiedIncomplete,
+    New-OnyxExternalReceipt, Set-OnyxExternalWriteRequested, Resolve-OnyxExternalReceipt,
+    Set-OnyxExternalVerifiedIncomplete, Test-OnyxEvidenceCurrent, Get-OnyxReviewEvidenceProjection,
+    Complete-OnyxPhaseAttempt

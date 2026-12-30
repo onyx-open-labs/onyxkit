@@ -114,4 +114,21 @@ Assert-That ($aggregate.tokenSubtotal -eq 140 -and $aggregate.audSubtotal -eq $e
 Assert-That ($aggregate.expected -eq 6 -and $aggregate.tokenCoverage -eq 4 -and $aggregate.costCoverage -eq 2) 'Token and pricing coverage did not preserve missing, overlapping or zero data.'
 Assert-That ([DateTimeOffset]$aggregate.cutoff -eq $cutoff) 'The lifecycle measurement cutoff changed.'
 
+$context = New-OnyxLifecycle 'OK-28' 'https://jira.example.invalid/browse/OK-28' `
+    'forge.example.invalid/example/project' 'task/OK-28-usage' ('a' * 40)
+$context.usage = @(@{ scope = 'PRIVATE_TELEMETRY_SCOPE'; expected = 1; tokenCoverage = 1; privateId = 'PRIVATE_ID' })
+$attempt = New-OnyxPhaseAttempt $context 'Implement' @{ model = 'gpt-6-luna'; effort = 'medium' }
+$attempt.usageReference = 'PRIVATE_USAGE_REFERENCE'
+$attempt.privateTranscript = 'PRIVATE_TRANSCRIPT_MARKER'
+$attempt.result = 'PASSED'
+$attempt.evidence = @(@{ check = 'tests'; result = 'PASSED'; fingerprint = 'b' * 40; rawTranscript = 'PRIVATE_TRANSCRIPT_MARKER' })
+$consumerSnapshot = Get-OnyxPublicPhaseEvidence $context $attempt
+$snapshotJson = ConvertTo-Json $consumerSnapshot -Depth 20
+Assert-That ($consumerSnapshot.lifecycleId -ceq $context.lifecycleId -and $consumerSnapshot.attemptId -ceq $attempt.id) `
+    'Public usage and phase evidence must correlate to the verified attempt.'
+Assert-That ($snapshotJson -notmatch 'PRIVATE_TELEMETRY_SCOPE|PRIVATE_ID|PRIVATE_USAGE_REFERENCE|PRIVATE_TRANSCRIPT_MARKER') `
+    'Consumer evidence must omit private usage, transcript and unrelated fields.'
+$consumerSnapshot.evidence[0].result = 'FAILED'
+Assert-That ($attempt.evidence[0].result -ceq 'PASSED') 'Consumer projections must not mutate authoritative attempt evidence.'
+
 Write-Output 'OnyxKit lifecycle usage checks passed.'

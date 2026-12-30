@@ -12,6 +12,8 @@ Import-Module (Join-Path $buildRoot 'scripts/OnyxKitLifecycle.psm1') -Force
 $policy = Get-OnyxLifecyclePolicy
 $build = Get-Content -Raw -LiteralPath (Join-Path $buildRoot 'SKILL.md')
 $delivery = Get-Content -Raw -LiteralPath (Join-Path $buildRoot 'references/delivery.md')
+$phaseExecution = Get-Content -Raw -LiteralPath (Join-Path $buildRoot 'references/phase-execution.md')
+$specifyEntry = Get-Content -Raw -LiteralPath (Join-Path $repositoryRoot '.agents/skills/onyxkit-specify/SKILL.md')
 
 function Assert-That([bool]$Condition, [string]$Message) {
     if (!$Condition) { throw $Message }
@@ -84,6 +86,53 @@ if ($Scenario -in 'All', 'Active') {
     $expected = @('start-build', 'specify', 'clarify', 'plan', 'tasks', 'analyse', 'implement', 'converge', 'gitflow', 'end-build')
     $actual = @([regex]::Matches($build, '(?m)^\d+\. \x60\$onyxkit-([a-z-]+)\x60') | ForEach-Object { $_.Groups[1].Value })
     Assert-That (($actual -join ',') -ceq ($expected -join ',')) 'FR-033 Build must route through the standalone lifecycle stages in order.'
+    Assert-That ($build -match 'New-OnyxPhaseHandover' -and $build -match 'Test-OnyxPhaseOutcome' -and
+        $build -match 'Complete-OnyxPhaseAttempt') 'Build must use the shared handover, outcome and finalization helpers.'
+    Assert-That ($specifyEntry -match 'shared phase procedure' -and
+        $phaseExecution -match 'Complete-OnyxPhaseAttempt') 'Standalone Specify and Build must share outcome finalization.'
+
+    $python = Get-Command -Name 'python3','python' -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($python) {
+        $fixtureRoot = Join-Path ([IO.Path]::GetTempPath()) ('onyxkit-companion-' + [guid]::NewGuid().ToString('N'))
+        $fixtureSpecify = Join-Path $fixtureRoot '.specify'
+        $fixtureFeature = Join-Path $fixtureRoot 'specs/020-companion-fixture'
+        $unrelatedFeature = Join-Path $fixtureRoot 'specs/021-unrelated'
+        $companionScripts = Join-Path $fixtureSpecify 'extensions/companion/scripts'
+        $installedScripts = Join-Path $repositoryRoot '.specify/extensions/companion/scripts'
+        $previousSpecifyRoot = $env:SPECIFY_INIT_DIR
+        try {
+            $null = New-Item -ItemType Directory -Path (Join-Path $fixtureSpecify 'memory') -Force
+            $null = New-Item -ItemType Directory -Path (Join-Path $fixtureSpecify 'extensions/companion') -Force
+            $null = New-Item -ItemType Directory -Path $fixtureFeature -Force
+            $null = New-Item -ItemType Directory -Path $unrelatedFeature -Force
+            Copy-Item -LiteralPath $installedScripts -Destination (Join-Path $fixtureSpecify 'extensions/companion') -Recurse
+            $unrelatedContext = '{"status":"unrelated","sentinel":"preserve"}'
+            $unrelatedContextPath = Join-Path $unrelatedFeature '.spec-context.json'
+            Set-Content -LiteralPath $unrelatedContextPath -Value $unrelatedContext -NoNewline
+            $env:SPECIFY_INIT_DIR = $fixtureRoot
+            $hook = Join-Path $companionScripts 'write-context.py'
+            $stamp = [DateTimeOffset]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+            & $python.Source $hook --hook start --step specify --at $stamp | Out-Null
+            Assert-That ($LASTEXITCODE -eq 0) 'The installed before-Specify hook failed in its isolated project.'
+            & $python.Source $hook --hook finish --step specify --feature-dir $fixtureFeature | Out-Null
+            Assert-That ($LASTEXITCODE -eq 0) 'The installed after-Specify hook failed in its isolated feature.'
+            $activeContext = Get-Content -Raw -LiteralPath (Join-Path $fixtureFeature '.spec-context.json') | ConvertFrom-Json
+            $specifyHistory = @($activeContext.history | Where-Object { $_.step -eq 'specify' })
+            Assert-That ($specifyHistory.Count -ge 2 -and @($specifyHistory.kind) -contains 'start' -and
+                @($specifyHistory.kind) -contains 'complete') 'Specify hook start/finish attribution was not retained.'
+            $implementOutput = & $python.Source $hook --hook finish --step implement --feature-dir $fixtureFeature 2>&1 | Out-String
+            Assert-That ($LASTEXITCODE -eq 0 -and $implementOutput -match 'no tasks.md') `
+                'A failed mandatory Implement hook should record the failure without failing the host process.'
+            Assert-That ((Get-Content -Raw -LiteralPath $unrelatedContextPath) -ceq $unrelatedContext) `
+                'An isolated feature hook must not overwrite unrelated feature context.'
+        }
+        finally {
+            if ($null -eq $previousSpecifyRoot) { Remove-Item Env:SPECIFY_INIT_DIR -ErrorAction SilentlyContinue }
+            else { $env:SPECIFY_INIT_DIR = $previousSpecifyRoot }
+            Remove-Item -LiteralPath $fixtureRoot -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    }
+    else { Write-Output 'Companion hook fixture skipped: no python3/python executable is available.' }
 }
 
 if ($Scenario -in 'All', 'Handover') {
