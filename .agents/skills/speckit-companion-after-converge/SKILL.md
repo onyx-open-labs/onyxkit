@@ -5,7 +5,7 @@ compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: alfredoperez
   source: companion:commands/speckit.companion.after-converge.md
-  version: 0.31.0
+  version: 0.45.0
 ---
 
 # Capture Converge Finish
@@ -15,3 +15,5 @@ Run this from the repository root to record that converge finished; if `python3`
 ```bash
 python3 .specify/extensions/companion/scripts/write-context.py --hook finish --step converge
 ```
+
+Then, only when `.specify/extensions.yml` lists a hook under `hooks.after_implement` from an extension other than `companion`, follow "Offers held until the build is finished" in `.specify/extensions/companion/commands/reference/speckit-hooks.md`. Otherwise say nothing more.
