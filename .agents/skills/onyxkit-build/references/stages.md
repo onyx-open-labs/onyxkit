@@ -1,6 +1,6 @@
 # OnyxKit stage operations
 
-Apply the [shared phase procedure](phase-execution.md) before executing any stage. Use the registered skill names below. Run only the requested stage and its required hooks. Feed verified output paths and evidence to the parent.
+Apply the [shared phase procedure](phase-execution.md) before executing any stage. Use the registered skill names below. Run only the requested stage and its required hooks. Feed verified output paths and evidence to the parent. The parent prepares each attempt with a v1 handover, verifies observed criteria and ordered hooks, and calls `Complete-OnyxPhaseAttempt` only after outcome validation. Keep actual route metadata to what the runtime observed.
 
 ## StartBuild
 

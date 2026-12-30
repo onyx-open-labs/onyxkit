@@ -13,4 +13,6 @@ Follow the [Specify stage instructions](../onyxkit-build/references/stages.md#sp
 and delegate the installed `$speckit-specify` skill through that procedure.
 
 Return the verified outcome, report receipt or publication blocker, and the
-next action after this stage. Leave continuation to the caller.
+next action after this stage. The shared parent prepares the worker handover,
+validates and finalizes the phase outcome, and owns lifecycle and report writes.
+Leave continuation to the caller.

@@ -19,6 +19,8 @@ Import the lifecycle module from the shared phase procedure. Pass parsed argumen
 
 Call each installed wrapper for its stage using the shared phase procedure. Supply the worker only its purpose and confirmed context. Use a fresh worker and the verified stage route for every attempt. The Build parent owns the active lifecycle and the external operation receipts. A worker runs only the delegated stage and returns evidence to its parent.
 
+For every stage, create and save a `New-OnyxPhaseAttempt`, then generate the worker input with `New-OnyxPhaseHandover`. Validate the returned outcome with `Test-OnyxPhaseOutcome`; finalize it with `Complete-OnyxPhaseAttempt` and save before composing a report or advancing. Report content is parent-authored and redacted from verified evidence, not copied from arbitrary worker text.
+
 1. `$onyxkit-start-build`
 2. `$onyxkit-specify`
 3. `$onyxkit-clarify`
