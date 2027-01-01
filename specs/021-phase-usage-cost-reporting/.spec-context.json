@@ -1,0 +1,550 @@
+{
+  "workflow": "speckit",
+  "specName": "Phase Usage and Cost Reporting",
+  "branch": "task/OK-29-extend-onyxkit-usage-reporting-with-phase-usage-and-aud-cost-estimation",
+  "currentStep": "converge",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-31T07:45:16.602Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T07:45:30.307Z"
+    },
+    {
+      "step": "clarify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-31T07:51:42.904Z"
+    },
+    {
+      "step": "clarify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T07:52:57.746Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-31T07:57:58.903Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:03:58.568Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-31T08:13:30.228Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:15:49.818Z"
+    },
+    {
+      "step": "analyze",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-31T08:18:15.229Z"
+    },
+    {
+      "step": "analyze",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:19:15.376Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-31T08:21:43.628Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.071Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.073Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.075Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.076Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.077Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T006",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.078Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T007",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.079Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T008",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.080Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T009",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.082Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T010",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.083Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T011",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.083Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T012",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.084Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T013",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.084Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T014",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.086Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T015",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.087Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T016",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.088Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T017",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.088Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T018",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:14.090Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:34:17.586Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-31T08:38:53.005Z"
+    },
+    {
+      "step": "converge",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:41:34.325Z"
+    },
+    {
+      "step": "analyze",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-31T08:45:11.511Z"
+    },
+    {
+      "step": "analyze",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T08:46:08.805Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T019",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T09:00:15.575Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T020",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T09:00:15.576Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T021",
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-31T09:00:15.576Z"
+    }
+  ],
+  "currentTask": null,
+  "task_summaries": {
+    "T001": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T002": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T003": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T004": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T005": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T006": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T007": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T008": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T009": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T010": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T011": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T012": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T013": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T014": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T015": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T016": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T017": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    },
+    "T018": {
+      "status": "DONE",
+      "did": "Implemented per-attempt usage retention, reconciliation, safe projections, deterministic fixtures, and lifecycle guidance; all OnyxKit Build suites passed.",
+      "files": [
+        ".agents/skills/onyxkit-build/scripts/OnyxKitLifecycle.psm1",
+        ".agents/skills/onyxkit-usage-reporting/SKILL.md",
+        "tests/onyxkit-build/Test-LifecycleUsage.ps1",
+        "tests/onyxkit-build/Test-PhaseContract.ps1",
+        "specs/021-phase-usage-cost-reporting/tasks.md"
+      ],
+      "wave": "T001-T018"
+    }
+  },
+  "convergeStartedAt": "2026-12-31T09:05:21.460Z",
+  "convergePasses": [
+    {
+      "startedAt": "2026-12-31T08:38:54.397Z",
+      "by": "extension",
+      "finishedAt": "2026-12-31T08:41:34.682Z",
+      "added": [
+        "T019",
+        "T020",
+        "T021"
+      ]
+    },
+    {
+      "startedAt": "2026-12-31T09:05:22.047Z",
+      "by": "extension",
+      "finishedAt": "2026-12-31T09:06:58.351Z",
+      "added": [],
+      "completed": true
+    }
+  ],
+  "concerns": [
+    {
+      "note": "finished, unverified",
+      "step": "implement",
+      "resolved": {
+        "how": "The focused suites and git diff --check now have passing verification evidence on the converged worktree.",
+        "by": "ai",
+        "at": "2026-12-31T09:10:07.984Z"
+      }
+    }
+  ],
+  "verified": [
+    {
+      "what": "Focused usage suite passed on the final Converge worktree (Test-LifecycleUsage.ps1)."
+    },
+    {
+      "what": "Phase contract suite passed on the final Converge worktree (Test-PhaseContract.ps1)."
+    },
+    {
+      "what": "Git diff --check exited 0 on the final Converge worktree."
+    }
+  ]
+}

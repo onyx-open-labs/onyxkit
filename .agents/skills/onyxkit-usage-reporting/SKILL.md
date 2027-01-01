@@ -40,7 +40,9 @@ is specified and the execution can be reliably identified.
 7. Do not sum cumulative telemetry snapshots.
 8. Include failed and retried executions where measurable.
 9. Do not expose confidential session content.
-10. Do not modify source code or engineering artefacts.
+10. Do not modify product source code when reporting usage. A calling
+    lifecycle workflow may persist verified usage in its existing ignored
+    lifecycle record as described below.
 
 ## Step 1: Collect Usage Metrics
 
@@ -215,15 +217,46 @@ When evidence is unusable or missing, retain measured usage and leave cost
 unavailable. The configured telemetry source may restrict which verified
 observations can be used.
 
-Use `Measure-OnyxLifecycleUsage` with the unique expected attempt and
-orchestration scope IDs, their measurements, and the UTC cutoff. Each
-measurement supplies `scope`, `cutoff`, `totalTokens` and `estimatedAud`
-when known. Mark overlapping measurements with `overlaps` to exclude them
-from the attributed subtotal. Use compatible scope measurements across
-sessions and investigate conflicting duplicates before claiming reconciled
-totals. Include EndBuild's execution through the declared cutoff and account
-for uncovered activity after it. Retain rates and FX evidence so totals can
-be reproduced without relying on current prices.
+### OnyxKit phase-attempt entry point
+
+For each completed phase attempt (including a failed attempt), the lifecycle
+caller freezes the measurement `cutoff` before report construction. Build an
+observation from verified counters and source metadata, using the attempt's
+requested model only as context and the observed actual model for pricing.
+When telemetry is cumulative, pass its snapshots to
+`Set-OnyxPhaseAttemptUsage`; the helper selects the last valid snapshot at or
+before the cutoff. It preserves missing counters as null and measured zero as
+zero. Call it with the existing lifecycle record, phase attempt, observation,
+and only verified price and exchange records:
+
+```powershell
+$usage = Set-OnyxPhaseAttemptUsage $record $attempt $observation $price $exchange
+Save-OnyxLifecycle $path $record
+$publicUsage = Get-OnyxPublicUsageReport $record $usage
+```
+
+Persist the measurement before constructing/publishing the report. The
+attempt ID is the stable private usage scope. A repeated identical capture is
+idempotent; a conflicting capture for that attempt must be reconciled rather
+than replaced. Use the same retained `$usage` and report receipt on a Jira
+report retry; never collect report-publication activity into the frozen
+measurement or create another phase attempt. The public projection exposes
+only allowlisted counters, phase metadata, coverage and safe provenance; it
+omits the private source reference and scope.
+
+### EndBuild lifecycle entry point
+
+At closure, freeze one UTC cutoff, collect the expected unique phase-attempt
+IDs (including failures/retries and EndBuild) plus separately attributable
+orchestration interval IDs across retained sessions, and pass all verified
+measurements to `Measure-OnyxLifecycleUsage`. Mark parent measurements that
+include child work as overlapping; do not subtract estimated child totals to
+invent parent-only usage. The returned token and cost coverage are independent
+and include safe missing, unpriced, overlap and post-cutoff counts. Only label
+either subtotal complete when every expected scope for that measure is
+covered. Missing telemetry is reported as unavailable/partial and does not
+block progress or closure. Keep the cutoff and summary with the existing
+EndBuild report receipt so a publication retry reuses the same reconciliation.
 
 ## Step 6: Assess Measurement Coverage
 
