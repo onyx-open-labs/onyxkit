@@ -357,4 +357,27 @@ if ((ConvertTo-Json $publicEvidence -Depth 20) -match 'PRIVATE_TELEMETRY_SENTINE
     throw 'Public phase evidence must exclude unlisted private fields.'
 }
 
+# Public attempt and lifecycle usage projections preserve Build-safe fields only.
+$privateUsage = @{
+    scope = 'PRIVATE_SCOPE_SENTINEL'; phaseAttemptId = 'PRIVATE_ATTEMPT_SENTINEL'; phase = 'Implement'
+    attempt = 1; status = 'PASSED'; actualModel = 'gpt-6-luna'; serviceTier = 'standard'
+    startedAt = '2026-12-31T00:00:00Z'; finishedAt = '2026-12-31T00:00:01Z'
+    cutoff = '2026-12-31T00:00:01Z'; source = 'session-log'
+    sourceReference = 'C:\private\rollout.jsonl'; rawPayload = 'RAW_PAYLOAD_SENTINEL'
+    inputTokens = 80; cachedInputTokens = 20; outputTokens = 20; reasoningTokens = 4
+    totalTokens = 100; usageCoverage = 'Measured'; costCoverage = 'Unavailable'
+    estimatedAud = $null; priceSource = $null; priceDate = $null; fxSource = $null; fxDate = $null
+    exclusions = @('private path C:\private\secret', 'missing-price')
+}
+$publicUsage = Get-OnyxPublicUsageReport @{ issueKey = 'OK-28'; lifecycleId = 'abcdef0123456789abcdef0123456789' } $privateUsage
+$usageJson = ConvertTo-Json $publicUsage -Depth 20
+if ($usageJson -match 'PRIVATE_SCOPE_SENTINEL|PRIVATE_ATTEMPT_SENTINEL|C:\\private|RAW_PAYLOAD_SENTINEL') {
+    throw 'Public usage report exposed private scope, path, or raw telemetry.'
+}
+if ($publicUsage.phase -cne 'Implement' -or $publicUsage.attempt -ne 1 -or $publicUsage.usageScope -cne 'Phase attempt' -or
+    $publicUsage.totalTokens -ne 100 -or $publicUsage.estimatedCostLabel -cne 'Estimated API-equivalent cost (AUD)' -or
+    $publicUsage.exclusions.Count -ne 1 -or $publicUsage.exclusions[0] -cne 'missing-price') {
+    throw 'Public usage projection lost safe attempt fields or failed to filter exclusions.'
+}
+
 Write-Output 'OnyxKit phase helper and host instruction contract checks passed. Live Jira and agent execution were not exercised.'

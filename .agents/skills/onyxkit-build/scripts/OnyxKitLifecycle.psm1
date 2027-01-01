@@ -1113,8 +1113,8 @@ function Get-OnyxUsageEstimate {
     }
 
     $result = @{
-        totalTokens = $null; estimatedAud = $null; priceSource = $null; priceDate = $null
-        fxSource = $null; fxDate = $null; audPerNative = $null
+        totalTokens = $null; nativeCost = $null; estimatedAud = $null; priceSource = $null; priceDate = $null
+        fxSource = $null; fxDate = $null; fxDirection = $null; fxTransform = $null; audPerNative = $null
     }
     if ($Usage['semantics'] -cne 'inclusive' -or $null -eq $Usage['input'] -or $null -eq $Usage['output']) {
         return $result
@@ -1123,7 +1123,8 @@ function Get-OnyxUsageEstimate {
     if ($null -eq $Usage['cached'] -or !$Price -or !$Usage['model'] -or !$Usage['tier'] -or
         $Price['model'] -cne $Usage['model'] -or $Price['tier'] -cne $Usage['tier'] -or
         $Price['source'] -isnot [string] -or [string]::IsNullOrWhiteSpace($Price['source']) -or
-        !(Test-OnyxDateEvidence $Price['asOf']) -or $Price['currency'] -cnotmatch '^[A-Z]{3}$') {
+        !(Test-OnyxDateEvidence $Price['asOf']) -or $Price['currency'] -cnotmatch '^[A-Z]{3}$' -or
+        ($Price.Contains('qualifiers') -and @($Price.qualifiers).Count -gt 0)) {
         return $result
     }
     $rates = @{}
@@ -1143,6 +1144,13 @@ function Get-OnyxUsageEstimate {
                 [Globalization.CultureInfo]::InvariantCulture, [ref]$factor) -or $factor -le 0) {
             return $result
         }
+        if ($Exchange.direction -ceq 'native-to-AUD') { $result.fxTransform = 'none' }
+        elseif ($Exchange.direction -ceq 'native-per-AUD' -and $Exchange.transform -ceq 'reciprocal') {
+            $factor = [decimal]1 / $factor
+            $result.fxTransform = 'reciprocal'
+        }
+        else { return $result }
+        $result.fxDirection = $Exchange.direction
         $result.fxSource = $Exchange.source
         $result.fxDate = $Exchange.asOf
     }
@@ -1150,11 +1158,185 @@ function Get-OnyxUsageEstimate {
     $uncached = [decimal]$Usage.input - [decimal]$Usage.cached
     $native = ($uncached * $rates.inputRate + [decimal]$Usage.cached * $rates.cachedRate +
         [decimal]$Usage.output * $rates.outputRate) / 1000000
+    $result.nativeCost = $native
     $result.estimatedAud = $native * $factor
     $result.priceSource = $Price.source
     $result.priceDate = $Price.asOf
     $result.audPerNative = $factor
     return $result
+}
+
+function ConvertTo-OnyxUsageComparableValue {
+    param([AllowNull()][object]$Value, [string]$Name)
+
+    if ($null -eq $Value) { return $null }
+    if ($Value -is [System.Collections.IDictionary]) {
+        $normalized = [ordered]@{}
+        foreach ($key in @($Value.Keys | ForEach-Object { [string]$_ } | Sort-Object -CaseSensitive)) {
+            $normalized[$key] = ConvertTo-OnyxUsageComparableValue $Value[$key] $key
+        }
+        return $normalized
+    }
+    if ($Value -is [array]) {
+        $normalizedItems = @()
+        foreach ($item in $Value) { $normalizedItems += ,(ConvertTo-OnyxUsageComparableValue $item $Name) }
+        return ,$normalizedItems
+    }
+    if ($Name -cin @('startedAt','finishedAt','cutoff','timestamp') -and
+        ($Value -is [DateTimeOffset] -or $Value -is [DateTime])) {
+        return [string]([DateTimeOffset]$Value).UtcTicks
+    }
+    if ($Name -cin @('startedAt','finishedAt','cutoff','timestamp') -and $Value -is [string]) {
+        $parsed = [DateTimeOffset]::MinValue
+        if ([DateTimeOffset]::TryParse($Value, [Globalization.CultureInfo]::InvariantCulture,
+            [Globalization.DateTimeStyles]::AssumeUniversal, [ref]$parsed)) {
+            return [string]$parsed.UtcTicks
+        }
+    }
+    return $Value
+}
+
+function Test-OnyxUsageEquivalent {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Left,
+        [Parameter(Mandatory)][System.Collections.IDictionary]$Right)
+
+    $leftJson = ConvertTo-Json -InputObject (ConvertTo-OnyxUsageComparableValue $Left '') -Depth 30 -Compress
+    $rightJson = ConvertTo-Json -InputObject (ConvertTo-OnyxUsageComparableValue $Right '') -Depth 30 -Compress
+    return $leftJson -ceq $rightJson
+}
+
+function Set-OnyxPhaseAttemptUsage {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Record,
+        [Parameter(Mandatory)][System.Collections.IDictionary]$Attempt,
+        [Parameter(Mandatory)][System.Collections.IDictionary]$Observation,
+        [System.Collections.IDictionary]$Price, [System.Collections.IDictionary]$Exchange)
+
+    if (@($Record.attempts | Where-Object { $_.id -ceq $Attempt.id }).Count -ne 1 -or
+        $Attempt.phase -cnotin $script:phaseOrder) { throw 'Usage must match one retained lifecycle phase attempt.' }
+    # Work on a copy; snapshot selection must not rewrite caller-owned evidence.
+    $Observation = @{} + $Observation
+    if ($Observation['snapshots'] -is [array]) {
+        $sourceSemantics = $Observation['semantics']
+        $eligible = @($Observation['snapshots'] | Where-Object {
+            $_.timestamp -and (Test-OnyxDateEvidence $_.timestamp -RequireTime) -and
+            [DateTimeOffset]$_.timestamp -le [DateTimeOffset]$Observation['cutoff']
+        } | Sort-Object { [DateTimeOffset]$_.timestamp })
+        if ($eligible.Count) {
+            $snapshot = $eligible[-1]
+            $sameTime = @($eligible | Where-Object { [DateTimeOffset]$_.timestamp -eq [DateTimeOffset]$snapshot.timestamp })
+            foreach ($other in $sameTime) {
+                if (!(Test-OnyxUsageEquivalent $snapshot $other)) {
+                    throw 'Conflicting cumulative snapshots share the same timestamp.'
+                }
+            }
+            foreach ($name in @('input','cached','output','reasoning','semantics')) { $Observation[$name] = $null }
+            $Observation['semantics'] = $sourceSemantics
+            foreach ($name in @('input','cached','output','reasoning','semantics')) {
+                if ($snapshot.Contains($name)) { $Observation[$name] = $snapshot[$name] }
+            }
+        }
+        else { foreach ($name in @('input','cached','output','reasoning')) { $Observation[$name] = $null } }
+    }
+    foreach ($field in @('startedAt','finishedAt','cutoff')) {
+        if ($Observation[$field] -and !(Test-OnyxDateEvidence $Observation[$field] -RequireTime)) {
+            throw "Usage $field must be a UTC timestamp."
+        }
+    }
+    if ($Observation['startedAt'] -and $Observation['finishedAt'] -and
+        [DateTimeOffset]$Observation['finishedAt'] -lt [DateTimeOffset]$Observation['startedAt']) {
+        throw 'Usage finish precedes its start.'
+    }
+    $estimate = Get-OnyxUsageEstimate @{
+        semantics = $Observation['semantics']; input = $Observation['input']; cached = $Observation['cached']
+        output = $Observation['output']; reasoning = $Observation['reasoning']
+        model = $Observation['actualModel']; tier = $Observation['serviceTier']
+    } $Price $Exchange
+    $known = @(@('input','cached','output','reasoning') | Where-Object { $null -ne $Observation[$_] })
+    $usageCoverage = if ($known.Count -eq 4 -and $Observation['semantics'] -ceq 'inclusive') { 'Measured' }
+        elseif ($known.Count) { 'Partial' } else { 'Unavailable' }
+    $costCoverage = if ($null -ne $estimate.estimatedAud) { 'Estimated' }
+        elseif ($null -ne $estimate.totalTokens) { 'Unavailable' } else { 'Unavailable' }
+    $candidate = @{
+        scope = $Attempt.id; phaseAttemptId = $Attempt.id; phase = $Attempt.phase; attempt = $Attempt.number
+        status = $(if ($Attempt.result) { $Attempt.result } else { 'Unknown' })
+        requestedModel = $Attempt.requestedModel; actualModel = $Observation['actualModel']
+        serviceTier = $Observation['serviceTier']; reasoningEffort = $Attempt.actualEffort
+        startedAt = $Observation['startedAt']; finishedAt = $Observation['finishedAt']; cutoff = $Observation['cutoff']
+        source = $Observation['source']; sourceReference = $Observation['sourceReference']
+        semantics = $Observation['semantics']; inputTokens = $Observation['input']; cachedInputTokens = $Observation['cached']
+        outputTokens = $Observation['output']; reasoningTokens = $Observation['reasoning']
+        totalTokens = $estimate.totalTokens; usageCoverage = $usageCoverage; costCoverage = $costCoverage
+        price = $Price; exchange = $Exchange; nativeCost = $estimate.nativeCost; estimatedAud = $estimate.estimatedAud
+        overlaps = [bool]$Observation['overlaps']; exclusions = @($Observation['exclusions'])
+        priceSource = $estimate.priceSource; priceDate = $estimate.priceDate
+        fxSource = $estimate.fxSource; fxDate = $estimate.fxDate; fxDirection = $estimate.fxDirection
+        fxTransform = $estimate.fxTransform; audPerNative = $estimate.audPerNative
+    }
+    $existing = @($Record.usage | Where-Object { $_.scope -ceq $candidate.scope })
+    if ($existing.Count -gt 1) { throw 'Conflicting usage records exist for one phase attempt.' }
+    if ($existing.Count -eq 1) {
+        if (!(Test-OnyxUsageEquivalent $existing[0] $candidate)) {
+            throw 'Conflicting usage for the same phase attempt requires reconciliation.'
+        }
+        return $existing[0]
+    }
+    $Record.usage = @($Record.usage) + @($candidate)
+    return $candidate
+}
+
+function Get-OnyxPublicUsageReport {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Record,
+        [Parameter(Mandatory)][System.Collections.IDictionary]$Usage, [switch]$ReportRetry)
+
+    $sourceLabel = switch -CaseSensitive ($Usage.source) {
+        'runtime' { 'Runtime telemetry' } 'api-response' { 'API response' }
+        'session-log' { 'Verified session log' } 'retained' { 'Retained verified record' }
+        default { 'Verified usage source' }
+    }
+    $safeModel = if ($Usage.actualModel -match '^[A-Za-z0-9._:-]{1,128}$') { $Usage.actualModel } else { 'Unavailable' }
+    $safeTier = if ($Usage.serviceTier -match '^[A-Za-z0-9._:-]{1,64}$') { $Usage.serviceTier } else { $null }
+    $cost = if ($null -ne $Usage.estimatedAud) { ([decimal]$Usage.estimatedAud).ToString('F4',[Globalization.CultureInfo]::InvariantCulture) } else { $null }
+    $safeExclusions = @($Usage.exclusions | Where-Object {
+        $_ -cin @('missing-usage','missing-price','missing-fx','unsupported-qualifier','overlap',
+            'out-of-cutoff','source-conflict','partial-counters')
+    })
+    return @{
+        issueKey = $Record.issueKey; lifecycleId = $Record.lifecycleId; phase = $Usage.phase
+        attempt = $Usage.attempt; usageScope = 'Phase attempt'; reportRetry = [bool]$ReportRetry
+        result = $Usage.status; actualModel = $safeModel; serviceTier = $safeTier
+        startedAt = $Usage.startedAt; finishedAt = $Usage.finishedAt; cutoff = $Usage.cutoff
+        inputTokens = $Usage.inputTokens; cachedInputTokens = $Usage.cachedInputTokens
+        outputTokens = $Usage.outputTokens; reasoningTokens = $Usage.reasoningTokens; totalTokens = $Usage.totalTokens
+        usageCoverage = $Usage.usageCoverage; costCoverage = $Usage.costCoverage
+        estimatedCostLabel = 'Estimated API-equivalent cost (AUD)'; estimatedAud = $cost
+        priceProvenance = if ($Usage.priceSource) { @{ source = 'Verified model pricing'; date = $Usage.priceDate } } else { $null }
+        fxProvenance = if ($Usage.fxSource) { @{ source = 'Verified dated exchange rate'; date = $Usage.fxDate
+            direction = $Usage.fxDirection; transform = $Usage.fxTransform } } else { $null }
+        source = $sourceLabel; exclusions = $safeExclusions
+        subsetAccounting = 'Cached input and reasoning subsets are not added twice.'
+        publicationActivityExcluded = $true
+    }
+}
+
+function Get-OnyxPublicLifecycleUsageReport {
+    param([Parameter(Mandatory)][System.Collections.IDictionary]$Record,
+        [Parameter(Mandatory)][System.Collections.IDictionary]$Summary)
+
+    return @{
+        issueKey = $Record.issueKey; lifecycleId = $Record.lifecycleId; cutoff = $Summary.cutoff
+        expectedScopes = $Summary.expected; countedScopes = $Summary.tokenCoverage
+        pricedScopes = $Summary.costCoverage; tokenCoverage = $Summary.tokenCoverageLabel
+        costCoverage = $Summary.costCoverageLabel; tokenCompleteness = $Summary.tokenCompleteness
+        costCompleteness = $Summary.costCompleteness; tokenSubtotal = $Summary.tokenSubtotal
+        estimatedAud = if ($null -ne $Summary.audSubtotal) {
+            ([decimal]$Summary.audSubtotal).ToString('F4',[Globalization.CultureInfo]::InvariantCulture)
+        } else { $null }
+        estimatedCostLabel = 'Estimated API-equivalent cost (AUD)'
+        missingUsage = $Summary.missingUsage; unpriced = $Summary.unpriced
+        pricedWithoutTokens = $Summary.pricedWithoutTokens
+        overlapping = $Summary.overlapping; outOfCutoff = $Summary.outOfCutoff
+        closureBlockedByMissingTelemetry = $false
+    }
 }
 
 function Measure-OnyxLifecycleUsage {
@@ -1169,10 +1351,14 @@ function Measure-OnyxLifecycleUsage {
 
     $tokenScopes = [Collections.Generic.Dictionary[string,decimal]]::new([StringComparer]::Ordinal)
     $pricedScopes = [Collections.Generic.Dictionary[string,decimal]]::new([StringComparer]::Ordinal)
+    $overlapScopes = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    $lateScopes = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     foreach ($measurement in $Measurements) {
         $scope = $measurement['scope']
-        if (!$expected.Contains($scope) -or $measurement['overlaps'] -or
-            !$measurement['cutoff'] -or [DateTimeOffset]$measurement['cutoff'] -gt $Cutoff) { continue }
+        if (!$expected.Contains($scope)) { continue }
+        if ($measurement['overlaps']) { $null = $overlapScopes.Add($scope); continue }
+        if (!$measurement['cutoff'] -or !(Test-OnyxDateEvidence $measurement['cutoff'] -RequireTime) -or
+            [DateTimeOffset]$measurement['cutoff'] -gt $Cutoff) { $null = $lateScopes.Add($scope); continue }
 
         if ($null -ne $measurement['totalTokens']) {
             if ($tokenScopes.ContainsKey($scope) -and $tokenScopes[$scope] -ne $measurement.totalTokens) {
@@ -1191,8 +1377,19 @@ function Measure-OnyxLifecycleUsage {
     foreach ($tokens in $tokenScopes.Values) { $tokenTotal += $tokens }
     $audTotal = [decimal]0
     foreach ($cost in $pricedScopes.Values) { $audTotal += $cost }
+    $unpricedScopes = 0
+    foreach ($scope in $tokenScopes.Keys) { if (!$pricedScopes.ContainsKey($scope)) { $unpricedScopes++ } }
+    $pricedWithoutTokens = 0
+    foreach ($scope in $pricedScopes.Keys) { if (!$tokenScopes.ContainsKey($scope)) { $pricedWithoutTokens++ } }
     return @{
         expected = $expected.Count; tokenCoverage = $tokenScopes.Count; costCoverage = $pricedScopes.Count
+        missingUsage = $expected.Count - $tokenScopes.Count; unpriced = $unpricedScopes
+        pricedWithoutTokens = $pricedWithoutTokens
+        overlapping = $overlapScopes.Count; outOfCutoff = $lateScopes.Count
+        tokenCoverageLabel = if ($tokenScopes.Count -eq $expected.Count) { 'Measured' } elseif ($tokenScopes.Count) { 'Partial' } else { 'Unavailable' }
+        costCoverageLabel = if ($pricedScopes.Count -eq $expected.Count) { 'Estimated' } elseif ($pricedScopes.Count) { 'Partial' } else { 'Unavailable' }
+        tokenCompleteness = if ($tokenScopes.Count -eq $expected.Count) { 'Complete' } else { 'Attributable partial subtotal' }
+        costCompleteness = if ($pricedScopes.Count -eq $expected.Count) { 'Complete' } else { 'Attributable partial subtotal' }
         tokenSubtotal = if ($tokenScopes.Count) { $tokenTotal } else { $null }
         audSubtotal = if ($pricedScopes.Count) { $audTotal } else { $null }
         cutoff = $Cutoff.ToUniversalTime().ToString('o')
@@ -1206,8 +1403,10 @@ Export-ModuleMember -Function ConvertTo-OnyxIssue, Resolve-OnyxBuildArguments, G
     Set-OnyxBacklog, Get-OnyxLifecycleArchiveCandidate, Set-OnyxLifecycleMode, New-OnyxPhaseAttempt,
     Get-OnyxReviewGate, Test-OnyxReviewEvidence, Get-OnyxCorrectiveAction,
     Select-OnyxJiraTransition, Resolve-OnyxJiraReport, Test-OnyxDeliveryAuthorization,
-    Get-OnyxUsageEstimate, Measure-OnyxLifecycleUsage, New-OnyxPhaseHandover, Test-OnyxPhaseOutcome,
-    Get-OnyxPublicPhaseEvidence, New-OnyxJiraReportReceipt, Set-OnyxJiraReportWriteRequested,
+    Get-OnyxUsageEstimate, Set-OnyxPhaseAttemptUsage, Get-OnyxPublicUsageReport, Measure-OnyxLifecycleUsage,
+    New-OnyxPhaseHandover, Test-OnyxPhaseOutcome,
+    Get-OnyxPublicPhaseEvidence, Get-OnyxPublicLifecycleUsageReport,
+    New-OnyxJiraReportReceipt, Set-OnyxJiraReportWriteRequested,
     Resolve-OnyxJiraReportReceipt, Set-OnyxJiraReportVerifiedIncomplete,
     New-OnyxExternalReceipt, Set-OnyxExternalWriteRequested, Resolve-OnyxExternalReceipt,
     Set-OnyxExternalVerifiedIncomplete, Test-OnyxEvidenceCurrent, Get-OnyxReviewEvidenceProjection,
