@@ -546,5 +546,6 @@
     {
       "what": "Git diff --check exited 0 on the final Converge worktree."
     }
-  ]
+  ],
+  "telemetryInstanceId": "9222393d-5717-45d7-96ca-dbd036f48f93"
 }
